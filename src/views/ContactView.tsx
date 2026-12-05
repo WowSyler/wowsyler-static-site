@@ -70,6 +70,8 @@ export default function ContactView() {
 
       setFormData(initialFormState);
       setStatus('success');
+      // GA4 recommended event, so form submissions can be marked as a key event.
+      window.gtag?.('event', 'generate_lead', { form_id: 'contact' });
     } catch {
       setErrorDetail('');
       setStatus('error');

@@ -2,7 +2,8 @@
 import Link from 'next/link';
 import { LEGAL_COMPANY_NAME } from '@/lib/brand';
 import { getLegalPageHref } from '@/lib/legal';
-import { getMainPageHref } from '@/lib/routes';
+import { getBlogIndexHref, getMainPageHref, getServiceHref } from '@/lib/routes';
+import { SERVICE_KEYS } from '@/lib/services';
 import Logo from './Logo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact';
@@ -55,7 +56,9 @@ export default function Footer() {
               {[
                 { href: `/${locale}/`, label: t.nav.home },
                 { href: getMainPageHref(locale, 'about'), label: t.nav.about },
+                { href: getMainPageHref(locale, 'services'), label: t.nav.services },
                 { href: getMainPageHref(locale, 'projects'), label: t.nav.projects },
+                { href: getBlogIndexHref(locale), label: t.footer.blog },
                 { href: getMainPageHref(locale, 'contact'), label: t.nav.contact },
               ].map((link) => (
                 <li key={link.href}>
@@ -77,20 +80,14 @@ export default function Footer() {
               {t.footer.services}
             </h4>
             <ul className="space-y-2.5">
-              {[
-                t.footer.webDev,
-                t.footer.mobileDev,
-                t.footer.gameDev,
-                t.footer.aiAgents,
-                t.footer.devops,
-              ].map((s) => (
-                <li key={s}>
+              {SERVICE_KEYS.map((key) => (
+                <li key={key}>
                   <Link
-                    href={getMainPageHref(locale, 'services')}
+                    href={getServiceHref(locale, key)}
                     className="text-sm transition-colors hover:text-white"
                     style={{ color: '#94A3B8' }}
                   >
-                    {s}
+                    {t.serviceNames[key]}
                   </Link>
                 </li>
               ))}

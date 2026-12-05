@@ -2,6 +2,9 @@ import { FISLY_PAGE_KEYS, getFislyHref } from './fisly';
 import { NOVADERMIQ_PAGE_KEYS, getNovaDermIQHref } from './novadermiq';
 import { CARPARKING_PAGE_KEYS, getCarParkingHref } from './carparking';
 import { LEGAL_PAGE_CONFIG } from './legal';
+import { BLOG_POST_KEYS, BLOG_POST_META, getBlogPostKeyBySlug, type BlogPostKey } from './blog';
+import { PROJECTS } from './projects';
+import { SERVICE_KEYS, SERVICE_SLUGS, getServiceKeyBySlug, type ServiceKey } from './services';
 import { BASE_URL, DEFAULT_LOCALE, LOCALES, type Locale } from './site-config';
 
 export { BASE_URL, DEFAULT_LOCALE, LOCALES };
@@ -22,6 +25,23 @@ export function getLocaleHomeHref(locale: Locale) {
 
 export function getMainPageHref(locale: Locale, page: MainPageKey) {
   return `/${locale}/${MAIN_PAGE_SLUGS[page][locale]}/`;
+}
+
+export function getServiceHref(locale: Locale, service: ServiceKey) {
+  return `${getMainPageHref(locale, 'services')}${SERVICE_SLUGS[service][locale]}/`;
+}
+
+/** Project detail pages use the same slug in both locales. */
+export function getProjectHref(locale: Locale, slug: string) {
+  return `${getMainPageHref(locale, 'projects')}${slug}/`;
+}
+
+export function getBlogIndexHref(locale: Locale) {
+  return `/${locale}/blog/`;
+}
+
+export function getBlogPostHref(locale: Locale, post: BlogPostKey) {
+  return `${getBlogIndexHref(locale)}${BLOG_POST_META[post].slugs[locale]}/`;
 }
 
 /**
@@ -60,6 +80,25 @@ export function getAlternateUrl(currentPath: string, targetLocale: Locale): stri
     return `/${targetLocale}/`;
   }
 
+  const childSlug = parts[2];
+
+  if (childSlug) {
+    // Nested pages whose child slug is localized: map it instead of copying it verbatim.
+    const serviceKey = SLUG_MAP[slug] === MAIN_PAGE_SLUGS.services ? getServiceKeyBySlug(childSlug) : undefined;
+    if (serviceKey) {
+      return getServiceHref(targetLocale, serviceKey);
+    }
+
+    const postKey = slug === 'blog' ? getBlogPostKeyBySlug(childSlug) : undefined;
+    if (postKey) {
+      return getBlogPostHref(targetLocale, postKey);
+    }
+
+    if (SLUG_MAP[slug] === MAIN_PAGE_SLUGS.projects) {
+      return getProjectHref(targetLocale, childSlug);
+    }
+  }
+
   const mapped = SLUG_MAP[slug];
 
   if (!mapped) {
@@ -73,6 +112,7 @@ export function getAlternateUrl(currentPath: string, targetLocale: Locale): stri
 /** Returns all sitemap entries for building sitemap.xml */
 export interface SitemapEntry {
   url: string;
+  lastModified: string;
   changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   priority: number;
   alternates: {
@@ -80,7 +120,15 @@ export interface SitemapEntry {
   };
 }
 
+/**
+ * Date of the last meaningful content change, used as sitemap `lastmod`.
+ * Bump it (or set `lastModified` on a single group) when page content changes;
+ * a build-time timestamp would tell crawlers every page changed on every deploy.
+ */
+const CONTENT_LAST_MODIFIED = '2026-12-05';
+
 type SitemapGroup = {
+  lastModified?: string;
   paths: Record<Locale, string>;
   changefreq: SitemapEntry['changefreq'];
   priority: number;
@@ -174,11 +222,33 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     changefreq: 'monthly' as const,
     priority: page === 'app' ? 0.8 : 0.4,
   })),
+  ...SERVICE_KEYS.map((service) => ({
+    paths: { en: getServiceHref('en', service), tr: getServiceHref('tr', service) },
+    changefreq: 'monthly' as const,
+    priority: 0.9,
+  })),
+  ...PROJECTS.map((project) => ({
+    paths: { en: getProjectHref('en', project.slug), tr: getProjectHref('tr', project.slug) },
+    changefreq: 'monthly' as const,
+    priority: 0.7,
+  })),
+  {
+    paths: { en: getBlogIndexHref('en'), tr: getBlogIndexHref('tr') },
+    changefreq: 'weekly',
+    priority: 0.7,
+  },
+  ...BLOG_POST_KEYS.map((post) => ({
+    lastModified: BLOG_POST_META[post].updated,
+    paths: { en: getBlogPostHref('en', post), tr: getBlogPostHref('tr', post) },
+    changefreq: 'yearly' as const,
+    priority: 0.6,
+  })),
 ];
 
-export const SITEMAP_ENTRIES: SitemapEntry[] = SITEMAP_GROUPS.flatMap(({ paths, changefreq, priority }) =>
+export const SITEMAP_ENTRIES: SitemapEntry[] = SITEMAP_GROUPS.flatMap(({ paths, changefreq, priority, lastModified }) =>
   LOCALES.map((locale) => ({
     url: `${BASE_URL}${paths[locale]}`,
+    lastModified: lastModified ?? CONTENT_LAST_MODIFIED,
     changefreq,
     priority,
     alternates: {

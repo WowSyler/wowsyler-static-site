@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import CarParkingView from '@/views/CarParkingView';
 import { buildCarParkingMetadata, getCarParkingHref } from '@/lib/carparking';
-import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { PROJECTS } from '@/lib/projects';
+import { buildBreadcrumbJsonLd, buildSoftwareJsonLd } from '@/lib/seo';
+import { getProjectCopy, getTranslations } from '@/lib/translations';
 import { BASE_URL, LOCALES, getLocaleHomeHref } from '@/lib/routes';
 
 type Props = {
@@ -23,10 +25,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   const currentLocale = locale === 'en' ? 'en' : 'tr';
-  const jsonLd = buildBreadcrumbJsonLd([
-    { name: currentLocale === 'en' ? 'Home' : 'Ana Sayfa', url: `${BASE_URL}${getLocaleHomeHref(currentLocale)}` },
-    { name: 'Car Parking Trainer', url: `${BASE_URL}${getCarParkingHref(currentLocale)}` },
-  ]);
+  const project = PROJECTS.find((item) => item.key === 'carParking');
+  const copy = getProjectCopy(getTranslations(currentLocale), 'carParking');
+  const jsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: currentLocale === 'en' ? 'Home' : 'Ana Sayfa', url: `${BASE_URL}${getLocaleHomeHref(currentLocale)}` },
+      { name: 'Car Parking Trainer', url: `${BASE_URL}${getCarParkingHref(currentLocale)}` },
+    ]),
+    buildSoftwareJsonLd({
+      locale: currentLocale,
+      name: copy.title,
+      description: copy.desc,
+      pageUrl: `${BASE_URL}${getCarParkingHref(currentLocale)}`,
+      kind: 'game',
+      externalUrl: project?.storeUrl,
+      operatingSystem: 'iOS',
+    }),
+  ];
 
   return (
     <>

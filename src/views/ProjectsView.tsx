@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PROJECTS, PROJECT_STATUS_STYLES, type ProjectKey, type ProjectStatus } from '@/lib/projects';
+import { getProjectHref } from '@/lib/routes';
 
 export default function ProjectsView() {
   const { t, locale } = useLanguage();
@@ -144,6 +145,36 @@ export default function ProjectsView() {
         </svg>
       ),
     },
+    gozcu: {
+      title: t.projects.gozcuTitle,
+      desc: t.projects.gozcuDesc,
+      long: t.projects.gozcuLong,
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+      ),
+    },
+    contentAutomation: {
+      title: t.projects.contentAutomationTitle,
+      desc: t.projects.contentAutomationDesc,
+      long: t.projects.contentAutomationLong,
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+        </svg>
+      ),
+    },
+    designSystem: {
+      title: t.projects.designSystemTitle,
+      desc: t.projects.designSystemDesc,
+      long: t.projects.designSystemLong,
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+        </svg>
+      ),
+    },
   };
 
   const projectData = PROJECTS.map((project) => ({
@@ -220,7 +251,7 @@ export default function ProjectsView() {
                     </div>
 
                     <h2 className="text-2xl font-bold mb-3" style={{ color: '#0A2342' }}>
-                      {project.title}
+                      <Link href={getProjectHref(locale, project.slug)}>{project.title}</Link>
                     </h2>
 
                     <p className="text-sm leading-relaxed mb-3" style={{ color: '#475569' }}>
@@ -249,6 +280,14 @@ export default function ProjectsView() {
                     </div>
 
                     {/* CTA */}
+                    <div className="flex flex-wrap gap-3">
+                    <Link
+                      href={getProjectHref(locale, project.slug)}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all"
+                      style={{ background: '#ffffff', color: project.color, border: `1px solid ${project.color}` }}
+                    >
+                      {t.projects.detailsCta}
+                    </Link>
                     {project.path && (
                       <Link
                         href={`/${locale}/${project.path}/`}
@@ -257,6 +296,17 @@ export default function ProjectsView() {
                       >
                         {t.fisly.projectCta}
                       </Link>
+                    )}
+                    {project.storeUrl && (
+                      <a
+                        href={project.storeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all"
+                        style={{ background: '#0A2342', color: '#ffffff' }}
+                      >
+                        {t.projects.storeCta}
+                      </a>
                     )}
                     {project.url && (
                       <a
@@ -272,6 +322,7 @@ export default function ProjectsView() {
                         </svg>
                       </a>
                     )}
+                    </div>
                   </div>
                 </div>
               </div>

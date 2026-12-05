@@ -13,32 +13,7 @@ const CONTENT_LANGUAGE: Record<Locale, string> = {
   tr: 'tr-TR',
 };
 
-const COMMON_KEYWORDS: Record<Locale, string[]> = {
-  en: [
-    'software development',
-    'web development',
-    'mobile development',
-    'backend development',
-    'AI development',
-    'corporate software',
-    'product engineering',
-    'Next.js agency',
-    '.NET development',
-  ],
-  tr: [
-    'yazılım geliştirme',
-    'web geliştirme',
-    'mobil geliştirme',
-    'backend geliştirme',
-    'yapay zeka geliştirme',
-    'kurumsal yazılım',
-    'ürün mühendisliği',
-    'Next.js ajansı',
-    '.NET geliştirme',
-  ],
-};
-
-export const BRAND_LOGO_PATH = '/brand-mark.svg';
+export const BRAND_LOGO_PATH = '/icon-512.png';
 export const SOCIAL_IMAGE_PATH = '/opengraph-image.png';
 
 type PageAlternates = Record<Locale, string>;
@@ -48,6 +23,7 @@ type BuildPageMetadataInput = {
   title: string;
   description: string;
   alternates: PageAlternates;
+  /** Kept for call-site compatibility; the keywords meta tag is ignored by search engines and no longer emitted. */
   keywords?: string[];
   type?: 'website' | 'article';
 };
@@ -56,24 +32,11 @@ function toAbsoluteUrl(pathname: string) {
   return pathname.startsWith('http') ? pathname : `${BASE_URL}${pathname}`;
 }
 
-function dedupeKeywords(locale: Locale, keywords: string[] = []) {
-  return Array.from(
-    new Set([
-      ...keywords,
-      ...COMMON_KEYWORDS[locale],
-      BRAND_SHORT,
-      BRAND_DISPLAY[locale],
-      LEGAL_COMPANY_NAME,
-    ]),
-  );
-}
-
 export function buildPageMetadata({
   locale,
   title,
   description,
   alternates,
-  keywords,
   type = 'website',
 }: BuildPageMetadataInput): Metadata {
   const canonical = toAbsoluteUrl(alternates[locale]);
@@ -82,7 +45,6 @@ export function buildPageMetadata({
   return {
     title,
     description,
-    keywords: dedupeKeywords(locale, keywords),
     authors: [{ name: BRAND_DISPLAY[locale], url: BASE_URL }],
     creator: BRAND_SHORT,
     publisher: LEGAL_COMPANY_NAME,
@@ -129,17 +91,39 @@ export function buildPageMetadata({
       description,
       images: [imageUrl],
     },
-    other: {
-      'content-language': CONTENT_LANGUAGE[locale],
-    },
   };
 }
+
+export const ORGANIZATION_ID = `${BASE_URL}/#organization`;
+const ORGANIZATION_FOUNDER = 'Ozan Küçük';
+
+/** Public profiles that identify the same organization. Add new profiles here as they are created. */
+const ORGANIZATION_SAME_AS = ['https://github.com/WowSyler', 'https://apps.apple.com/app/id6838862696'];
+
+const ORGANIZATION_KNOWS_ABOUT: Record<Locale, string[]> = {
+  en: [
+    'Turnkey software development',
+    'Web application development',
+    'Mobile app development',
+    'AI agents and automation',
+    'Game development',
+    'Software maintenance and support',
+  ],
+  tr: [
+    'Anahtar teslim yazılım geliştirme',
+    'Web uygulama geliştirme',
+    'Mobil uygulama geliştirme',
+    'Yapay zeka ajanları ve otomasyon',
+    'Oyun geliştirme',
+    'Yazılım bakım ve destek',
+  ],
+};
 
 export function buildOrganizationJsonLd(locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Corporation',
-    '@id': `${BASE_URL}/#organization`,
+    '@id': ORGANIZATION_ID,
     name: BRAND_DISPLAY[locale],
     alternateName: BRAND_SHORT,
     legalName: LEGAL_COMPANY_NAME,
@@ -149,8 +133,17 @@ export function buildOrganizationJsonLd(locale: Locale) {
     inLanguage: CONTENT_LANGUAGE[locale],
     description:
       locale === 'en'
-        ? `${BRAND_DISPLAY.en} delivers enterprise-ready software solutions across web, mobile, backend, and AI.`
-        : `${BRAND_DISPLAY.tr}; web, mobil, backend ve yapay zeka alanlarında kurumsal yazılım çözümleri üretir.`,
+        ? `${BRAND_DISPLAY.en} is a software studio that ships its own web, mobile and game products and delivers turnkey software projects with ongoing maintenance and support.`
+        : `${BRAND_DISPLAY.tr}; kendi web, mobil ve oyun ürünlerini geliştiren, anahtar teslim yazılım projelerini bakım ve destekle birlikte teslim eden bir yazılım stüdyosudur.`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'İstanbul',
+      addressCountry: 'TR',
+    },
+    areaServed: 'Worldwide',
+    founder: { '@type': 'Person', name: ORGANIZATION_FOUNDER },
+    sameAs: ORGANIZATION_SAME_AS,
+    knowsAbout: ORGANIZATION_KNOWS_ABOUT[locale],
     contactPoint: {
       '@type': 'ContactPoint',
       ...(PUBLIC_CONTACT_EMAIL ? { email: PUBLIC_CONTACT_EMAIL } : {}),
@@ -190,5 +183,130 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+type SoftwareJsonLdInput = {
+  locale: Locale;
+  name: string;
+  description: string;
+  /** Canonical page describing the product on this site. */
+  pageUrl: string;
+  kind: 'web' | 'mobile' | 'game' | 'platform';
+  /** Public product site or store listing, when one exists. */
+  externalUrl?: string;
+  operatingSystem?: string;
+};
+
+const SOFTWARE_TYPE: Record<SoftwareJsonLdInput['kind'], string> = {
+  web: 'WebApplication',
+  mobile: 'MobileApplication',
+  game: 'VideoGame',
+  platform: 'SoftwareApplication',
+};
+
+const SOFTWARE_CATEGORY: Record<SoftwareJsonLdInput['kind'], string> = {
+  web: 'WebApplication',
+  mobile: 'MobileApplication',
+  game: 'GameApplication',
+  platform: 'DeveloperApplication',
+};
+
+/** Product markup that ties each product back to the organization as its author and publisher. */
+export function buildSoftwareJsonLd({
+  locale,
+  name,
+  description,
+  pageUrl,
+  kind,
+  externalUrl,
+  operatingSystem,
+}: SoftwareJsonLdInput) {
+  const defaultOs = kind === 'web' || kind === 'platform' ? 'Web' : 'iOS, Android';
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': SOFTWARE_TYPE[kind],
+    name,
+    description,
+    url: pageUrl,
+    ...(externalUrl ? { sameAs: externalUrl } : {}),
+    applicationCategory: SOFTWARE_CATEGORY[kind],
+    operatingSystem: operatingSystem ?? defaultOs,
+    inLanguage: CONTENT_LANGUAGE[locale],
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+type ServiceJsonLdInput = {
+  locale: Locale;
+  name: string;
+  description: string;
+  pageUrl: string;
+};
+
+export function buildServiceJsonLd({ locale, name, description, pageUrl }: ServiceJsonLdInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    serviceType: name,
+    description,
+    url: pageUrl,
+    inLanguage: CONTENT_LANGUAGE[locale],
+    areaServed: 'Worldwide',
+    provider: { '@id': ORGANIZATION_ID },
+  };
+}
+
+export function buildFaqJsonLd(items: Array<{ q: string; a: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
+export function buildItemListJsonLd(items: Array<{ name: string; url: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
+type ArticleJsonLdInput = {
+  locale: Locale;
+  headline: string;
+  description: string;
+  pageUrl: string;
+  published: string;
+  updated: string;
+};
+
+export function buildArticleJsonLd({ locale, headline, description, pageUrl, published, updated }: ArticleJsonLdInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline,
+    description,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    datePublished: published,
+    dateModified: updated,
+    inLanguage: CONTENT_LANGUAGE[locale],
+    image: toAbsoluteUrl(SOCIAL_IMAGE_PATH),
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
   };
 }

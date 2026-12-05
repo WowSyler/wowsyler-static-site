@@ -1,10 +1,15 @@
 'use client';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PROJECTS, PROJECT_STATUS_STYLES, type ProjectKey, type ProjectStatus } from '@/lib/projects';
-import { getMainPageHref } from '@/lib/routes';
+import { getMainPageHref, getProjectHref, getServiceHref } from '@/lib/routes';
+import { SERVICE_KEYS, type ServiceKey } from '@/lib/services';
+
+/** Products featured on the home page: published ones and those with their own page come first. */
+const FEATURED_PROJECTS: ProjectKey[] = ['textManipulator', 'carParking', 'giderGelir', 'glowScan', 'designSystem', 'streea'];
 
 const techStack = [
   { name: 'Next.js', color: '#000000' },
@@ -61,7 +66,7 @@ export default function HomeView() {
   const projectsHref = getMainPageHref(locale, 'projects');
   const contactHref = getMainPageHref(locale, 'contact');
 
-  const services = [
+  const services: Array<{ key: ServiceKey; title: string; desc: string; icon: ReactNode }> = [
     { key: 'web', title: t.home.services.webTitle, desc: t.home.services.webDesc, icon: serviceIcons.web },
     { key: 'mobile', title: t.home.services.mobileTitle, desc: t.home.services.mobileDesc, icon: serviceIcons.mobile },
     { key: 'game', title: t.home.services.gameTitle, desc: t.home.services.gameDesc, icon: serviceIcons.game },
@@ -87,10 +92,13 @@ export default function HomeView() {
     carParking: { title: t.projects.carParkingTitle, desc: t.projects.carParkingDesc },
     cryptoBot: { title: t.projects.cryptoBotTitle, desc: t.projects.cryptoBotDesc },
     mailPreview: { title: t.projects.mailPreviewTitle, desc: t.projects.mailPreviewDesc },
+    gozcu: { title: t.projects.gozcuTitle, desc: t.projects.gozcuDesc },
+    contentAutomation: { title: t.projects.contentAutomationTitle, desc: t.projects.contentAutomationDesc },
+    designSystem: { title: t.projects.designSystemTitle, desc: t.projects.designSystemDesc },
   };
 
-  // Ana sayfada önizleme olarak ilk 6 proje gösterilir; tamamı projeler sayfasında.
-  const projects = PROJECTS.slice(0, 6).map((project) => ({
+  // Ana sayfada öne çıkan 6 proje gösterilir; tamamı projeler sayfasında.
+  const projects = FEATURED_PROJECTS.flatMap((key) => PROJECTS.filter((project) => project.key === key)).map((project) => ({
     ...project,
     ...projectContent[project.key],
     status: statusLabels[project.status],
@@ -175,9 +183,10 @@ export default function HomeView() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((svc) => (
-              <div
+              <Link
                 key={svc.key}
-                className="rounded-2xl p-7 transition-all hover:-translate-y-1"
+                href={getServiceHref(locale, svc.key)}
+                className="block rounded-2xl p-7 transition-all hover:-translate-y-1"
                 style={{ background: '#ffffff', border: '1px solid #E2E8F0', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}
               >
                 <div
@@ -187,10 +196,27 @@ export default function HomeView() {
                   {svc.icon}
                 </div>
                 <h3 className="font-bold text-base mb-2" style={{ color: '#0A2342' }}>{svc.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: '#64748B' }}>{svc.desc}</p>
-              </div>
+                <p className="text-sm leading-relaxed mb-4" style={{ color: '#64748B' }}>{svc.desc}</p>
+                <span className="text-sm font-semibold" style={{ color: '#1E6FD9' }}>
+                  {t.home.servicesLink} →
+                </span>
+              </Link>
             ))}
           </div>
+
+          <ul className="flex flex-wrap justify-center gap-3 mt-10">
+            {SERVICE_KEYS.map((key) => (
+              <li key={key}>
+                <Link
+                  href={getServiceHref(locale, key)}
+                  className="inline-flex px-4 py-2 rounded-lg text-sm font-semibold"
+                  style={{ background: '#ffffff', border: '1px solid #E2E8F0', color: '#0A2342' }}
+                >
+                  {t.serviceNames[key]}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -275,6 +301,13 @@ export default function HomeView() {
                       </span>
                     ))}
                   </div>
+                  <Link
+                    href={getProjectHref(locale, project.slug)}
+                    className="inline-flex items-center text-sm font-semibold mr-4"
+                    style={{ color: '#0A2342' }}
+                  >
+                    {t.projects.detailsCta} →
+                  </Link>
                   {project.url && (
                     <a
                       href={project.url}

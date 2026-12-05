@@ -10,12 +10,22 @@ export type ProjectKey =
   | 'chassis'
   | 'carParking'
   | 'cryptoBot'
-  | 'mailPreview';
+  | 'mailPreview'
+  | 'gozcu'
+  | 'contentAutomation'
+  | 'designSystem';
 
 export type ProjectStatus = 'live' | 'dev' | 'planned';
 
+export type ProjectCategory = 'web' | 'mobile' | 'game' | 'platform';
+
 export interface ProjectDefinition {
   key: ProjectKey;
+  /** URL slug of the project detail page; identical in both locales. */
+  slug: string;
+  category: ProjectCategory;
+  /** Public store listing, when the product is published. */
+  storeUrl?: string;
   url?: string;
   /** Locale-relative path of an in-site product page (e.g. `fisly`). */
   path?: string;
@@ -33,6 +43,8 @@ export const PROJECT_STATUS_STYLES: Record<ProjectStatus, { bg: string; fg: stri
 export const PROJECTS: ProjectDefinition[] = [
   {
     key: 'textManipulator',
+    slug: 'text-manipulator',
+    category: 'web',
     url: 'https://textmanipulator.com',
     status: 'live',
     tech: [
@@ -50,6 +62,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'airdropBot',
+    slug: 'airdropbot-pro',
+    category: 'web',
     url: 'https://airdropbotpro.com',
     status: 'dev',
     tech: [
@@ -67,6 +81,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'streea',
+    slug: 'streea',
+    category: 'web',
     url: 'https://streea.com',
     status: 'dev',
     tech: [
@@ -85,6 +101,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'randevu',
+    slug: 'appointment-platform',
+    category: 'web',
     status: 'dev',
     tech: [
       '.NET 10',
@@ -102,6 +120,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'inspectRelease',
+    slug: 'inspectrelease',
+    category: 'web',
     status: 'dev',
     tech: [
       'Next.js 15',
@@ -119,6 +139,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'dolap',
+    slug: 'dolap',
+    category: 'mobile',
     status: 'dev',
     tech: [
       '.NET 10',
@@ -136,6 +158,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'giderGelir',
+    slug: 'fisly',
+    category: 'mobile',
     path: 'fisly',
     status: 'dev',
     tech: [
@@ -153,6 +177,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'glowScan',
+    slug: 'novadermiq',
+    category: 'mobile',
     path: 'novadermiq',
     status: 'dev',
     tech: [
@@ -170,6 +196,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'chassis',
+    slug: 'chassis',
+    category: 'game',
     status: 'dev',
     tech: [
       'Unity 6',
@@ -185,13 +213,18 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'carParking',
+    slug: 'car-parking-trainer',
+    category: 'game',
     path: 'carparking',
-    status: 'dev',
+    storeUrl: 'https://apps.apple.com/app/id6838862696',
+    status: 'live',
     tech: ['Unity', 'C#', 'URP', 'iOS', 'Android', 'Vehicle Physics'],
     color: '#0D9488',
   },
   {
     key: 'cryptoBot',
+    slug: 'cryptobot',
+    category: 'platform',
     status: 'planned',
     tech: [
       'Next.js',
@@ -206,6 +239,8 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'mailPreview',
+    slug: 'mail-preview',
+    category: 'platform',
     status: 'planned',
     tech: [
       'Next.js',
@@ -218,4 +253,33 @@ export const PROJECTS: ProjectDefinition[] = [
     ],
     color: '#4F46E5',
   },
+  {
+    key: 'gozcu',
+    slug: 'gozcu',
+    category: 'platform',
+    status: 'dev',
+    tech: ['Go', '.NET', 'TypeScript', 'Protobuf', 'Metrics · Logs · Traces', 'Docker'],
+    color: '#0369A1',
+  },
+  {
+    key: 'contentAutomation',
+    slug: 'content-automation',
+    category: 'web',
+    status: 'dev',
+    tech: ['.NET 10', 'Hangfire', '.NET Aspire', 'Next.js 16', 'Tailwind CSS 4', 'PostgreSQL', 'Redis', 'Cloudflare R2', 'LLM'],
+    color: '#9333EA',
+  },
+  {
+    key: 'designSystem',
+    slug: 'design-system',
+    category: 'platform',
+    url: 'https://wowsyler.github.io/general-design-systems/',
+    status: 'live',
+    tech: ['React', 'React Native', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Storybook', 'Design Tokens', 'GitHub Packages'],
+    color: '#0B5CFF',
+  },
 ];
+
+export function getProjectBySlug(slug: string) {
+  return PROJECTS.find((project) => project.slug === slug);
+}

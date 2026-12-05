@@ -12,9 +12,9 @@ const HOME_METADATA: Record<
   }
 > = {
   en: {
-    title: 'WowSyler Software & Technology | Corporate Software, Web, Mobile & AI Development',
+    title: 'WowSyler Software & Technology | Product Studio & Turnkey Software Development',
     description:
-      'WowSyler Software & Technology delivers enterprise-ready software solutions across web, mobile, backend, and AI with a disciplined product engineering approach.',
+      'WowSyler builds its own web, mobile and game products and delivers turnkey software projects across web, mobile, backend and AI with maintenance and support.',
     keywords: [
       'corporate software development',
       'software engineering partner',
@@ -26,9 +26,9 @@ const HOME_METADATA: Record<
     ],
   },
   tr: {
-    title: 'WowSyler Yazılım ve Teknoloji | Kurumsal Yazılım, Web, Mobil ve Yapay Zeka',
+    title: 'WowSyler Yazılım ve Teknoloji | Ürün Stüdyosu ve Anahtar Teslim Yazılım Geliştirme',
     description:
-      'WowSyler Yazılım ve Teknoloji; web, mobil, backend ve yapay zeka alanlarında kurumsal ölçekte yazılım çözümleri üretir.',
+      'WowSyler kendi web, mobil ve oyun ürünlerini geliştirir; web, mobil, backend ve yapay zeka projelerini anahtar teslim, bakım ve destekle birlikte teslim eder.',
     keywords: [
       'kurumsal yazılım geliştirme',
       'oyun geliştirme',

@@ -5,7 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getLegalPageHref } from '@/lib/legal';
-import { getAlternateUrl, getMainPageHref, type Locale } from '@/lib/routes';
+import { getAlternateUrl, getBlogIndexHref, getMainPageHref, type Locale } from '@/lib/routes';
 
 export default function Header() {
   const { t, locale } = useLanguage();
@@ -25,6 +25,7 @@ export default function Header() {
     { href: `/${locale}/`, label: t.nav.home },
     { href: getMainPageHref(locale, 'services'), label: t.nav.services },
     { href: getMainPageHref(locale, 'projects'), label: t.nav.projects },
+    { href: getBlogIndexHref(locale), label: t.nav.blog },
     { href: getMainPageHref(locale, 'about'), label: t.nav.about },
     { href: getMainPageHref(locale, 'contact'), label: t.nav.contact },
   ];

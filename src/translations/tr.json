@@ -4,7 +4,8 @@
     "services": "Hizmetler",
     "projects": "Projeler",
     "about": "Hakkımızda",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "blog": "Blog"
   },
   "footer": {
     "tagline": "Kurumsal yazılım projeleri için güvenilir mühendislik ve ürün geliştirme hizmetleri sunuyoruz.",
@@ -16,13 +17,14 @@
     "mobileDev": "Mobil Geliştirme",
     "gameDev": "Oyun Geliştirme",
     "aiAgents": "Yapay Zeka Ajanları",
-    "devops": "DevOps & Altyapı"
+    "devops": "DevOps & Altyapı",
+    "blog": "Blog"
   },
   "home": {
     "heroTitle": "WowSyler Yazılım ve Teknoloji",
-    "heroTitleSub": "Yazılım & Teknoloji",
+    "heroTitleSub": "Ürün Stüdyosu ve Yazılım Ortağınız",
     "heroBadge": "WowSyler Yazılım ve Teknoloji",
-    "heroSubtitle": "Kurumlara ve büyüyen girişimlere; web, mobil, backend ve yapay zeka alanlarında ölçeklenebilir yazılım çözümleri sunuyoruz.",
+    "heroSubtitle": "Kendi web, mobil ve oyun ürünlerimizi geliştiriyoruz. Aynı ekip ve aynı disiplinle projenizi anahtar teslim hayata geçiriyor, yayından sonra bakım ve destekle arkasında duruyoruz.",
     "ctaPrimary": "Projelerimizi İnceleyin",
     "ctaSecondary": "İletişime Geçin",
     "servicesTitle": "Ne Yapıyoruz",
@@ -48,7 +50,9 @@
       "backendDesc": "Go, Node.js ve .NET Core ile PostgreSQL ve Redis kullanarak ölçeklenebilir API'ler ve mikroservisler.",
       "devopsTitle": "DevOps & Altyapı",
       "devopsDesc": "CI/CD pipeline'ları, Docker containerization ve self-hosted veya bulut sunucu yönetimi."
-    }
+    },
+    "servicesLink": "Detayları gör",
+    "allServices": "Tüm Hizmetler"
   },
   "projects": {
     "heroTitle": "Projelerimiz",
@@ -94,7 +98,24 @@
     "mailPreviewTitle": "Mail Preview",
     "mailPreviewDesc": "E-posta şablonlarını gerçek e-posta istemcileri ve gerçek cihazlar üzerinde önizleyen B2B SaaS/API platformu. Gönderilen e-postanın Gmail, Outlook, Apple Mail gibi istemcilerde nasıl göründüğünü ekran görüntüleriyle raporlar.",
     "mailPreviewLong": "Mimari; Next.js web arayüzü, NestJS (Fastify) API, Playwright ve SafariDriver/Appium tabanlı istemci otomasyonu, PostgreSQL metadata deposu ve Redis üzerine tasarlandı. Render hattı workflow motoru ile idempotent adımlara bölünür; çok kiracılı izolasyon PostgreSQL Row-Level Security ile zorlanır. Proje ürün ve mimari tasarım aşamasındadır.",
-    "techStack": "Teknoloji Yığını"
+    "techStack": "Teknoloji Yığını",
+    "detailsCta": "Detayları İncele",
+    "storeCta": "App Store’da Görüntüle",
+    "detailBadge": "Ürün",
+    "overviewTitle": "Ürün Hakkında",
+    "engineeringTitle": "Mühendislik Yaklaşımı",
+    "relatedServicesTitle": "İlgili Hizmetler",
+    "backToProjects": "Tüm Projeler",
+    "statusLabel": "Durum",
+    "gozcuTitle": "Gözcü",
+    "gozcuDesc": "Her ortamı tek yerden izleyen, verisini kendi diskinizde tutan, sıfır konfigürasyonlu izleme (observability) platformu. Sunucuları, uygulamaları, veritabanlarını, kuyrukları ve işleri tek agent ve tek protokolle izler. Gözcü, ürünün çalışma adıdır.",
+    "gozcuLong": "Gözcü; on-prem, VPS, bulut VM, Docker host ve PaaS üzerinde çalışan sistemler için metrik, log ve trace verisini kendi depolarında tutar; alarm, olay ve rapor üretir. Go ile yazılan agent ve .NET tabanlı sunucu bileşenleri Protobuf ile tanımlı tek bir protokol üzerinden konuşur. Ücretsiz self-host (tek kutu) ve yönetilen SaaS olmak üzere iki dağıtım modeli hedeflenir.",
+    "contentAutomationTitle": "İçerik Otomasyonu",
+    "contentAutomationDesc": "Projelerinizin bilgisinden yapay zekâ ile sosyal medya içeriği üreten ve belirlediğiniz zamanlarda, onaylı ya da tam otomatik olarak X, Instagram, Facebook, LinkedIn ve Telegram’da paylaşan çok kiracılı SaaS platformu. Ürünün marka adı henüz belirlenmedi.",
+    "contentAutomationLong": "Platform, .NET 10 Clean Architecture üzerine kurulu bir Minimal API ve zamanlanmış işleri yürüten Hangfire worker’larından oluşur; yerel geliştirme .NET Aspire ile orkestre edilir. Arayüz Next.js 16 ve Tailwind CSS 4 ile, WowSyler tasarım sistemi kullanılarak geliştirilir. PostgreSQL ve Redis veri katmanını, Cloudflare R2 medya depolamasını üstlenir.",
+    "designSystemTitle": "WowSyler Tasarım Sistemi",
+    "designSystemDesc": "Ürünlerimizin tamamına hizmet eden çok temalı, çok platformlu merkezi tasarım sistemi. Tek semantik token şemasından ürün başına açık ve koyu temalar üretir; web ve React Native bileşenleri canlı bir Storybook kataloğunda yayınlanır.",
+    "designSystemLong": "Tasarım sistemi; shadcn tabanlı 284 web bileşeni, 76 React Native bileşeni ve yaklaşık 990 story içerir. Bileşenler mobil öncelikli, erişilebilir (WCAG AA), sağdan sola (RTL) destekli ve temadan bağımsızdır. Paketler GitHub Packages üzerinden dağıtılır ve her yeni ürünün arayüzünü aynı temelden hızla kurmamızı sağlar."
   },
   "about": {
     "heroTitle": "WowSyler Yazılım ve Teknoloji Hakkında",
@@ -248,7 +269,10 @@
     "proofSubtitle": "Hizmet başlıklarımız yalnızca teorik değil; kendi ürünlerimizde kullandığımız stack'ler ve mimari kararlarla destekleniyor.",
     "ctaTitle": "Harika Bir Şey İnşa Etmeye Hazır mısınız?",
     "ctaText": "Ekibimizle iletişime geçin ve hedeflerinize nasıl ulaşmanıza yardımcı olabileceğimizi konuşalım.",
-    "ctaBtn": "İletişime Geçin"
+    "ctaBtn": "İletişime Geçin",
+    "detailCta": "Hizmet detayı",
+    "landingTitle": "Hizmet Sayfaları",
+    "landingSubtitle": "Her hizmetin kapsamını, sürecini ve sık sorulan sorularını ayrı sayfalarda inceleyin."
   },
   "legalPages": {
     "sectionTitle": "Kurumsal & Yasal",
@@ -735,6 +759,38 @@
     "privacyLabel": "Gizlilik Politikası",
     "providerLabel": "Hizmet sağlayıcı",
     "lastUpdatedLabel": "Son güncelleme",
-    "backToApp": "Car Parking Trainer'a dön"
+    "backToApp": "Car Parking Trainer'a dön",
+    "storeCta": "App Store’dan İndir"
+  },
+  "serviceNames": {
+    "turnkey": "Anahtar Teslim Yazılım Geliştirme",
+    "web": "Web Uygulama Geliştirme",
+    "mobile": "Mobil Uygulama Geliştirme",
+    "ai": "Yapay Zeka ve Otomasyon",
+    "game": "Oyun Geliştirme",
+    "maintenance": "Yazılım Bakım ve Destek"
+  },
+  "cta": {
+    "title": "Projenizi konuşalım",
+    "text": "İhtiyacınızı kısaca anlatın; kapsamı, takvimi ve teslim modelini birlikte netleştirelim.",
+    "button": "Teklif İsteyin"
+  },
+  "serviceDetail": {
+    "badge": "Hizmet",
+    "deliverablesTitle": "Neler Teslim Ediyoruz",
+    "processTitle": "Nasıl Çalışıyoruz",
+    "proofTitle": "Bu Alanda Geliştirdiğimiz Ürünler",
+    "proofSubtitle": "Anlattığımız yaklaşımı kendi ürünlerimizde uyguluyoruz.",
+    "faqTitle": "Sık Sorulan Sorular",
+    "otherTitle": "Diğer Hizmetler"
+  },
+  "blog": {
+    "badge": "Blog",
+    "title": "Blog",
+    "subtitle": "Ürün geliştirme, anahtar teslim projeler ve yazılım bakımı üzerine notlarımız.",
+    "readMore": "Yazıyı oku",
+    "publishedLabel": "Yayın tarihi",
+    "backToBlog": "Tüm Yazılar",
+    "relatedServiceLabel": "İlgili hizmet"
   }
 }

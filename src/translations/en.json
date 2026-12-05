@@ -4,7 +4,8 @@
     "services": "Services",
     "projects": "Projects",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog"
   },
   "footer": {
     "tagline": "Reliable engineering and product delivery for corporate software initiatives.",
@@ -16,13 +17,14 @@
     "mobileDev": "Mobile Development",
     "gameDev": "Game Development",
     "aiAgents": "AI Agents",
-    "devops": "DevOps & Infrastructure"
+    "devops": "DevOps & Infrastructure",
+    "blog": "Blog"
   },
   "home": {
     "heroTitle": "WowSyler Software & Technology",
-    "heroTitleSub": "Software & Technology",
+    "heroTitleSub": "Product Studio & Software Partner",
     "heroBadge": "WowSyler Software & Technology",
-    "heroSubtitle": "We deliver scalable software and digital product services across web, mobile, backend, and AI for companies and growing teams.",
+    "heroSubtitle": "We build and ship our own web, mobile and game products. The same team and the same discipline deliver your project turnkey and stand behind it with maintenance and support after launch.",
     "ctaPrimary": "View Our Projects",
     "ctaSecondary": "Get in Touch",
     "servicesTitle": "What We Do",
@@ -48,7 +50,9 @@
       "backendDesc": "Scalable APIs and microservices using Go, Node.js, and .NET Core with PostgreSQL and Redis.",
       "devopsTitle": "DevOps & Infrastructure",
       "devopsDesc": "CI/CD pipelines, Docker containerization, and self-hosted or cloud server management."
-    }
+    },
+    "servicesLink": "View details",
+    "allServices": "All Services"
   },
   "projects": {
     "heroTitle": "Our Projects",
@@ -94,7 +98,24 @@
     "mailPreviewTitle": "Mail Preview",
     "mailPreviewDesc": "A B2B SaaS/API platform that previews email templates across real email clients and real devices. Reports how a sent email renders in clients like Gmail, Outlook, and Apple Mail with screenshots.",
     "mailPreviewLong": "The architecture is designed around a Next.js web UI, a NestJS (Fastify) API, Playwright plus SafariDriver/Appium client automation, a PostgreSQL metadata store, and Redis. The render pipeline is split into idempotent steps by a workflow engine, and multi-tenant isolation is enforced with PostgreSQL Row-Level Security. The project is in the product and architecture design phase.",
-    "techStack": "Tech Stack"
+    "techStack": "Tech Stack",
+    "detailsCta": "View Details",
+    "storeCta": "View on the App Store",
+    "detailBadge": "Product",
+    "overviewTitle": "About the Product",
+    "engineeringTitle": "Engineering Approach",
+    "relatedServicesTitle": "Related Services",
+    "backToProjects": "All Projects",
+    "statusLabel": "Status",
+    "gozcuTitle": "Gözcü",
+    "gozcuDesc": "A zero-config, self-hosted observability platform that monitors every environment from one place while your data stays on your own disks. It watches servers, applications, databases, queues and jobs with a single agent and a single protocol. Gözcü is the product’s working name.",
+    "gozcuLong": "Gözcü keeps metrics, logs and traces in its own stores for systems running on-prem, on a VPS, on cloud VMs, on Docker hosts and on PaaS, and produces alerts, incidents and reports. The agent written in Go and the .NET-based server components communicate over a single protocol defined with Protobuf. Two deployment models are targeted: a free self-hosted single box and a managed SaaS.",
+    "contentAutomationTitle": "Content Automation",
+    "contentAutomationDesc": "A multi-tenant SaaS platform that generates social media content with AI from your project knowledge and publishes it on your schedule, with approval or fully automatically, to X, Instagram, Facebook, LinkedIn and Telegram. The product’s brand name has not been finalized.",
+    "contentAutomationLong": "The platform consists of a Minimal API built on .NET 10 Clean Architecture and Hangfire workers that run scheduled jobs; local development is orchestrated with .NET Aspire. The interface is built with Next.js 16 and Tailwind CSS 4 on top of the WowSyler design system. PostgreSQL and Redis form the data layer and Cloudflare R2 handles media storage.",
+    "designSystemTitle": "WowSyler Design System",
+    "designSystemDesc": "A multi-theme, multi-platform central design system that serves all of our products. It produces light and dark themes per product from a single semantic token schema, and its web and React Native components are published in a live Storybook catalogue.",
+    "designSystemLong": "The design system includes 284 shadcn-based web components, 76 React Native components and around 990 stories. Components are mobile-first, accessible (WCAG AA), right-to-left ready and theme-agnostic. Packages are distributed through GitHub Packages and let us build the interface of every new product quickly on the same foundation."
   },
   "about": {
     "heroTitle": "About WowSyler Software & Technology",
@@ -248,7 +269,10 @@
     "proofSubtitle": "Our service offering is backed by the same stacks and architectural decisions we already use in our own products.",
     "ctaTitle": "Ready to Build Something Amazing?",
     "ctaText": "Contact our team and let's discuss how we can help you achieve your goals.",
-    "ctaBtn": "Get in Touch"
+    "ctaBtn": "Get in Touch",
+    "detailCta": "Service details",
+    "landingTitle": "Service Pages",
+    "landingSubtitle": "Explore the scope, process and frequently asked questions of each service on its own page."
   },
   "legalPages": {
     "sectionTitle": "Corporate & Legal",
@@ -735,6 +759,38 @@
     "privacyLabel": "Privacy Policy",
     "providerLabel": "Provider",
     "lastUpdatedLabel": "Last updated",
-    "backToApp": "Back to Car Parking Trainer"
+    "backToApp": "Back to Car Parking Trainer",
+    "storeCta": "Download on the App Store"
+  },
+  "serviceNames": {
+    "turnkey": "Turnkey Software Development",
+    "web": "Web Application Development",
+    "mobile": "Mobile App Development",
+    "ai": "AI Agents & Automation",
+    "game": "Game Development",
+    "maintenance": "Software Maintenance & Support"
+  },
+  "cta": {
+    "title": "Let’s talk about your project",
+    "text": "Tell us briefly what you need and we will clarify scope, timeline and delivery model together.",
+    "button": "Request a Proposal"
+  },
+  "serviceDetail": {
+    "badge": "Service",
+    "deliverablesTitle": "What We Deliver",
+    "processTitle": "How We Work",
+    "proofTitle": "Products We Built in This Area",
+    "proofSubtitle": "We apply the approach described here to our own products.",
+    "faqTitle": "Frequently Asked Questions",
+    "otherTitle": "Other Services"
+  },
+  "blog": {
+    "badge": "Blog",
+    "title": "Blog",
+    "subtitle": "Our notes on product development, turnkey projects and software maintenance.",
+    "readMore": "Read article",
+    "publishedLabel": "Published",
+    "backToBlog": "All Articles",
+    "relatedServiceLabel": "Related service"
   }
 }

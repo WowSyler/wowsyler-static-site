@@ -19,6 +19,9 @@ A bilingual (Turkish / English) corporate website built with **Next.js 16**, **T
 | `/novadermiq/terms` | NovaDermIQ terms of use and subscription |
 | `/carparking` | Car Parking Trainer mobile game page: features, support and FAQ (App Store support / marketing URL) |
 | `/carparking/privacy` | Car Parking Trainer privacy policy (App Store privacy policy URL) |
+| `/services/<slug>` | Service landing pages (turnkey, web, mobile, AI, game, maintenance) with FAQ and `Service` / `FAQPage` markup |
+| `/projects/<slug>` | Product detail page for every entry in `src/lib/projects.ts` |
+| `/blog`, `/blog/<slug>` | Articles that link to the service pages |
 
 Fisly legal texts in `src/content/fisly/legal.json` are generated from `docs/legal/*.md` in the app
 repository (`gider-gelir-takibi-app`); edit them there and regenerate, do not edit the JSON by hand.
@@ -52,6 +55,15 @@ npm run build
 
 Language is driven by the locale segment in the URL (`/en/`, `/tr/`).  
 Translation files live in `src/translations/en.json` and `src/translations/tr.json`.
+
+## SEO
+
+- **Adding a product:** add it to `PROJECTS` in `src/lib/projects.ts` (with a `slug`) and add `<key>Title` / `<key>Desc` / `<key>Long` to both translation files. The detail page, sitemap entry, `llms.txt` line and structured data are generated from that.
+- **Adding a service page:** add the key and localized slugs to `src/lib/services.ts` and the copy for both locales to `src/content/services.ts`.
+- **Adding an article:** register localized slugs and dates in `src/lib/blog.ts` and write both locales in `src/content/blog.ts`.
+- **Sitemap `lastmod`:** bump `CONTENT_LAST_MODIFIED` in `src/lib/routes.ts` when page content changes (articles use their own `updated` date).
+- **Localized slugs:** when a main or legal page slug changes, update `LOCALIZED_SLUG_PAIRS` in `next.config.ts` too; it redirects a slug requested under the wrong locale.
+- Structured data builders live in `src/lib/seo.ts`; public profiles of the company go in `ORGANIZATION_SAME_AS` there.
 
 ## Docker
 

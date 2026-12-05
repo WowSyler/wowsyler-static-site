@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { CARPARKING_COLOR, CARPARKING_PROVIDER, CARPARKING_SUPPORT_EMAIL, getCarParkingHref } from '@/lib/carparking';
+import { CARPARKING_APP_STORE_URL, CARPARKING_COLOR, CARPARKING_PROVIDER, CARPARKING_SUPPORT_EMAIL, getCarParkingHref } from '@/lib/carparking';
 
 const CARD_STYLE = {
   background: '#ffffff',
@@ -41,12 +41,15 @@ export default function CarParkingView() {
           <p className="text-base sm:text-lg max-w-2xl mx-auto mb-8" style={{ color: '#CBD5E0' }}>
             {f.intro}
           </p>
-          <div
-            className="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-medium"
-            style={{ background: 'rgba(255,255,255,0.08)', color: '#E2E8F0' }}
+          <a
+            href={CARPARKING_APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-6 py-3 rounded-xl text-sm font-semibold"
+            style={{ background: '#ffffff', color: '#0A2342' }}
           >
-            {f.storeSoon}
-          </div>
+            {f.storeCta}
+          </a>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {f.badges.map((badge) => (
               <span

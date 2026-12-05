@@ -4,7 +4,20 @@ import { getFislyHref } from '@/lib/fisly';
 import { getNovaDermIQHref } from '@/lib/novadermiq';
 import { getCarParkingHref } from '@/lib/carparking';
 import { LEGAL_PAGE_CONFIG } from '@/lib/legal';
-import { BASE_URL, getLocaleHomeHref, getMainPageHref } from '@/lib/routes';
+import { BLOG_POSTS } from '@/content/blog';
+import { SERVICE_CONTENT } from '@/content/services';
+import { BLOG_POST_KEYS } from '@/lib/blog';
+import { PROJECTS } from '@/lib/projects';
+import {
+  BASE_URL,
+  getBlogPostHref,
+  getLocaleHomeHref,
+  getMainPageHref,
+  getProjectHref,
+  getServiceHref,
+} from '@/lib/routes';
+import { SERVICE_KEYS } from '@/lib/services';
+import { getProjectCopy, getTranslations } from '@/lib/translations';
 
 export const dynamic = 'force-static';
 
@@ -12,7 +25,10 @@ function toAbsoluteUrl(pathname: string) {
   return `${BASE_URL}${pathname}`;
 }
 
+const STATUS_LABEL = { live: 'live', dev: 'in development', planned: 'planned' } as const;
+
 export function GET() {
+  const en = getTranslations('en');
   const body = [
     `# ${BRAND_SHORT}`,
     '',
@@ -20,7 +36,8 @@ export function GET() {
     '',
     '## Summary',
     '',
-    '- Public marketing site for a multilingual software engineering company.',
+    '- WowSyler is a software studio based in Istanbul that builds and ships its own web, mobile and game products.',
+    '- It also delivers turnkey software projects for clients, with maintenance and support after launch.',
     '- Primary languages: English and Turkish.',
     '- Canonical host: https://wowsyler.com',
     '- Public pages may be crawled, indexed, cited, and summarized by search engines and AI assistants.',
@@ -38,6 +55,27 @@ export function GET() {
     `- Turkish projects: ${toAbsoluteUrl(getMainPageHref('tr', 'projects'))}`,
     `- English contact: ${toAbsoluteUrl(getMainPageHref('en', 'contact'))}`,
     `- Turkish contact: ${toAbsoluteUrl(getMainPageHref('tr', 'contact'))}`,
+    '',
+    '## Services',
+    '',
+    ...SERVICE_KEYS.map(
+      (key) =>
+        `- [${SERVICE_CONTENT[key].en.h1}](${toAbsoluteUrl(getServiceHref('en', key))}): ${SERVICE_CONTENT[key].en.metaDescription} (Turkish: ${toAbsoluteUrl(getServiceHref('tr', key))})`,
+    ),
+    '',
+    '## Products',
+    '',
+    ...PROJECTS.map((project) => {
+      const copy = getProjectCopy(en, project.key);
+      return `- [${copy.title}](${toAbsoluteUrl(getProjectHref('en', project.slug))}) [${STATUS_LABEL[project.status]}]: ${copy.desc} (Turkish: ${toAbsoluteUrl(getProjectHref('tr', project.slug))})`;
+    }),
+    '',
+    '## Articles',
+    '',
+    ...BLOG_POST_KEYS.map(
+      (key) =>
+        `- [${BLOG_POSTS[key].en.title}](${toAbsoluteUrl(getBlogPostHref('en', key))}): ${BLOG_POSTS[key].en.description} (Turkish: ${toAbsoluteUrl(getBlogPostHref('tr', key))})`,
+    ),
     '',
     '## Policy Pages',
     '',

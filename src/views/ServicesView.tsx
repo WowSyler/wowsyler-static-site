@@ -4,7 +4,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PROJECTS, PROJECT_STATUS_STYLES, type ProjectKey, type ProjectStatus } from '@/lib/projects';
-import { getMainPageHref } from '@/lib/routes';
+import { getMainPageHref, getServiceHref } from '@/lib/routes';
+import { SERVICE_COLORS, SERVICE_KEYS } from '@/lib/services';
 
 const serviceConfig = [
   {
@@ -130,6 +131,9 @@ export default function ServicesView() {
     carParking: { title: t.projects.carParkingTitle, desc: t.projects.carParkingLong },
     cryptoBot: { title: t.projects.cryptoBotTitle, desc: t.projects.cryptoBotLong },
     mailPreview: { title: t.projects.mailPreviewTitle, desc: t.projects.mailPreviewLong },
+    gozcu: { title: t.projects.gozcuTitle, desc: t.projects.gozcuLong },
+    contentAutomation: { title: t.projects.contentAutomationTitle, desc: t.projects.contentAutomationLong },
+    designSystem: { title: t.projects.designSystemTitle, desc: t.projects.designSystemLong },
   };
 
   const projectSignals = PROJECTS.map((project) => ({
@@ -162,6 +166,38 @@ export default function ServicesView() {
           <p className="text-lg max-w-2xl mx-auto" style={{ color: '#94A3B8' }}>
             {t.services.heroSubtitle}
           </p>
+        </div>
+      </section>
+
+      {/* Service landing pages */}
+      <section className="pt-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: '#0A2342' }}>
+              {t.services.landingTitle}
+            </h2>
+            <p className="text-lg max-w-3xl mx-auto" style={{ color: '#64748B' }}>
+              {t.services.landingSubtitle}
+            </p>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {SERVICE_KEYS.map((key) => (
+              <li key={key}>
+                <Link
+                  href={getServiceHref(locale, key)}
+                  className="flex items-center justify-between gap-4 rounded-2xl p-6 transition-all hover:-translate-y-1"
+                  style={{ background: '#ffffff', border: '1px solid #E2E8F0', boxShadow: '0 2px 6px rgba(0,0,0,0.05)' }}
+                >
+                  <span className="font-bold text-base" style={{ color: '#0A2342' }}>
+                    {t.serviceNames[key]}
+                  </span>
+                  <span className="text-sm font-semibold flex-shrink-0" style={{ color: SERVICE_COLORS[key] }}>
+                    {t.services.detailCta} →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

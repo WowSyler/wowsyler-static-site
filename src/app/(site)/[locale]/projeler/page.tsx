@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import ProjectsView from '@/views/ProjectsView';
 import { BRAND_DISPLAY } from '@/lib/brand';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
-import { BASE_URL, getLocaleHomeHref, getMainPageHref } from '@/lib/routes';
+import { PROJECTS } from '@/lib/projects';
+import { buildBreadcrumbJsonLd, buildItemListJsonLd, buildPageMetadata } from '@/lib/seo';
+import { getProjectCopy, getTranslations } from '@/lib/translations';
+import { BASE_URL, getLocaleHomeHref, getMainPageHref, getProjectHref } from '@/lib/routes';
 
 export const dynamicParams = false;
 
@@ -33,10 +35,19 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ProjelerPage() {
-  const jsonLd = buildBreadcrumbJsonLd([
-    { name: 'Ana Sayfa', url: `${BASE_URL}${getLocaleHomeHref('tr')}` },
-    { name: 'Projeler', url: `${BASE_URL}${getMainPageHref('tr', 'projects')}` },
-  ]);
+  const t = getTranslations('tr');
+  const jsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: 'Ana Sayfa', url: `${BASE_URL}${getLocaleHomeHref('tr')}` },
+      { name: 'Projeler', url: `${BASE_URL}${getMainPageHref('tr', 'projects')}` },
+    ]),
+    buildItemListJsonLd(
+      PROJECTS.map((project) => ({
+        name: getProjectCopy(t, project.key).title,
+        url: `${BASE_URL}${getProjectHref('tr', project.slug)}`,
+      })),
+    ),
+  ];
 
   return (
     <>
