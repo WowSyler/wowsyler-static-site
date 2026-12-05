@@ -4,12 +4,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact';
+import { SERVICE_KEYS } from '@/lib/services';
 
 type ContactFormState = {
   name: string;
   email: string;
   subject: string;
   message: string;
+  projectType: string;
+  budget: string;
 };
 
 type SubmissionStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -19,6 +22,8 @@ const initialFormState: ContactFormState = {
   email: '',
   subject: '',
   message: '',
+  projectType: '',
+  budget: '',
 };
 
 export default function ContactView() {
@@ -31,7 +36,7 @@ export default function ContactView() {
 
   const handleFieldChange =
     (field: keyof ContactFormState) =>
-    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       setFormData((current) => ({
         ...current,
         [field]: event.target.value,
@@ -68,10 +73,13 @@ export default function ContactView() {
         return;
       }
 
+      // GA4 recommended event, so form submissions can be marked as a key event.
+      window.gtag?.('event', 'generate_lead', {
+        form_id: 'contact',
+        ...(formData.projectType ? { project_type: formData.projectType } : {}),
+      });
       setFormData(initialFormState);
       setStatus('success');
-      // GA4 recommended event, so form submissions can be marked as a key event.
-      window.gtag?.('event', 'generate_lead', { form_id: 'contact' });
     } catch {
       setErrorDetail('');
       setStatus('error');
@@ -225,6 +233,64 @@ export default function ContactView() {
                     onFocus={(e) => (e.currentTarget.style.borderColor = '#1E6FD9')}
                     onBlur={(e) => (e.currentTarget.style.borderColor = '#D1D5DB')}
                   />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-project-type"
+                      className="block text-sm font-semibold mb-2"
+                      style={{ color: '#374151' }}
+                    >
+                      {t.contact.projectTypeLabel}
+                    </label>
+                    <select
+                      id="contact-project-type"
+                      name="projectType"
+                      value={formData.projectType}
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
+                      style={{
+                        border: '1px solid #D1D5DB',
+                        background: '#F9FAFB',
+                        color: '#1A202C',
+                      }}
+                      onChange={handleFieldChange('projectType')}
+                    >
+                      <option value="">{t.contact.projectTypePlaceholder}</option>
+                      {SERVICE_KEYS.map((key) => (
+                        <option key={key} value={key}>
+                          {t.serviceNames[key]}
+                        </option>
+                      ))}
+                      <option value="other">{t.contact.projectTypeOther}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-budget"
+                      className="block text-sm font-semibold mb-2"
+                      style={{ color: '#374151' }}
+                    >
+                      {t.contact.budgetLabel}
+                    </label>
+                    <input
+                      id="contact-budget"
+                      type="text"
+                      name="budget"
+                      value={formData.budget}
+                      maxLength={80}
+                      placeholder={t.contact.budgetPlaceholder}
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
+                      style={{
+                        border: '1px solid #D1D5DB',
+                        background: '#F9FAFB',
+                        color: '#1A202C',
+                      }}
+                      onChange={handleFieldChange('budget')}
+                      onFocus={(e) => (e.currentTarget.style.borderColor = '#1E6FD9')}
+                      onBlur={(e) => (e.currentTarget.style.borderColor = '#D1D5DB')}
+                    />
+                  </div>
                 </div>
 
                 <div>

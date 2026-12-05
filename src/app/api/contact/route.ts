@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { BRAND_DISPLAY, BRAND_SHORT } from '@/lib/brand';
+import { SERVICE_KEYS } from '@/lib/services';
 
 // Same shape the mail gateway accepts (no whitespace, '@' or angle brackets in either part).
 const EMAIL_REGEX = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
@@ -9,12 +10,17 @@ const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 160;
 const MAX_SUBJECT_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
+const MAX_BUDGET_LENGTH = 80;
+// Optional field; only these values are accepted.
+const PROJECT_TYPES: readonly string[] = [...SERVICE_KEYS, 'other'];
 
 type ContactPayload = {
   name: string;
   email: string;
   subject: string;
   message: string;
+  projectType: string;
+  budget: string;
 };
 
 export const runtime = 'nodejs';
@@ -32,24 +38,30 @@ function escapeHtml(value: string) {
     .replaceAll("'", '&#39;');
 }
 
-function buildPlainTextEmail({ name, email, subject, message }: ContactPayload) {
+function buildPlainTextEmail({ name, email, subject, message, projectType, budget }: ContactPayload) {
   return [
     'New website contact submission',
     '',
     `Name: ${name}`,
     `Email: ${email}`,
     `Subject: ${subject}`,
+    ...(projectType ? [`Project type: ${projectType}`] : []),
+    ...(budget ? [`Budget: ${budget}`] : []),
     '',
     'Message:',
     message,
   ].join('\n');
 }
 
-function buildHtmlEmail({ name, email, subject, message }: ContactPayload) {
+function buildHtmlEmail({ name, email, subject, message, projectType, budget }: ContactPayload) {
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeSubject = escapeHtml(subject);
   const safeMessage = escapeHtml(message).replaceAll('\n', '<br />');
+  const optionalRows = [
+    projectType ? `<p><strong>Project type:</strong> ${escapeHtml(projectType)}</p>` : '',
+    budget ? `<p><strong>Budget:</strong> ${escapeHtml(budget)}</p>` : '',
+  ].join('');
 
   return `
     <div style="font-family: Arial, sans-serif; color: #0f172a; line-height: 1.6;">
@@ -57,6 +69,7 @@ function buildHtmlEmail({ name, email, subject, message }: ContactPayload) {
       <p><strong>Name:</strong> ${safeName}</p>
       <p><strong>Email:</strong> ${safeEmail}</p>
       <p><strong>Subject:</strong> ${safeSubject}</p>
+      ${optionalRows}
       <p><strong>Message:</strong></p>
       <div style="padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc;">
         ${safeMessage}
@@ -88,6 +101,14 @@ function validatePayload(payload: ContactPayload) {
 
   if (payload.message.length > MAX_MESSAGE_LENGTH) {
     return 'Message is too long.';
+  }
+
+  if (payload.projectType && !PROJECT_TYPES.includes(payload.projectType)) {
+    return 'Project type is not valid.';
+  }
+
+  if (payload.budget.length > MAX_BUDGET_LENGTH) {
+    return 'Budget is too long.';
   }
 
   return null;
@@ -129,6 +150,8 @@ export async function POST(request: Request) {
     email: normalizeText((rawBody as Record<string, unknown>)?.email),
     subject: normalizeText((rawBody as Record<string, unknown>)?.subject),
     message: normalizeText((rawBody as Record<string, unknown>)?.message),
+    projectType: normalizeText((rawBody as Record<string, unknown>)?.projectType),
+    budget: normalizeText((rawBody as Record<string, unknown>)?.budget),
   };
 
   const validationError = validatePayload(payload);

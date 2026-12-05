@@ -101,6 +101,9 @@ Notes:
   gateway: it may be queued (HTTP 202) and then fail to deliver, so the form reports success while the mail is lost.
   The sender name shown to the recipient is `WowSyler`.
 - Replies go to the visitor: the form's (validated) email address is sent as `replyTo`.
+- The form has two optional fields, **project type** (one of the service keys in `src/lib/services.ts`, or `other`) and
+  **budget range** (free text, max 80 characters). Both are added to the email when filled in; the API rejects an
+  unknown project type.
 - Gateway answers: `202`/`200` → success; `400`/`401`/`413` → permanent (check token / from address), the visitor
   sees a generic error (HTTP 502); `429`/`5xx`/timeout (15 s)/network → transient, the visitor sees a generic
   "try again later" (HTTP 503). Only the status code is logged — never the token or the gateway's response body.

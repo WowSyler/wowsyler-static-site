@@ -26,6 +26,7 @@ export interface ProjectDefinition {
   category: ProjectCategory;
   /** Public store listing, when the product is published. */
   storeUrl?: string;
+  /** Public site. Leave unset while the site is behind an access wall. */
   url?: string;
   /** Locale-relative path of an in-site product page (e.g. `fisly`). */
   path?: string;
@@ -64,7 +65,6 @@ export const PROJECTS: ProjectDefinition[] = [
     key: 'airdropBot',
     slug: 'airdropbot-pro',
     category: 'web',
-    url: 'https://airdropbotpro.com',
     status: 'dev',
     tech: [
       'Next.js',
@@ -83,7 +83,6 @@ export const PROJECTS: ProjectDefinition[] = [
     key: 'streea',
     slug: 'streea',
     category: 'web',
-    url: 'https://streea.com',
     status: 'dev',
     tech: [
       'Next.js',
