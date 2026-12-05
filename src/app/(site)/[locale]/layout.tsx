@@ -73,8 +73,9 @@ export default async function LocaleLayout({ children, params }: Props) {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
-          {children}
+          {/* Rendered first so keyboard users reach it before the page content; it is fixed to the bottom. */}
           <CookieConsent />
+          {children}
         </LanguageProvider>
       </body>
     </html>
