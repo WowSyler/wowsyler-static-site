@@ -10,6 +10,8 @@ type Props = {
 export const metadata: Metadata = {
   title: 'Fisly invitation',
   robots: { index: false, follow: false },
+  // The token is in the path: never send it as Referer to the next page or to third parties.
+  referrer: 'no-referrer',
 };
 
 /**

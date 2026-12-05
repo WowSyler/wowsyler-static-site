@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '../../globals.css';
 import { notFound } from 'next/navigation';
+import CookieConsent from '@/components/CookieConsent';
 import GoogleTag from '@/components/GoogleTag';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { BRAND_DISPLAY, BRAND_SHORT, LEGAL_COMPANY_NAME } from '@/lib/brand';
@@ -73,6 +74,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
           {children}
+          <CookieConsent />
         </LanguageProvider>
       </body>
     </html>

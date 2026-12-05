@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import '../globals.css';
-import GoogleTag from '@/components/GoogleTag';
 import { BRAND_DISPLAY, BRAND_SHORT, LEGAL_COMPANY_NAME } from '@/lib/brand';
 import { BASE_URL, DEFAULT_LOCALE } from '@/lib/routes';
 
@@ -41,11 +40,14 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Root layout for redirects and the Fisly invite fallback (`/fisly/i/{token}`). Google Analytics is
+ * intentionally not loaded here: the invite path carries a secret token.
+ */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang={DEFAULT_LOCALE}>
       <body>
-        <GoogleTag />
         {children}
       </body>
     </html>

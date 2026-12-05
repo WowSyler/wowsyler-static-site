@@ -7,6 +7,7 @@ import { SERVICE_KEYS } from '@/lib/services';
 import Logo from './Logo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact';
+import { OPEN_COOKIE_SETTINGS_EVENT } from '@/lib/analytics-privacy';
 
 export default function Footer() {
   const { t, locale } = useLanguage();
@@ -110,6 +111,16 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
+                  className="text-sm text-left transition-colors hover:text-white"
+                  style={{ color: '#94A3B8' }}
+                >
+                  {t.cookieConsent.settings}
+                </button>
+              </li>
             </ul>
           </div>
         </div>

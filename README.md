@@ -65,6 +65,25 @@ Translation files live in `src/translations/en.json` and `src/translations/tr.js
 - **Localized slugs:** when a main or legal page slug changes, update `LOCALIZED_SLUG_PAIRS` in `next.config.ts` too; it redirects a slug requested under the wrong locale.
 - Structured data builders live in `src/lib/seo.ts`; public profiles of the company go in `ORGANIZATION_SAME_AS` there.
 
+## Analytics & Cookie Consent
+
+- **Google Analytics 4** (`G-CYFH9YX9KR`) is consent-gated. `src/components/GoogleTag.tsx` only queues the
+  Consent Mode v2 defaults (everything `denied`); `src/components/CookieConsent.tsx` loads `gtag.js` only after the
+  visitor clicks *Accept analytics*. *Accept* and *Reject* are equally styled; the choice is stored in
+  `localStorage` (`wowsyler-cookie-consent`) and can be changed via *Cookie settings* in the footer. Rejecting after
+  accepting sets `ga-disable-G-CYFH9YX9KR`, updates consent to denied and deletes `_ga` / `_ga_CYFH9YX9KR`.
+  Advertising consent signals always stay denied; Google signals and ad personalization are off.
+- **URL privacy:** GA only receives `origin + path`; query string and fragment are dropped and secret-like path
+  segments are replaced with `:redacted` (`src/lib/analytics-privacy.ts`). `page_view` is sent manually on each
+  route change; in the GA4 web stream keep *Enhanced measurement → Page changes based on browser history events*
+  **off**, otherwise GA sends its own unsanitized `page_view` on client-side navigation.
+- **Excluded paths:** GA never loads under `/fisly/i/` (invite token in the path; the `(redirects)` layout has no GA,
+  and the page sends `Referrer-Policy: no-referrer`) or `/admin` (reserved). Add new token-bearing routes to
+  `ANALYTICS_EXCLUDED_PATH_PREFIXES`.
+- **Cloudflare Web Analytics** is injected by Cloudflare at the edge (not in this repo). Exclude `/fisly/i/*` there.
+- When analytics behavior changes, update the cookie and privacy policy texts in both translation files.
+- Tests: `npm test` (Node's built-in runner; needs Node ≥ 22.18 for native TypeScript stripping).
+
 ## Docker
 
 Build and run the production image locally:

@@ -283,7 +283,7 @@
     "websiteLabel": "Web sitesi",
     "emailLabel": "İletişim kanalı",
     "lastUpdatedLabel": "Son güncelleme",
-    "updatedAt": "16 Mart 2026",
+    "updatedAt": "5 Aralık 2026",
     "contactTitle": "Başvuru & İletişim",
     "contactText": "Gizlilik, kişisel veri veya yasal talepleriniz için iletişim formunu ya da yayınlanan iletişim kanalını kullanabilirsiniz. Başvurular yürürlükteki Türk mevzuatı ve operasyonel yükümlülükler doğrultusunda değerlendirilir.",
     "contactCta": "Ekibimizle iletişime geçin",
@@ -310,6 +310,7 @@
               "İletişim formu veya e-posta yoluyla gönüllü olarak paylaştığınız kimlik ve iletişim bilgileri.",
               "İş iletişimi sırasında paylaştığınız mesaj içerikleri, proje detayları ve yazışma kayıtları.",
               "Hosting, CDN ve altyapı katmanları tarafından oluşturulan teknik bağlantı, IP, tarayıcı ve güvenlik kayıtları.",
+              "Yalnızca analitik çerezleri kabul etmeniz halinde Google Analytics aracılığıyla toplanan web sitesi kullanım verileri ile Cloudflare Web Analytics tarafından toplanan toplulaştırılmış, çerezsiz ziyaret ve performans verileri.",
               "Operasyonel veya hukuki uyum için gerekebilecek talep, onay ve takip kayıtları."
             ]
           },
@@ -327,7 +328,7 @@
           {
             "title": "Aktarım, saklama ve muhafaza",
             "paragraphs": [
-              "Veriler, web sitesi ve iletişim kanallarının işletilmesi için gerekli olduğu ölçüde dikkatle seçilmiş hosting, CDN, altyapı ve e-posta servis sağlayıcıları ile işlenebilir. Erişim, yetkili personel ve hizmet kapsamı ile sınırlı servis sağlayıcılarla kısıtlanır.",
+              "Veriler, web sitesi ve iletişim kanallarının işletilmesi için gerekli olduğu ölçüde dikkatle seçilmiş hosting, CDN, altyapı, e-posta ve analitik servis sağlayıcıları (Cloudflare; yalnızca analitik onayınız varsa Google) ile işlenebilir. Bu sağlayıcıların bir kısmı verileri bulunduğunuz ülke dışında işleyebilir. Erişim, yetkili personel ve hizmet kapsamı ile sınırlı servis sağlayıcılarla kısıtlanır.",
               "Kişisel veriler satılmaz. Kayıtlar yalnızca iletişim, güvenlik, uyum veya gelecekteki sözleşmesel değerlendirme açısından makul ölçüde gerekli olduğu süre boyunca saklanır."
             ]
           },
@@ -365,7 +366,8 @@
             "bullets": [
               "Ziyaretçilerin gönüllü olarak paylaştığı iletişim bilgileri ve iş talebi içerikleri.",
               "Altyapı servisleri tarafından oluşturulan IP, cihaz, tarayıcı ve istek günlükleri gibi teknik meta veriler.",
-              "Talepleri yanıtlamak veya potansiyel iş birliklerini takip etmek için gereken operasyonel iletişim kayıtları."
+              "Talepleri yanıtlamak veya potansiyel iş birliklerini takip etmek için gereken operasyonel iletişim kayıtları.",
+              "Analitik çerezleri kabul ederseniz Google Analytics aracılığıyla toplanan web sitesi kullanım verileri; her durumda Cloudflare Web Analytics tarafından toplanan toplulaştırılmış, çerezsiz ziyaret ve performans verileri."
             ]
           },
           {
@@ -376,7 +378,15 @@
             "bullets": [
               "İletişim taleplerini ve iş birliği başvurularını yanıtlamak.",
               "Proje kapsamını, teknik ihtiyaçları ve hizmet uyumunu değerlendirmek.",
-              "Web sitesini etkileyen kötüye kullanım, suistimal veya teknik anormallikleri izlemek."
+              "Web sitesini etkileyen kötüye kullanım, suistimal veya teknik anormallikleri izlemek.",
+              "Aşağıda açıklanan analitik araçlarla web sitesinin nasıl kullanıldığını ve nasıl performans gösterdiğini anlamak."
+            ]
+          },
+          {
+            "title": "Web sitesi analitiği",
+            "paragraphs": [
+              "Yalnızca analitik çerezleri kabul etmeniz durumunda, web sitesinin nasıl kullanıldığını ölçmek için Google tarafından sağlanan Google Analytics 4'ü kullanırız. Bu durumda Google'a sorgu parametreleri ve parça tanımlayıcıları olmadan (tanımlayıcı niteliğindeki kısımları çıkarılmış) sayfa adresi, sayfa başlığı, aynı şekilde sadeleştirilmiş yönlendiren sayfa, tarayıcı ve cihaz bilgileri, IP adresinizden türetilen yaklaşık konum ve sayfa kaydırma, harici bağlantı tıklamaları, dosya indirmeleri, gömülü video etkileşimleri, form etkileşimleri ile başarılı bir iletişim formu gönderimi gibi etkileşim olayları (formlara yazdığınız içerik asla iletilmez) iletilir. Google sinyalleri ve reklam kişiselleştirmesi kapalıdır. Google bu verileri Amerika Birleşik Devletleri dahil bulunduğunuz ülke dışında işleyebilir. Onayınız olmadan Google Analytics yüklenmez; onayınızı alt bilgideki \"Çerez ayarları\" bağlantısıyla istediğiniz zaman geri alabilirsiniz.",
+              "Web sitesini sunan Cloudflare ayrıca çerezsiz Web Analytics hizmeti sağlar: çerez, parmak izi (fingerprinting) veya siteler arası takip olmadan toplulaştırılmış ziyaret ve performans verileri (sayfa görüntülemeleri, yönlendiren siteler, tarayıcı ve cihaz türü, ülke ve yüklenme süreleri gibi). Bu verilerin alıcısı Cloudflare'dir. Çerez adları ve süreleri dahil ayrıntılar Çerez Politikası'nda yer alır."
             ]
           },
           {
@@ -389,7 +399,7 @@
           {
             "title": "Üçüncü taraf servisler ve güncellemeler",
             "paragraphs": [
-              "Web sitesi; erişilebilir ve işlevsel kalabilmek için üçüncü taraf hosting, CDN ve e-posta altyapı servislerinden yararlanabilir. Gizlilik uygulamalarımızda önemli bir değişiklik olduğunda bu sayfa güncellenir.",
+              "Web sitesi; erişilebilir, işlevsel ve ölçülebilir kalabilmek için üçüncü taraf hosting, CDN (Cloudflare), e-posta altyapısı ve analitik (onayınızla Google Analytics, Cloudflare Web Analytics) servis sağlayıcılarından yararlanır. Gizlilik uygulamalarımızda önemli bir değişiklik olduğunda bu sayfa güncellenir.",
               "Bu web sitesi kapsamında şu anda kullanıcı hesabı veya davranış temelli reklam profili işletilmemektedir."
             ]
           }
@@ -399,41 +409,59 @@
         "navLabel": "Çerez Politikası",
         "eyebrow": "Çerezler",
         "title": "Çerez Politikası",
-        "subtitle": "Web sitesi sürekliliği, güvenlik ve performans için kullanılan çerezler ve benzeri teknik mekanizmalar hakkında bilgi verir.",
+        "subtitle": "Bu web sitesinin hangi çerezleri ve benzeri teknolojileri, hangi amaçla ve ne kadar süreyle kullandığını ve bunları nasıl yönetebileceğinizi açıklar.",
         "sections": [
           {
             "title": "Çerez nedir?",
             "paragraphs": [
-              "Çerezler; süreklilik, güvenlik ve kullanıcı deneyimini desteklemek amacıyla tarayıcıda saklanabilen veya istek sırasında kullanılan küçük veri dosyaları ya da benzeri teknik tanımlayıcılardır."
+              "Çerezler, tarayıcınızda saklanan küçük veri dosyalarıdır. Tarayıcı yerel depolaması (local storage) veya ölçüm betikleri gibi benzeri teknolojiler de cihazınızda bilgi saklayabilir, okuyabilir ya da bir sayfa ziyareti hakkında bilgi toplayabilir."
             ]
           },
           {
-            "title": "Bu sitede neler kullanılabilir?",
+            "title": "Zorunlu mekanizmalar",
             "paragraphs": [
-              "Mevcut kurulumumuz bilinçli olarak hafiftir. Gerektiğinde uygulama, hosting, CDN veya güvenlik katmanları tarafından sağlanan temel teknik mekanizmalardan yararlanabiliriz."
+              "Hosting, CDN ve güvenlik katmanlarımız, sayfaların güvenli biçimde sunulması ve web sitesinin erişilebilir kalması için zorunlu teknik mekanizmalar kullanabilir. Bunlar için onayınız gerekmez."
             ],
             "bullets": [
-              "Güvenli sayfa sunumu için gerekli oturum veya istek sürekliliği mekanizmaları.",
-              "Altyapı seviyesinde güvenlik, hız sınırlama, cache veya kötüye kullanımı önleme tanımlayıcıları.",
-              "Web sitesini erişilebilir ve güvenilir tutmak için zorunlu teknik saklama mekanizmaları."
+              "Altyapı seviyesinde güvenlik, hız sınırlama, önbellekleme veya kötüye kullanımı önleme mekanizmaları.",
+              "Çerez tercihiniz: tarayıcınızın yerel depolamasında \"wowsyler-cookie-consent\" anahtarı altında (tercih ve tercih zamanı) saklanır. Bir çerez değildir, bize gönderilmez ve tarayıcı verilerinizi silene veya tercihinizi değiştirene kadar kalır."
             ]
           },
           {
-            "title": "Bilinçli olarak kullanmadıklarımız",
+            "title": "Analitik çerezler: Google Analytics 4 (yalnızca onayınızla)",
             "paragraphs": [
-              "Mevcut web sitesi kurulumunda reklam, yeniden pazarlama veya zorunlu olmayan davranışsal takip çerezlerini bilinçli olarak kullanmıyoruz."
+              "Ziyaretçilerin web sitesini nasıl kullandığını (örneğin hangi sayfaların ziyaret edildiğini ve ziyaretçilerin siteye nereden geldiğini) anlamak için Google tarafından sağlanan Google Analytics 4'ü kullanıyoruz. Çerez bildiriminde \"Analitiği kabul et\" seçeneğine tıklamadığınız sürece Google Analytics hiç yüklenmez. Bir tercih yapmadığınızda veya reddettiğinizde hiçbir Google Analytics betiği yüklenmez ve hiçbir Google Analytics çerezi yerleştirilmez.",
+              "Kabul ederseniz Google'a şu bilgiler iletilir: görüntülediğiniz sayfanın adresi (sorgu parametreleri ve parça tanımlayıcıları olmadan, adresin tanımlayıcı niteliğindeki kısımları çıkarılmış olarak), sayfa başlığı, aynı şekilde sadeleştirilmiş yönlendiren sayfa, tarayıcınız ve cihazınız hakkında teknik bilgiler, IP adresinizden türetilen yaklaşık konum ve sayfa kaydırma, harici bağlantı tıklamaları, dosya indirmeleri, gömülü video etkileşimleri, form etkileşimleri ile başarılı bir iletişim formu gönderimi gibi etkileşim olayları (formlara yazdığınız içerik asla iletilmez). Google sinyalleri ve reklam kişiselleştirmesi kapalıdır, reklam onay sinyalleri her zaman reddedilmiş durumdadır; bu nedenle veriler tarafımızca reklam amacıyla kullanılmaz. Google bu verileri, Amerika Birleşik Devletleri dahil olmak üzere bulunduğunuz ülke dışındaki sunucularda işleyebilir. Veriler, Google Analytics mülkümüzde yapılandırılan saklama süresine göre tutulur."
+            ],
+            "bullets": [
+              "_ga: Google Analytics 4 tarafından ziyaretçileri birbirinden ayırt etmek için yerleştirilir. Süre: 2 yıl, her ziyarette yenilenir. Alıcı: Google. Yalnızca onaydan sonra yerleştirilir.",
+              "_ga_CYFH9YX9KR: Google Analytics 4 tarafından bu web sitesinin analitik mülküne ait oturum durumunu tutmak için yerleştirilir. Süre: 2 yıl, her ziyarette yenilenir. Alıcı: Google. Yalnızca onaydan sonra yerleştirilir."
             ]
           },
           {
-            "title": "Çerezleri yönetme",
+            "title": "Çerezsiz analitik: Cloudflare Web Analytics",
             "paragraphs": [
-              "Çoğu tarayıcı, çerezleri gizlilik ayarları üzerinden görüntülemenize, engellemenize veya silmenize izin verir. Zorunlu çerezlerin engellenmesi bazı site fonksiyonlarının erişilebilirliğini veya güvenlik davranışını etkileyebilir."
+              "Web sitesi Cloudflare üzerinden sunulur ve Cloudflare sayfalara kendi Web Analytics betiğini ekler. Cloudflare Web Analytics çerez yerleştirmez, yerel depolama kullanmaz, parmak izi (fingerprinting) yöntemine başvurmaz ve ziyaretçileri siteler arasında takip etmez. Sayfa görüntülemeleri, yönlendiren siteler, tarayıcı ve cihaz türü, ülke ve sayfa yüklenme süreleri gibi toplulaştırılmış ziyaret ve performans verileri toplar. Bu verilerin alıcısı Cloudflare'dir.",
+              "Cihazınızda hiçbir şey saklamadığı ve tek tek ziyaretçileri tanımlamadığı için çerez tercihinizden bağımsız olarak çalışır."
             ]
           },
           {
-            "title": "Gelecekteki değişiklikler",
+            "title": "Kullanmadıklarımız",
             "paragraphs": [
-              "İleride analitik, pazarlama veya ek zorunlu olmayan teknolojiler kullanıma alınırsa bu politika, değişiklikten önce veya değişiklikle birlikte güncellenecektir."
+              "Bu web sitesinde reklam, yeniden pazarlama veya siteler arası takip çerezleri kullanmıyoruz."
+            ]
+          },
+          {
+            "title": "Tercihinizi yönetme veya geri alma",
+            "paragraphs": [
+              "Tercihinizi web sitesinin alt bilgisindeki \"Çerez ayarları\" bağlantısıyla istediğiniz zaman değiştirebilirsiniz. Kabul ettikten sonra analitiği reddederseniz Google Analytics ziyaretinizin geri kalanında devre dışı bırakılır, _ga ve _ga_CYFH9YX9KR çerezleri silinir ve sonraki ziyaretlerinizde yeniden yüklenmez.",
+              "Çerezleri ve yerel depolamayı tarayıcınızın gizlilik ayarlarından da silebilirsiniz; bu durumda çerez bildirimi tercihinizi yeniden sorar. Zorunlu mekanizmaların engellenmesi bazı site fonksiyonlarının erişilebilirliğini veya güvenliğini etkileyebilir."
+            ]
+          },
+          {
+            "title": "Değişiklikler",
+            "paragraphs": [
+              "Zorunlu olmayan başka teknolojiler kullanmaya başlarsak bu politikayı güncelleyecek ve gerekli olduğu durumlarda kullanmadan önce onayınızı isteyeceğiz."
             ]
           }
         ]
@@ -477,6 +505,16 @@
         ]
       }
     }
+  },
+  "cookieConsent": {
+    "title": "Çerez tercihleri",
+    "description": "İzninizle, ziyaretçilerin bu siteyi nasıl kullandığını anlamak için Google Analytics çerezlerini kullanıyoruz. Bu çerezler yalnızca kabul ederseniz yerleştirilir; tercihinizi alt bilgideki \"Çerez ayarları\" bağlantısından istediğiniz zaman değiştirebilirsiniz. Cloudflare Web Analytics çerez kullanmadan çalışır.",
+    "policyLink": "Çerez Politikası",
+    "accept": "Analitiği kabul et",
+    "reject": "Analitiği reddet",
+    "settings": "Çerez ayarları",
+    "currentGranted": "Mevcut tercih: analitik çerezler kabul edildi.",
+    "currentDenied": "Mevcut tercih: analitik çerezler reddedildi."
   },
   "fisly": {
     "eyebrow": "Mobil uygulama · iOS ve Android",

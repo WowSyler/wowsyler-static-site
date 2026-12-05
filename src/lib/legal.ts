@@ -62,12 +62,12 @@ export const LEGAL_PAGE_CONFIG: Record<LegalPageKey, LegalPageConfig> = {
       en: {
         title: 'Cookie Policy',
         description:
-          'Learn about the essential cookies and similar technical mechanisms used by WowSyler Software & Technology for website continuity and security.',
+          'Learn which cookies and similar technologies WowSyler Software & Technology uses: essential mechanisms, consent-based Google Analytics, and cookieless Cloudflare Web Analytics.',
       },
       tr: {
         title: 'Çerez Politikası',
         description:
-          'WowSyler Yazılım ve Teknoloji tarafından site sürekliliği ve güvenlik amacıyla kullanılan temel çerezler ve benzeri teknik mekanizmalar hakkında bilgi alın.',
+          'WowSyler Yazılım ve Teknoloji tarafından kullanılan zorunlu mekanizmalar, onaya bağlı Google Analytics ve çerezsiz Cloudflare Web Analytics hakkında bilgi alın.',
       },
     },
   },
@@ -103,8 +103,8 @@ const LEGAL_PAGE_KEYWORDS: Record<LegalPageKey, Record<SupportedLocale, string[]
     tr: ['gizlilik politikası', 'web sitesi gizlilik politikası', 'veri kullanımı politikası', 'veri koruma politikası'],
   },
   cookiePolicy: {
-    en: ['cookie policy', 'website cookies', 'essential cookies', 'cookie usage policy'],
-    tr: ['çerez politikası', 'web sitesi çerezleri', 'zorunlu çerezler', 'çerez kullanımı politikası'],
+    en: ['cookie policy', 'website cookies', 'analytics cookies', 'cookie consent'],
+    tr: ['çerez politikası', 'web sitesi çerezleri', 'analitik çerezler', 'çerez onayı'],
   },
   legalInformation: {
     en: ['legal information', 'website legal notice', 'intellectual property notice', 'website terms'],
