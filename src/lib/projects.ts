@@ -36,9 +36,9 @@ export interface ProjectDefinition {
 }
 
 export const PROJECT_STATUS_STYLES: Record<ProjectStatus, { bg: string; fg: string }> = {
-  live: { bg: '#DCFCE7', fg: '#16A34A' },
-  dev: { bg: '#FEF3C7', fg: '#D97706' },
-  planned: { bg: '#E0E7FF', fg: '#4F46E5' },
+  live: { bg: '#DCFCE7', fg: '#166534' },
+  dev: { bg: '#FEF3C7', fg: '#92400E' },
+  planned: { bg: '#E0E7FF', fg: '#3730A3' },
 };
 
 export const PROJECTS: ProjectDefinition[] = [

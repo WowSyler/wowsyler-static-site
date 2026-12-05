@@ -49,9 +49,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-sm uppercase tracking-wider mb-4" style={{ color: '#E2E8F0' }}>
+            <h2 className="font-semibold text-sm uppercase tracking-wider mb-4" style={{ color: '#E2E8F0' }}>
               {t.footer.quickLinks}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {[
                 { href: `/${locale}/`, label: t.nav.home },
@@ -76,9 +76,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-semibold text-sm uppercase tracking-wider mb-4" style={{ color: '#E2E8F0' }}>
+            <h2 className="font-semibold text-sm uppercase tracking-wider mb-4" style={{ color: '#E2E8F0' }}>
               {t.footer.services}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {SERVICE_KEYS.map((key) => (
                 <li key={key}>
@@ -95,9 +95,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-sm uppercase tracking-wider mb-4" style={{ color: '#E2E8F0' }}>
+            <h2 className="font-semibold text-sm uppercase tracking-wider mb-4" style={{ color: '#E2E8F0' }}>
               {t.legalPages.sectionTitle}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {legalLinks.map((link) => (
                 <li key={link.href}>
@@ -119,13 +119,13 @@ export default function Footer() {
           className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8"
           style={{ borderTop: '1px solid #1E3A5F' }}
         >
-          <p className="text-xs" style={{ color: '#64748B' }}>
+          <p className="text-xs" style={{ color: '#94A3B8' }}>
             &copy; {year} {LEGAL_COMPANY_NAME}. {t.footer.rights}
           </p>
           {PUBLIC_CONTACT_EMAIL && (
             <div className="flex items-center gap-1.5">
               <div className="w-2 h-2 rounded-full" style={{ background: '#00B4D8' }} />
-              <span className="text-xs" style={{ color: '#64748B' }}>
+              <span className="text-xs" style={{ color: '#94A3B8' }}>
                 {PUBLIC_CONTACT_EMAIL}
               </span>
             </div>

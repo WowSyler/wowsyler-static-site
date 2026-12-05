@@ -161,7 +161,7 @@ export default function Header() {
               <button
                 onClick={() => switchLocale('tr')}
                 className="px-3 py-1.5 text-xs font-semibold transition-colors"
-                aria-label="Türkçe"
+                aria-label="TR - Türkçe"
                 style={{
                   background: locale === 'tr' ? '#0A2342' : '#ffffff',
                   color: locale === 'tr' ? '#ffffff' : '#4A5568',
@@ -172,7 +172,7 @@ export default function Header() {
               <button
                 onClick={() => switchLocale('en')}
                 className="px-3 py-1.5 text-xs font-semibold transition-colors"
-                aria-label="English"
+                aria-label="EN - English"
                 style={{
                   background: locale === 'en' ? '#0A2342' : '#ffffff',
                   color: locale === 'en' ? '#ffffff' : '#4A5568',
