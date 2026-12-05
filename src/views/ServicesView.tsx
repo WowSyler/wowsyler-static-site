@@ -129,7 +129,6 @@ export default function ServicesView() {
     glowScan: { title: t.projects.glowScanTitle, desc: t.projects.glowScanLong },
     chassis: { title: t.projects.chassisTitle, desc: t.projects.chassisLong },
     carParking: { title: t.projects.carParkingTitle, desc: t.projects.carParkingLong },
-    cryptoBot: { title: t.projects.cryptoBotTitle, desc: t.projects.cryptoBotLong },
     mailPreview: { title: t.projects.mailPreviewTitle, desc: t.projects.mailPreviewLong },
     gozcu: { title: t.projects.gozcuTitle, desc: t.projects.gozcuLong },
     contentAutomation: { title: t.projects.contentAutomationTitle, desc: t.projects.contentAutomationLong },

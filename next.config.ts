@@ -16,6 +16,13 @@ const LOCALIZED_SLUG_PAIRS: Array<[string, string]> = [
   ['legal-information', 'yasal-bilgiler'],
 ];
 
+/** Old product slugs ([old, new]); products are named after their domains. */
+const RENAMED_PROJECT_SLUGS: Array<[string, string]> = [
+  ['appointment-platform', 'greetside'],
+  ['dolap', 'closetkin'],
+  ['content-automation', 'postaven'],
+];
+
 const SECURITY_HEADERS = [
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -29,10 +36,16 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   async redirects() {
-    return LOCALIZED_SLUG_PAIRS.flatMap(([en, tr]) => [
-      { source: `/tr/${en}`, destination: `/tr/${tr}/`, permanent: true },
-      { source: `/en/${tr}`, destination: `/en/${en}/`, permanent: true },
-    ]);
+    return [
+      ...LOCALIZED_SLUG_PAIRS.flatMap(([en, tr]) => [
+        { source: `/tr/${en}`, destination: `/tr/${tr}/`, permanent: true },
+        { source: `/en/${tr}`, destination: `/en/${en}/`, permanent: true },
+      ]),
+      ...RENAMED_PROJECT_SLUGS.flatMap(([from, to]) => [
+        { source: `/tr/projeler/${from}`, destination: `/tr/projeler/${to}/`, permanent: true },
+        { source: `/en/projects/${from}`, destination: `/en/projects/${to}/`, permanent: true },
+      ]),
+    ];
   },
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }];

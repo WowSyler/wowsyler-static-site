@@ -9,7 +9,6 @@ export type ProjectKey =
   | 'glowScan'
   | 'chassis'
   | 'carParking'
-  | 'cryptoBot'
   | 'mailPreview'
   | 'gozcu'
   | 'contentAutomation'
@@ -26,7 +25,7 @@ export interface ProjectDefinition {
   category: ProjectCategory;
   /** Public store listing, when the product is published. */
   storeUrl?: string;
-  /** Public site. Leave unset while the site is behind an access wall. */
+  /** Product's own domain. */
   url?: string;
   /** Locale-relative path of an in-site product page (e.g. `fisly`). */
   path?: string;
@@ -65,6 +64,7 @@ export const PROJECTS: ProjectDefinition[] = [
     key: 'airdropBot',
     slug: 'airdropbot-pro',
     category: 'web',
+    url: 'https://airdropbotpro.com',
     status: 'dev',
     tech: [
       'Next.js',
@@ -83,6 +83,7 @@ export const PROJECTS: ProjectDefinition[] = [
     key: 'streea',
     slug: 'streea',
     category: 'web',
+    url: 'https://streea.com',
     status: 'dev',
     tech: [
       'Next.js',
@@ -100,8 +101,9 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'randevu',
-    slug: 'appointment-platform',
+    slug: 'greetside',
     category: 'web',
+    url: 'https://greetside.com',
     status: 'dev',
     tech: [
       '.NET 10',
@@ -121,6 +123,7 @@ export const PROJECTS: ProjectDefinition[] = [
     key: 'inspectRelease',
     slug: 'inspectrelease',
     category: 'web',
+    url: 'https://inspectrelease.com',
     status: 'dev',
     tech: [
       'Next.js 15',
@@ -138,8 +141,9 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'dolap',
-    slug: 'dolap',
+    slug: 'closetkin',
     category: 'mobile',
+    url: 'https://closetkin.com',
     status: 'dev',
     tech: [
       '.NET 10',
@@ -221,22 +225,6 @@ export const PROJECTS: ProjectDefinition[] = [
     color: '#0D9488',
   },
   {
-    key: 'cryptoBot',
-    slug: 'cryptobot',
-    category: 'platform',
-    status: 'planned',
-    tech: [
-      'Next.js',
-      '.NET Core',
-      'Python',
-      'PostgreSQL',
-      'TimescaleDB',
-      'RabbitMQ',
-      'Redis',
-    ],
-    color: '#D97706',
-  },
-  {
     key: 'mailPreview',
     slug: 'mail-preview',
     category: 'platform',
@@ -262,8 +250,9 @@ export const PROJECTS: ProjectDefinition[] = [
   },
   {
     key: 'contentAutomation',
-    slug: 'content-automation',
+    slug: 'postaven',
     category: 'web',
+    url: 'https://postaven.com',
     status: 'dev',
     tech: ['.NET 10', 'Hangfire', '.NET Aspire', 'Next.js 16', 'Tailwind CSS 4', 'PostgreSQL', 'Redis', 'Cloudflare R2', 'LLM'],
     color: '#9333EA',

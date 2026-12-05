@@ -90,7 +90,6 @@ export default function HomeView() {
     glowScan: { title: t.projects.glowScanTitle, desc: t.projects.glowScanDesc },
     chassis: { title: t.projects.chassisTitle, desc: t.projects.chassisDesc },
     carParking: { title: t.projects.carParkingTitle, desc: t.projects.carParkingDesc },
-    cryptoBot: { title: t.projects.cryptoBotTitle, desc: t.projects.cryptoBotDesc },
     mailPreview: { title: t.projects.mailPreviewTitle, desc: t.projects.mailPreviewDesc },
     gozcu: { title: t.projects.gozcuTitle, desc: t.projects.gozcuDesc },
     contentAutomation: { title: t.projects.contentAutomationTitle, desc: t.projects.contentAutomationDesc },
