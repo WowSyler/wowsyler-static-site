@@ -1,3 +1,5 @@
+> **Önce `CLAUDE.md`:** Bu repoda bağlayıcı talimat dosyası `CLAUDE.md`'dir. Herhangi bir işe başlamadan önce `CLAUDE.md` dosyasını oku; bu dosyayla çelişen her noktada `CLAUDE.md` geçerlidir. Tüm projelerin genel durumu: `../CLAUDE.md`.
+
 These instructions apply to the entire repository.
 - This is a Next.js 16 App Router site for WowSyler.
 - The app is bilingual (Turkish / English) and uses locale-based routing such as `/en/...` and `/tr/...`.
