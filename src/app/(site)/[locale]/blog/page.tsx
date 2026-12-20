@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildPageMetadata({
     locale: currentLocale,
     title: `${t.blog.title} | ${BRAND_DISPLAY[currentLocale]}`,
-    description: t.blog.subtitle,
+    description: t.blog.metaDescription,
     alternates: { en: getBlogIndexHref('en'), tr: getBlogIndexHref('tr') },
   });
 }

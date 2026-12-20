@@ -107,6 +107,7 @@ export default function HomeView() {
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <Header />
+      <main>
 
       {/* Hero */}
       <section
@@ -136,7 +137,7 @@ export default function HomeView() {
             style={{ color: '#ffffff' }}
           >
             <span style={{ color: '#00B4D8' }}>Wow</span>
-            <span style={{ color: '#ffffff' }}>Syler</span>
+            <span style={{ color: '#ffffff' }}>Syler</span>{' '}
             <br />
             <span style={{ color: '#ffffff' }}>{t.home.heroTitleSub}</span>
           </h1>
@@ -369,6 +370,8 @@ export default function HomeView() {
           </Link>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

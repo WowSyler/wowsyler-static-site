@@ -112,7 +112,33 @@
     "contentAutomationLong": "Platform, .NET 10 Clean Architecture üzerine kurulu bir Minimal API ve zamanlanmış işleri yürüten Hangfire worker’larından oluşur; yerel geliştirme .NET Aspire ile orkestre edilir. Arayüz Next.js 16 ve Tailwind CSS 4 ile, WowSyler tasarım sistemi kullanılarak geliştirilir. PostgreSQL ve Redis veri katmanını, Cloudflare R2 medya depolamasını üstlenir.",
     "designSystemTitle": "WowSyler Tasarım Sistemi",
     "designSystemDesc": "Ürünlerimizin tamamına hizmet eden çok temalı, çok platformlu merkezi tasarım sistemi. Tek semantik token şemasından ürün başına açık ve koyu temalar üretir; web ve React Native bileşenleri canlı bir Storybook kataloğunda yayınlanır.",
-    "designSystemLong": "Tasarım sistemi; shadcn tabanlı 284 web bileşeni, 76 React Native bileşeni ve yaklaşık 990 story içerir. Bileşenler mobil öncelikli, erişilebilir (WCAG AA), sağdan sola (RTL) destekli ve temadan bağımsızdır. Paketler GitHub Packages üzerinden dağıtılır ve her yeni ürünün arayüzünü aynı temelden hızla kurmamızı sağlar."
+    "designSystemLong": "Tasarım sistemi; shadcn tabanlı 284 web bileşeni, 76 React Native bileşeni ve yaklaşık 990 story içerir. Bileşenler mobil öncelikli, erişilebilir (WCAG AA), sağdan sola (RTL) destekli ve temadan bağımsızdır. Paketler GitHub Packages üzerinden dağıtılır ve her yeni ürünün arayüzünü aynı temelden hızla kurmamızı sağlar.",
+    "textManipulatorTagline": "Metin İş Akışı Otomasyon Aracı",
+    "airdropBotTagline": "EVM Ağları İçin Çoklu Cüzdan Airdrop Botu",
+    "streeaTagline": "Film, Dizi, Oyun ve Kitap Keşif Platformu",
+    "randevuTagline": "Online Randevu ve Rezervasyon Platformu",
+    "inspectReleaseTagline": "Deploy Sonrası Görsel Regresyon Testi",
+    "dolapTagline": "Yapay Zekâ Destekli Akıllı Gardırop Uygulaması",
+    "giderGelirTagline": "Yapay Zekâlı Gider Takip Uygulaması",
+    "glowScanTagline": "Yapay Zekâ ile Yüz ve Cilt Analizi Uygulaması",
+    "chassisTagline": "Araç Auto-Battler Mobil Oyunu",
+    "carParkingTagline": "Park Simülasyonu ve Eğitim Oyunu",
+    "mailPreviewTagline": "E-posta İstemci Önizleme ve Test API’si",
+    "gozcuTagline": "Self-Hosted İzleme (Observability) Platformu",
+    "contentAutomationTagline": "Yapay Zekâ ile Sosyal Medya İçerik Otomasyonu",
+    "designSystemTagline": "Çok Temalı, Çok Platformlu",
+    "factsTitle": "Ürün Bilgileri",
+    "categoryLabel": "Kategori",
+    "platformLabel": "Platform",
+    "websiteLabel": "Web sitesi",
+    "developerLabel": "Geliştirici",
+    "categoryWeb": "Web uygulaması",
+    "categoryMobile": "Mobil uygulama",
+    "categoryGame": "Mobil oyun",
+    "categoryPlatform": "Geliştirici platformu",
+    "platformWeb": "Web",
+    "platformMobile": "iOS, Android",
+    "otherProductsTitle": "Diğer WowSyler Ürünleri"
   },
   "about": {
     "heroTitle": "WowSyler Yazılım ve Teknoloji Hakkında",
@@ -831,6 +857,7 @@
     "readMore": "Yazıyı oku",
     "publishedLabel": "Yayın tarihi",
     "backToBlog": "Tüm Yazılar",
-    "relatedServiceLabel": "İlgili hizmet"
+    "relatedServiceLabel": "İlgili hizmet",
+    "metaDescription": "WowSyler ekibinden özel yazılım maliyeti, backend ve SaaS mimarisi, Next.js ile SEO, anahtar teslim projeler ve yazılım bakımı üzerine rehberler."
   }
 }

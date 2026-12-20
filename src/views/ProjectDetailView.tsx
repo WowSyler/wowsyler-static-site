@@ -4,7 +4,14 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
-import { PROJECT_STATUS_STYLES, type ProjectDefinition, type ProjectStatus } from '@/lib/projects';
+import { BRAND_DISPLAY } from '@/lib/brand';
+import {
+  PROJECTS,
+  PROJECT_STATUS_STYLES,
+  type ProjectCategory,
+  type ProjectDefinition,
+  type ProjectStatus,
+} from '@/lib/projects';
 import { BASE_URL, getLocaleHomeHref, getMainPageHref, getProjectHref, getServiceHref } from '@/lib/routes';
 import { buildBreadcrumbJsonLd, buildSoftwareJsonLd } from '@/lib/seo';
 import { getServicesForProject } from '@/lib/services';
@@ -24,6 +31,26 @@ export default function ProjectDetailView({ locale, project }: Props) {
     planned: t.projects.statusPlanned,
   };
   const statusStyle = PROJECT_STATUS_STYLES[project.status];
+  const categoryLabels: Record<ProjectCategory, string> = {
+    web: t.projects.categoryWeb,
+    mobile: t.projects.categoryMobile,
+    game: t.projects.categoryGame,
+    platform: t.projects.categoryPlatform,
+  };
+  const platform =
+    project.category === 'mobile' || project.category === 'game' ? t.projects.platformMobile : t.projects.platformWeb;
+  const facts = [
+    { label: t.projects.categoryLabel, value: categoryLabels[project.category] },
+    { label: t.projects.statusLabel, value: statusLabels[project.status] },
+    { label: t.projects.platformLabel, value: platform },
+    { label: t.projects.developerLabel, value: BRAND_DISPLAY[locale] },
+    ...(project.url ? [{ label: t.projects.websiteLabel, value: new URL(project.url).hostname }] : []),
+  ];
+  // Same-category products first, so every product page links to its closest siblings.
+  const otherProducts = [
+    ...PROJECTS.filter((item) => item.key !== project.key && item.category === project.category),
+    ...PROJECTS.filter((item) => item.key !== project.key && item.category !== project.category),
+  ].slice(0, 4);
   const relatedServices = getServicesForProject(project.key);
   // Only published products get an outbound reference; unreleased ones have no public address yet.
   const externalUrl = project.status === 'live' ? (project.storeUrl ?? project.url) : undefined;
@@ -48,10 +75,11 @@ export default function ProjectDetailView({ locale, project }: Props) {
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <JsonLd data={jsonLd} />
       <Header />
+      <main>
       <PageHero
         badge={t.projects.detailBadge}
         title={copy.title}
-        subtitle={copy.desc}
+        subtitle={copy.tagline}
         crumbs={[
           { label: t.nav.home, href: getLocaleHomeHref(locale) },
           { label: t.nav.projects, href: projectsHref },
@@ -136,6 +164,22 @@ export default function ProjectDetailView({ locale, project }: Props) {
             )}
           </div>
 
+          <h2 className="text-2xl font-bold mb-4" style={{ color: '#0A2342' }}>
+            {t.projects.factsTitle}
+          </h2>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mb-10">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-xs font-semibold uppercase tracking-wider" style={{ color: '#64748B' }}>
+                  {fact.label}
+                </dt>
+                <dd className="text-base" style={{ color: '#0A2342' }}>
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
           {relatedServices.length > 0 && (
             <>
               <h2 className="text-xl font-bold mb-4" style={{ color: '#0A2342' }}>
@@ -157,6 +201,32 @@ export default function ProjectDetailView({ locale, project }: Props) {
             </>
           )}
 
+          <h2 className="text-xl font-bold mb-4" style={{ color: '#0A2342' }}>
+            {t.projects.otherProductsTitle}
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
+            {otherProducts.map((item) => {
+              const itemCopy = getProjectCopy(t, item.key);
+
+              return (
+                <li key={item.key}>
+                  <Link
+                    href={getProjectHref(locale, item.slug)}
+                    className="block px-4 py-3 rounded-lg"
+                    style={{ background: '#ffffff', border: '1px solid #E2E8F0' }}
+                  >
+                    <span className="block text-sm font-semibold" style={{ color: '#1E6FD9' }}>
+                      {itemCopy.title}
+                    </span>
+                    <span className="block text-sm" style={{ color: '#475569' }}>
+                      {itemCopy.tagline}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
           <Link href={projectsHref} className="text-sm font-semibold" style={{ color: '#1E6FD9' }}>
             ← {t.projects.backToProjects}
           </Link>
@@ -164,6 +234,7 @@ export default function ProjectDetailView({ locale, project }: Props) {
       </section>
 
       <ContactCta locale={locale} />
+      </main>
       <Footer />
     </div>
   );

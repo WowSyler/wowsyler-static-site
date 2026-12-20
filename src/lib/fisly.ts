@@ -47,7 +47,7 @@ const FISLY_METADATA: Record<FislyPageKey, Record<Locale, { title: string; descr
   privacy: {
     en: {
       title: 'Fisly Privacy Policy',
-      description: 'How the Fisly mobile app collects, uses, shares and deletes your data, including AI receipt processing.',
+      description: 'How the Fisly mobile app collects, uses, shares and deletes your data, including AI receipt processing, retention periods and your rights.',
       keywords: ['Fisly privacy policy', 'receipt scanner privacy'],
     },
     tr: {
@@ -59,12 +59,12 @@ const FISLY_METADATA: Record<FislyPageKey, Record<Locale, { title: string; descr
   terms: {
     en: {
       title: 'Fisly Subscription Terms',
-      description: 'Plans, prices, automatic renewal, cancellation and refunds for Fisly Pro and Pro+ subscriptions.',
+      description: 'Subscription terms for the Fisly mobile app: plans, prices, automatic renewal, cancellation and refunds for Fisly Pro and Pro+.',
       keywords: ['Fisly subscription terms', 'Fisly Pro price', 'cancel Fisly subscription'],
     },
     tr: {
       title: 'Fisly Abonelik Şartları',
-      description: 'Fisly Pro ve Pro+ abonelikleri için planlar, fiyatlar, otomatik yenileme, iptal ve iade koşulları.',
+      description: 'Fisly mobil uygulamasının abonelik şartları: Fisly Pro ve Pro+ için planlar, fiyatlar, otomatik yenileme, iptal ve iade koşulları.',
       keywords: ['Fisly abonelik şartları', 'Fisly Pro fiyat', 'Fisly abonelik iptali'],
     },
   },

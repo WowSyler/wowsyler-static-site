@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { LEGAL_COMPANY_NAME } from '@/lib/brand';
 import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact';
 import { getLegalPageHref, LEGAL_PAGE_KEYS, type LegalPageKey } from '@/lib/legal';
-import { BASE_URL, getMainPageHref } from '@/lib/routes';
+import { BASE_URL, getLocaleHomeHref, getMainPageHref } from '@/lib/routes';
 
 type LegalPageViewProps = {
   pageKey: LegalPageKey;
@@ -43,6 +43,7 @@ export default function LegalPageView({ pageKey }: LegalPageViewProps) {
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <Header />
+      <main>
 
       <section
         style={{ background: 'linear-gradient(135deg, #0A2342 0%, #0D2D5A 60%, #1E3A6E 100%)' }}
@@ -144,7 +145,7 @@ export default function LegalPageView({ pageKey }: LegalPageViewProps) {
                     {t.legalPages.websiteLabel}
                   </p>
                   <a
-                    href={BASE_URL}
+                    href={getLocaleHomeHref(locale)}
                     className="text-sm font-medium hover:underline"
                     style={{ color: '#1E6FD9' }}
                   >
@@ -211,6 +212,8 @@ export default function LegalPageView({ pageKey }: LegalPageViewProps) {
           </aside>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

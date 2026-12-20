@@ -177,6 +177,7 @@ export default function ProjectsView() {
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <Header />
+      <main>
 
       {/* Hero */}
       <section
@@ -320,6 +321,8 @@ export default function ProjectsView() {
           ))}
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

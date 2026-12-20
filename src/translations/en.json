@@ -112,7 +112,33 @@
     "contentAutomationLong": "The platform consists of a Minimal API built on .NET 10 Clean Architecture and Hangfire workers that run scheduled jobs; local development is orchestrated with .NET Aspire. The interface is built with Next.js 16 and Tailwind CSS 4 on top of the WowSyler design system. PostgreSQL and Redis form the data layer and Cloudflare R2 handles media storage.",
     "designSystemTitle": "WowSyler Design System",
     "designSystemDesc": "A multi-theme, multi-platform central design system that serves all of our products. It produces light and dark themes per product from a single semantic token schema, and its web and React Native components are published in a live Storybook catalogue.",
-    "designSystemLong": "The design system includes 284 shadcn-based web components, 76 React Native components and around 990 stories. Components are mobile-first, accessible (WCAG AA), right-to-left ready and theme-agnostic. Packages are distributed through GitHub Packages and let us build the interface of every new product quickly on the same foundation."
+    "designSystemLong": "The design system includes 284 shadcn-based web components, 76 React Native components and around 990 stories. Components are mobile-first, accessible (WCAG AA), right-to-left ready and theme-agnostic. Packages are distributed through GitHub Packages and let us build the interface of every new product quickly on the same foundation.",
+    "textManipulatorTagline": "Text Workflow Automation Tool",
+    "airdropBotTagline": "Multi-Wallet Airdrop Bot for EVM Chains",
+    "streeaTagline": "Movie, Series, Game & Book Discovery",
+    "randevuTagline": "Online Appointment & Booking Platform",
+    "inspectReleaseTagline": "Visual Regression Testing for Deploys",
+    "dolapTagline": "AI Smart Wardrobe & Outfit App",
+    "giderGelirTagline": "AI Expense Tracking App",
+    "glowScanTagline": "AI Face & Skin Analysis App",
+    "chassisTagline": "Vehicle Auto-Battler Mobile Game",
+    "carParkingTagline": "Parking Simulation & Training Game",
+    "mailPreviewTagline": "Email Client Preview & Testing API",
+    "gozcuTagline": "Self-Hosted Observability Platform",
+    "contentAutomationTagline": "AI Social Media Content Automation",
+    "designSystemTagline": "Multi-Theme, Multi-Platform",
+    "factsTitle": "Product Facts",
+    "categoryLabel": "Category",
+    "platformLabel": "Platform",
+    "websiteLabel": "Website",
+    "developerLabel": "Developer",
+    "categoryWeb": "Web application",
+    "categoryMobile": "Mobile app",
+    "categoryGame": "Mobile game",
+    "categoryPlatform": "Developer platform",
+    "platformWeb": "Web",
+    "platformMobile": "iOS, Android",
+    "otherProductsTitle": "Other WowSyler Products"
   },
   "about": {
     "heroTitle": "About WowSyler Software & Technology",
@@ -831,6 +857,7 @@
     "readMore": "Read article",
     "publishedLabel": "Published",
     "backToBlog": "All Articles",
-    "relatedServiceLabel": "Related service"
+    "relatedServiceLabel": "Related service",
+    "metaDescription": "Guides from the WowSyler team on custom software cost, backend and SaaS architecture, SEO with Next.js, turnkey projects and software maintenance."
   }
 }

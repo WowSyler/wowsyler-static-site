@@ -72,6 +72,7 @@ export default function AboutView() {
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <Header />
+      <main>
 
       {/* Hero */}
       <section
@@ -192,9 +193,9 @@ export default function AboutView() {
               >
                 <div className="flex items-center gap-3 mb-4">
                   <span className="w-3 h-3 rounded-full" style={{ background: group.color }} />
-                  <h4 className="font-bold text-sm uppercase tracking-wider" style={{ color: '#0A2342' }}>
+                  <h3 className="font-bold text-sm uppercase tracking-wider" style={{ color: '#0A2342' }}>
                     {t.about.techGroups[group.key]}
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-sm leading-relaxed mb-4" style={{ color: '#64748B' }}>
                   {t.about.techGroupDescriptions[group.key]}
@@ -215,6 +216,8 @@ export default function AboutView() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

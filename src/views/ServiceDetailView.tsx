@@ -40,6 +40,7 @@ export default function ServiceDetailView({ locale, serviceKey }: Props) {
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <JsonLd data={jsonLd} />
       <Header />
+      <main>
       <PageHero
         badge={t.serviceDetail.badge}
         title={content.h1}
@@ -189,6 +190,7 @@ export default function ServiceDetailView({ locale, serviceKey }: Props) {
       </section>
 
       <ContactCta locale={locale} />
+      </main>
       <Footer />
     </div>
   );

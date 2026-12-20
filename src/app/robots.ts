@@ -5,7 +5,7 @@ export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
   const allow = '/';
-  const disallow = ['/admin', '/api/', '/fisly/i/'];
+  const disallow = ['/admin', '/api/', '/fisly/i/', '/cdn-cgi/'];
 
   return {
     rules: [
@@ -35,7 +35,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow,
       },
     ],
-    host: BASE_URL,
     sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }

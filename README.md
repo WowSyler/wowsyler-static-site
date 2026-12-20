@@ -58,7 +58,7 @@ Translation files live in `src/translations/en.json` and `src/translations/tr.js
 
 ## SEO
 
-- **Adding a product:** add it to `PROJECTS` in `src/lib/projects.ts` (with a `slug`) and add `<key>Title` / `<key>Desc` / `<key>Long` to both translation files. The detail page, sitemap entry, `llms.txt` line and structured data are generated from that.
+- **Adding a product:** add it to `PROJECTS` in `src/lib/projects.ts` (with a `slug`) and add `<key>Title` / `<key>Tagline` / `<key>Desc` / `<key>Long` to both translation files (`Tagline` feeds the page title and hero subtitle). The detail page, sitemap entry, `llms.txt` line and structured data are generated from that.
 - **Adding a service page:** add the key and localized slugs to `src/lib/services.ts` and the copy for both locales to `src/content/services.ts`.
 - **Adding an article:** register localized slugs and dates in `src/lib/blog.ts` and write both locales in `src/content/blog.ts`.
 - **Sitemap `lastmod`:** bump `CONTENT_LAST_MODIFIED` in `src/lib/routes.ts` when page content changes (articles use their own `updated` date).

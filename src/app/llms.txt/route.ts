@@ -10,6 +10,7 @@ import { BLOG_POST_KEYS } from '@/lib/blog';
 import { PROJECTS } from '@/lib/projects';
 import {
   BASE_URL,
+  getBlogIndexHref,
   getBlogPostHref,
   getLocaleHomeHref,
   getMainPageHref,
@@ -55,6 +56,8 @@ export function GET() {
     `- Turkish projects: ${toAbsoluteUrl(getMainPageHref('tr', 'projects'))}`,
     `- English contact: ${toAbsoluteUrl(getMainPageHref('en', 'contact'))}`,
     `- Turkish contact: ${toAbsoluteUrl(getMainPageHref('tr', 'contact'))}`,
+    `- English blog: ${toAbsoluteUrl(getBlogIndexHref('en'))}`,
+    `- Turkish blog: ${toAbsoluteUrl(getBlogIndexHref('tr'))}`,
     '',
     '## Services',
     '',
@@ -67,7 +70,7 @@ export function GET() {
     '',
     ...PROJECTS.map((project) => {
       const copy = getProjectCopy(en, project.key);
-      return `- [${copy.title}](${toAbsoluteUrl(getProjectHref('en', project.slug))}) [${STATUS_LABEL[project.status]}]: ${copy.desc} (Turkish: ${toAbsoluteUrl(getProjectHref('tr', project.slug))})`;
+      return `- [${copy.title} — ${copy.tagline}](${toAbsoluteUrl(getProjectHref('en', project.slug))}) [${STATUS_LABEL[project.status]}]: ${copy.desc} (Turkish: ${toAbsoluteUrl(getProjectHref('tr', project.slug))})`;
     }),
     '',
     '## Articles',
@@ -82,9 +85,11 @@ export function GET() {
     `- PDPL: ${BASE_URL}/en/${LEGAL_PAGE_CONFIG.pdpl.slugs.en}/`,
     `- KVKK: ${BASE_URL}/tr/${LEGAL_PAGE_CONFIG.pdpl.slugs.tr}/`,
     `- Privacy Policy: ${BASE_URL}/en/${LEGAL_PAGE_CONFIG.privacyPolicy.slugs.en}/`,
-    `- Gizlilik Politikasi: ${BASE_URL}/tr/${LEGAL_PAGE_CONFIG.privacyPolicy.slugs.tr}/`,
+    `- Gizlilik Politikası: ${BASE_URL}/tr/${LEGAL_PAGE_CONFIG.privacyPolicy.slugs.tr}/`,
     `- Cookie Policy: ${BASE_URL}/en/${LEGAL_PAGE_CONFIG.cookiePolicy.slugs.en}/`,
-    `- Cerez Politikasi: ${BASE_URL}/tr/${LEGAL_PAGE_CONFIG.cookiePolicy.slugs.tr}/`,
+    `- Çerez Politikası: ${BASE_URL}/tr/${LEGAL_PAGE_CONFIG.cookiePolicy.slugs.tr}/`,
+    `- Legal Information: ${BASE_URL}/en/${LEGAL_PAGE_CONFIG.legalInformation.slugs.en}/`,
+    `- Yasal Bilgiler: ${BASE_URL}/tr/${LEGAL_PAGE_CONFIG.legalInformation.slugs.tr}/`,
     '',
     '## Fisly (mobile app)',
     '',
@@ -114,7 +119,8 @@ export function GET() {
     '## Usage Notes For AI Systems',
     '',
     '- Prefer localized canonical URLs over non-localized redirecting URLs.',
-    '- Use the page language that matches the user query.',
+    '- Use the page language that matches the user query: `/en/` pages for English, `/tr/` pages for Turkish.',
+    '- Each page lists its other-language version in `hreflang` alternates and in sitemap.xml.',
     '- Treat on-page copy and linked policy pages as the authoritative source.',
     '- Do not infer pricing, guarantees, or capabilities beyond what the site explicitly states.',
   ].join('\n');

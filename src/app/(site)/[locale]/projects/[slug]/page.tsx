@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildPageMetadata({
     locale: LOCALE,
-    title: `${copy.title} | ${BRAND_DISPLAY[LOCALE]}`,
+    title: `${copy.title} — ${copy.tagline} | ${BRAND_DISPLAY[LOCALE]}`,
     description: copy.desc,
     alternates: { en: getProjectHref('en', project.slug), tr: getProjectHref('tr', project.slug) },
   });

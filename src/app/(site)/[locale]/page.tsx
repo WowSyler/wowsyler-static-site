@@ -12,7 +12,7 @@ const HOME_METADATA: Record<
   }
 > = {
   en: {
-    title: 'WowSyler Software & Technology | Product Studio & Turnkey Software Development',
+    title: 'WowSyler | Product Studio & Turnkey Software Development',
     description:
       'WowSyler builds its own web, mobile and game products and delivers turnkey software projects across web, mobile, backend and AI with maintenance and support.',
     keywords: [
@@ -26,7 +26,7 @@ const HOME_METADATA: Record<
     ],
   },
   tr: {
-    title: 'WowSyler Yazılım ve Teknoloji | Ürün Stüdyosu ve Anahtar Teslim Yazılım Geliştirme',
+    title: 'WowSyler | Anahtar Teslim Yazılım ve Ürün Stüdyosu',
     description:
       'WowSyler kendi web, mobil ve oyun ürünlerini geliştirir; web, mobil, backend ve yapay zeka projelerini anahtar teslim, bakım ve destekle birlikte teslim eder.',
     keywords: [

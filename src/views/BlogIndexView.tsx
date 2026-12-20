@@ -41,6 +41,7 @@ export default function BlogIndexView({ locale }: { locale: Locale }) {
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <JsonLd data={jsonLd} />
       <Header />
+      <main>
       <PageHero badge={t.blog.badge} title={t.blog.title} subtitle={t.blog.subtitle} />
 
       <section className="py-16 px-4">
@@ -69,6 +70,7 @@ export default function BlogIndexView({ locale }: { locale: Locale }) {
       </section>
 
       <ContactCta locale={locale} />
+      </main>
       <Footer />
     </div>
   );

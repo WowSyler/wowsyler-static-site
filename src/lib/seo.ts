@@ -32,13 +32,62 @@ function toAbsoluteUrl(pathname: string) {
   return pathname.startsWith('http') ? pathname : `${BASE_URL}${pathname}`;
 }
 
+const MAX_TITLE_LENGTH = 60;
+const MAX_DESCRIPTION_LENGTH = 160;
+const MIN_DESCRIPTION_LENGTH = 110;
+
+/**
+ * Keeps the title within the length search results display: the long brand suffix
+ * is shortened to the short brand, and dropped when even that does not fit.
+ */
+export function fitTitle(title: string, locale: Locale) {
+  const suffix = ` | ${BRAND_DISPLAY[locale]}`;
+
+  if (title.length <= MAX_TITLE_LENGTH || !title.endsWith(suffix)) {
+    return title;
+  }
+
+  const base = title.slice(0, -suffix.length);
+  const short = `${base} | ${BRAND_SHORT}`;
+
+  return short.length <= MAX_TITLE_LENGTH ? short : base;
+}
+
+/** Trims a description to whole sentences that fit a search snippet, falling back to a word boundary. */
+export function clampDescription(text: string, max = MAX_DESCRIPTION_LENGTH) {
+  if (text.length <= max) {
+    return text;
+  }
+
+  // Split only at sentence ends followed by whitespace, so "2.5D" or ".NET" stay intact.
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  let result = '';
+
+  for (const sentence of sentences) {
+    const next = result ? `${result} ${sentence}` : sentence;
+    if (next.length > max) {
+      break;
+    }
+    result = next;
+  }
+
+  if (result.length >= MIN_DESCRIPTION_LENGTH) {
+    return result;
+  }
+
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s.,;:—–-]+$/, '')}…`;
+}
+
 export function buildPageMetadata({
   locale,
-  title,
-  description,
+  title: rawTitle,
+  description: rawDescription,
   alternates,
   type = 'website',
 }: BuildPageMetadataInput): Metadata {
+  const title = fitTitle(rawTitle, locale);
+  const description = clampDescription(rawDescription);
   const canonical = toAbsoluteUrl(alternates[locale]);
   const imageUrl = toAbsoluteUrl(SOCIAL_IMAGE_PATH);
 
@@ -230,6 +279,7 @@ export function buildSoftwareJsonLd({
     name,
     description,
     url: pageUrl,
+    image: toAbsoluteUrl(SOCIAL_IMAGE_PATH),
     ...(externalUrl ? { sameAs: externalUrl } : {}),
     applicationCategory: SOFTWARE_CATEGORY[kind],
     operatingSystem: operatingSystem ?? defaultOs,

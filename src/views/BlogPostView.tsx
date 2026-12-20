@@ -42,6 +42,7 @@ export default function BlogPostView({ locale, postKey }: Props) {
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <JsonLd data={jsonLd} />
       <Header />
+      <main>
       <PageHero
         badge={t.blog.badge}
         title={post.title}
@@ -90,6 +91,7 @@ export default function BlogPostView({ locale, postKey }: Props) {
       </article>
 
       <ContactCta locale={locale} />
+      </main>
       <Footer />
     </div>
   );

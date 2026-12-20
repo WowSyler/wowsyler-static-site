@@ -89,6 +89,7 @@ export default function ContactView() {
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <Header />
+      <main>
 
       {/* Hero */}
       <section
@@ -434,6 +435,8 @@ export default function ContactView() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

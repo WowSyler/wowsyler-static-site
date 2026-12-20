@@ -32,6 +32,7 @@ export default function FislyLegalView({ pageKey }: { pageKey: FislyLegalKey }) 
   return (
     <div style={{ background: '#F8FAFC', minHeight: '100vh' }}>
       <Header />
+      <main>
 
       <section
         style={{ background: 'linear-gradient(135deg, #0A2342 0%, #0D2D5A 60%, #1E3A6E 100%)' }}
@@ -151,6 +152,8 @@ export default function FislyLegalView({ pageKey }: { pageKey: FislyLegalKey }) 
           </p>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>
