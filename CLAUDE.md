@@ -43,7 +43,7 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 
 - Dil URL'den gelir (`/en/…`, `/tr/…`). Metinler hem `src/translations/en.json` hem `tr.json`'a **aynı değişiklikte** eklenir; hizmet/blog içeriği de iki dilde yazılır.
 - Sunucu tarafında `getTranslations(locale)` (`src/lib/translations.ts`), istemcide `useLanguage()` (`LanguageContext`) kullan. Not: `LanguageProvider`'ın kendi `initialLocale` varsayılanı `'tr'`dir, ama `[locale]` layout'u her zaman açıkça geçirir.
-- Bazı sayfa slug'ları dile göre değişir (`about`/`hakkimizda`, `services`/`hizmetler`, `projects`/`projeler`, `contact`/`iletisim`, `pdpl`/`kvkk`, `privacy-policy`/`gizlilik-politikasi`, `cookie-policy`/`cerez-politikasi`, `legal-information`/`yasal-bilgiler`). Slug değişirse `MAIN_PAGE_SLUGS` / `LEGAL_PAGE_CONFIG` ile `next.config.ts`'deki `LOCALIZED_SLUG_PAIRS` birlikte güncellenir; dil değiştirici `getAlternateUrl` (`routes.ts`) bunlara dayanır.
+- Bazı sayfa slug'ları dile göre değişir (`about`/`hakkimizda`, `services`/`hizmetler`, `projects`/`projeler`, `contact`/`iletisim`, `pdpl`/`kvkk`, `privacy-policy`/`gizlilik-politikasi`, `cookie-policy`/`cerez-politikasi`, `legal-information`/`yasal-bilgiler`). Slug değişirse `MAIN_PAGE_SLUGS` / `LEGAL_PAGE_CONFIG` ile `next.config.ts`'deki `LOCALIZED_SLUG_PAIRS` birlikte güncellenir; dil değiştirici `getAlternateUrl` (`routes.ts`) bunlara dayanır. Hizmet, ürün ve blog detaylarının yanlış dildeki adresleri `next.config.ts`'de `SERVICE_SLUGS` ve `BLOG_POST_META`'dan üretilip yönlendirilir.
 - Tüm iç bağlantılar `trailingSlash` nedeniyle `/` ile biter; href'leri elle yazmak yerine `routes.ts` yardımcılarını kullan.
 
 ## İçerik ekleme

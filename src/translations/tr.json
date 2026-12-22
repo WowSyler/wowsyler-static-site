@@ -246,7 +246,7 @@
       "React Native uygulamaları",
       "Swift & Kotlin native modüller",
       "Push bildirimleri & deep link",
-      "Offline senaryolar & veri senkronizasyonu",
+      "Çevrimdışı kullanım ve veri senkronizasyonu",
       "App Store / Google Play yayın süreçleri"
     ],
     "gameTitle": "Oyun Geliştirme",
@@ -255,7 +255,7 @@
       "Oyun akışları & prototipleme",
       "Etkileşimli UI/UX tasarımı",
       "Backend API ve kullanıcı sistemleri",
-      "Canlı event / görev akışları",
+      "Canlı etkinlik ve görev akışları",
       "Performans ve analitik odaklı mimari"
     ],
     "aiTitle": "Yapay Zeka Ajanları & Otomasyon",
@@ -263,9 +263,9 @@
     "aiFeatures": [
       "LLM entegrasyonları",
       "Python veri işleme servisleri",
-      "Agent & workflow otomasyonu",
-      "Queue tabanlı asenkron işler",
-      "Search, retrieval ve içerik zenginleştirme"
+      "Yapay zekâ ajanı ve iş akışı otomasyonu",
+      "Kuyruk tabanlı asenkron işler",
+      "Arama, bilgi getirme ve içerik zenginleştirme"
     ],
     "backendTitle": "Backend & API Geliştirme",
     "backendDesc": "ASP.NET Core API, .NET Core, Go ve Node.js ile yüksek performanslı servisler geliştiriyoruz. PostgreSQL, Redis, RabbitMQ ve Elasticsearch ile veri, cache, kuyruk ve arama katmanlarını birlikte tasarlıyoruz.",
@@ -274,27 +274,27 @@
       "Go & Node.js servisleri",
       "PostgreSQL, MSSQL, MongoDB",
       "Redis & RabbitMQ",
-      "Elasticsearch ve event-driven mimari"
+      "Elasticsearch ve olay güdümlü mimari"
     ],
     "devopsTitle": "DevOps & Altyapı",
     "devopsDesc": "Docker tabanlı dağıtımlar, CI/CD pipeline'ları, self-hosted altyapı ve modern izleme katmanları kuruyoruz. Grafana, Prometheus ve Uptime Kuma ile sistemlerin görünürlüğünü artırıyoruz.",
     "devopsFeatures": [
-      "Docker & container orchestration",
-      "CI/CD ve release otomasyonu",
-      "Coolify / self-hosted deployment",
+      "Docker ve container orkestrasyonu",
+      "CI/CD ve sürüm otomasyonu",
+      "Coolify ile kendi sunucunuzda yayınlama",
       "Grafana, Prometheus, Uptime Kuma",
       "Yedekleme, güvenlik ve erişilebilirlik"
     ],
     "stackSectionTitle": "Kullandığımız Çekirdek Stack",
     "stackSectionSubtitle": "Projelerimizde tekrar tekrar kullandığımız, ölçeklenebilir mimariler kurmamızı sağlayan teknoloji kümeleri.",
     "stackGroups": {
-      "experienceTitle": "Frontend & Mobile Experience",
+      "experienceTitle": "Arayüz ve Mobil Deneyim",
       "experienceDesc": "Kullanıcıyla temas eden yüzlerde performans, kullanılabilirlik ve hızlı iterasyon için modern arayüz teknolojileri kullanıyoruz.",
       "platformTitle": "API & Servis Katmanı",
       "platformDesc": "İş mantığını modüler servisler, arka plan işleyiciler ve entegrasyon katmanlarıyla kuruyoruz.",
-      "dataTitle": "Data, Queue & Search",
+      "dataTitle": "Veri, Kuyruk ve Arama",
       "dataDesc": "Veri kalıcılığı, cache, mesajlaşma ve arama katmanlarını birlikte tasarlayarak yüksek trafik ve büyüme senaryolarını destekliyoruz.",
-      "opsTitle": "Observability & Delivery",
+      "opsTitle": "İzleme ve Yayın Süreçleri",
       "opsDesc": "Dağıtım, izleme ve operasyon süreçlerini ölçülebilir hale getirerek ürünün üretimde güvenle çalışmasını sağlıyoruz."
     },
     "proofTitle": "Gerçek Ürünlerde Kullandığımız Stack'ler",
@@ -862,6 +862,7 @@
     "publishedLabel": "Yayın tarihi",
     "backToBlog": "Tüm Yazılar",
     "relatedServiceLabel": "İlgili hizmet",
+    "relatedPostsTitle": "İlgili Yazılar",
     "metaDescription": "WowSyler ekibinden özel yazılım maliyeti, backend ve SaaS mimarisi, Next.js ile SEO, anahtar teslim projeler ve yazılım bakımı üzerine rehberler."
   }
 }

@@ -4,6 +4,8 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
+import RelatedPosts from '@/components/RelatedPosts';
+import { getPostsForService } from '@/content/blog';
 import { SERVICE_CONTENT, SERVICE_PROCESS } from '@/content/services';
 import { PROJECTS } from '@/lib/projects';
 import { BASE_URL, getLocaleHomeHref, getMainPageHref, getProjectHref, getServiceHref } from '@/lib/routes';
@@ -170,7 +172,11 @@ export default function ServiceDetailView({ locale, serviceKey }: Props) {
             ))}
           </div>
 
-          <h2 className="text-xl font-bold mt-14 mb-4" style={{ color: '#0A2342' }}>
+          <div className="mt-14">
+            <RelatedPosts locale={locale} posts={getPostsForService(serviceKey)} />
+          </div>
+
+          <h2 className="text-xl font-bold mb-4" style={{ color: '#0A2342' }}>
             {t.serviceDetail.otherTitle}
           </h2>
           <ul className="flex flex-wrap gap-3">

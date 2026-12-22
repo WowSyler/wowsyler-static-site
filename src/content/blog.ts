@@ -1,4 +1,4 @@
-import type { BlogPostKey } from '@/lib/blog';
+import { BLOG_POST_KEYS, type BlogPostKey } from '@/lib/blog';
 import type { ServiceKey } from '@/lib/services';
 import type { Locale } from '@/lib/site-config';
 
@@ -22,6 +22,19 @@ export const BLOG_POST_SERVICE: Record<BlogPostKey, ServiceKey> = {
   saasArchitecture: 'web',
   selfHostedVsCloud: 'maintenance',
 };
+
+export function getPostsForService(service: ServiceKey): BlogPostKey[] {
+  return BLOG_POST_KEYS.filter((key) => BLOG_POST_SERVICE[key] === service);
+}
+
+/** Posts on the same service first, then the ones that follow in the list, so every post gets linked from others. */
+export function getRelatedPosts(post: BlogPostKey, limit = 3): BlogPostKey[] {
+  const index = BLOG_POST_KEYS.indexOf(post);
+  const others = [...BLOG_POST_KEYS.slice(index + 1), ...BLOG_POST_KEYS.slice(0, index)];
+  const isSameService = (key: BlogPostKey) => BLOG_POST_SERVICE[key] === BLOG_POST_SERVICE[post];
+
+  return [...others.filter(isSameService), ...others.filter((key) => !isSameService(key))].slice(0, limit);
+}
 
 export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = {
   turnkeyProcess: {

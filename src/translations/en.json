@@ -862,6 +862,7 @@
     "publishedLabel": "Published",
     "backToBlog": "All Articles",
     "relatedServiceLabel": "Related service",
+    "relatedPostsTitle": "Related Articles",
     "metaDescription": "Guides from the WowSyler team on custom software cost, backend and SaaS architecture, SEO with Next.js, turnkey projects and software maintenance."
   }
 }

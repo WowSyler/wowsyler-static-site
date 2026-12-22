@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { BLOG_POST_META } from "./src/lib/blog";
+import { SERVICE_SLUGS } from "./src/lib/services";
 
 /**
  * Localized slug pairs ([en, tr]). A slug requested under the wrong locale
@@ -23,6 +25,22 @@ const RENAMED_PROJECT_SLUGS: Array<[string, string]> = [
   ['content-automation', 'postaven'],
 ];
 
+/** Detail pages requested with the other locale's section or page slug (e.g. `/en/projeler/streea/`). */
+const LOCALIZED_DETAIL_REDIRECTS = [
+  { source: '/en/projeler/:slug', destination: '/en/projects/:slug/', permanent: true },
+  { source: '/tr/projects/:slug', destination: '/tr/projeler/:slug/', permanent: true },
+  ...Object.values(SERVICE_SLUGS).flatMap(({ en, tr }) => [
+    { source: `/en/:section(services|hizmetler)/${tr}`, destination: `/en/services/${en}/`, permanent: true },
+    { source: `/en/hizmetler/${en}`, destination: `/en/services/${en}/`, permanent: true },
+    { source: `/tr/:section(services|hizmetler)/${en}`, destination: `/tr/hizmetler/${tr}/`, permanent: true },
+    { source: `/tr/services/${tr}`, destination: `/tr/hizmetler/${tr}/`, permanent: true },
+  ]),
+  ...Object.values(BLOG_POST_META).flatMap(({ slugs: { en, tr } }) => [
+    { source: `/en/blog/${tr}`, destination: `/en/blog/${en}/`, permanent: true },
+    { source: `/tr/blog/${en}`, destination: `/tr/blog/${tr}/`, permanent: true },
+  ]),
+];
+
 const SECURITY_HEADERS = [
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -35,12 +53,15 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   trailingSlash: true,
   images: { unoptimized: true },
+  // Several root layouts: `src/app/global-not-found.tsx` supplies the 404 document.
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       ...LOCALIZED_SLUG_PAIRS.flatMap(([en, tr]) => [
         { source: `/tr/${en}`, destination: `/tr/${tr}/`, permanent: true },
         { source: `/en/${tr}`, destination: `/en/${en}/`, permanent: true },
       ]),
+      ...LOCALIZED_DETAIL_REDIRECTS,
       ...RENAMED_PROJECT_SLUGS.flatMap(([from, to]) => [
         { source: `/tr/projeler/${from}`, destination: `/tr/projeler/${to}/`, permanent: true },
         { source: `/en/projects/${from}`, destination: `/en/projects/${to}/`, permanent: true },

@@ -12,7 +12,13 @@ export const dynamicParams = false;
 
 type Context = { params: Promise<{ path: string[] }> };
 
-const asset = (path: string) => readFile(join(process.cwd(), path));
+// Literal paths keep output file tracing limited to these three files.
+const readAssets = () =>
+  Promise.all([
+    readFile(join(process.cwd(), 'src/assets/fonts/Inter_400Regular.ttf')),
+    readFile(join(process.cwd(), 'src/assets/fonts/Inter_700Bold.ttf')),
+    readFile(join(process.cwd(), 'public/icon-192.png')),
+  ]);
 
 const toSegments = (pagePath: string) => getSocialImagePath(pagePath).split('/').slice(2);
 
@@ -42,11 +48,7 @@ export async function GET(_request: Request, { params }: Context) {
     return new Response('Not found', { status: 404 });
   }
 
-  const [regular, bold, logo] = await Promise.all([
-    asset('src/assets/fonts/Inter_400Regular.ttf'),
-    asset('src/assets/fonts/Inter_700Bold.ttf'),
-    asset('public/icon-192.png'),
-  ]);
+  const [regular, bold, logo] = await readAssets();
 
   return new ImageResponse(
     (

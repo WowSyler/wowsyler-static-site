@@ -4,7 +4,8 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
-import { BLOG_POSTS, BLOG_POST_SERVICE } from '@/content/blog';
+import RelatedPosts from '@/components/RelatedPosts';
+import { BLOG_POSTS, BLOG_POST_SERVICE, getRelatedPosts } from '@/content/blog';
 import { BLOG_POST_META, type BlogPostKey } from '@/lib/blog';
 import { BASE_URL, getBlogIndexHref, getBlogPostHref, getLocaleHomeHref, getServiceHref } from '@/lib/routes';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo';
@@ -83,6 +84,8 @@ export default function BlogPostView({ locale, postKey }: Props) {
               {t.serviceNames[service]} →
             </Link>
           </div>
+
+          <RelatedPosts locale={locale} posts={getRelatedPosts(postKey)} />
 
           <Link href={blogHref} className="text-sm font-semibold" style={{ color: '#1E6FD9' }}>
             ← {t.blog.backToBlog}

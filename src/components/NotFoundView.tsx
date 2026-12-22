@@ -10,8 +10,7 @@ export default function NotFoundView() {
           Page not found
         </h1>
         <p className="mt-4 text-base leading-7 text-slate-600">
-          The page you requested does not exist or has moved. Use the homepage to continue in the
-          correct language flow.
+          The page you requested does not exist or has moved. Use the homepage to continue.
         </p>
         <div className="mt-8">
           <Link
@@ -19,6 +18,14 @@ export default function NotFoundView() {
             className="inline-flex items-center rounded-full bg-[#0A2342] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#123765]"
           >
             Back to homepage
+          </Link>
+        </div>
+        <div lang="tr" className="mt-10 border-t border-slate-200 pt-8">
+          <p className="text-base leading-7 text-slate-600">
+            <strong className="text-[#0A2342]">Sayfa bulunamadı.</strong> Aradığınız sayfa yok veya taşınmış.
+          </p>
+          <Link href="/tr/" className="mt-3 inline-flex text-sm font-semibold text-[#1E6FD9]">
+            Türkçe ana sayfaya dön
           </Link>
         </div>
       </div>
