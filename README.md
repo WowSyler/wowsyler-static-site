@@ -58,7 +58,8 @@ Translation files live in `src/translations/en.json` and `src/translations/tr.js
 
 ## SEO
 
-- **Adding a product:** add it to `PROJECTS` in `src/lib/projects.ts` (with a `slug`) and add `<key>Title` / `<key>Tagline` / `<key>Desc` / `<key>Long` to both translation files (`Tagline` feeds the page title and hero subtitle). The detail page, sitemap entry, `llms.txt` line and structured data are generated from that.
+- **Adding a product:** add it to `PROJECTS` in `src/lib/projects.ts` (with a `slug`) and add `<key>Title` / `<key>Tagline` / `<key>Desc` / `<key>Long` to both translation files (`Tagline` feeds the page title and hero subtitle). Add its features, use cases and FAQ to `src/content/products.ts` in both languages, plus real captures (WebP under `public/products/<slug>/`) to `PRODUCT_SCREENSHOTS` when there are any. Set `isFree` only for a released product that costs nothing; never add ratings that do not exist. The detail page, sitemap entry, share image, `llms.txt` / `llms-full.txt` entries and structured data are generated from that.
+- **Share images:** every page gets its own 1200×630 image at `/social/<page path>.png`, rendered at build time by `src/app/social/[...path]/route.tsx`. A new public page needs a card in `src/lib/social-cards.ts`; the build fails if a sitemap page has none.
 - **Adding a service page:** add the key and localized slugs to `src/lib/services.ts` and the copy for both locales to `src/content/services.ts`.
 - **Adding an article:** register localized slugs and dates in `src/lib/blog.ts` and write both locales in `src/content/blog.ts`.
 - **Sitemap `lastmod`:** bump `CONTENT_LAST_MODIFIED` in `src/lib/routes.ts` when page content changes (articles use their own `updated` date).

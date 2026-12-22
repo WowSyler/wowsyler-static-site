@@ -25,11 +25,15 @@ export interface ProjectDefinition {
   category: ProjectCategory;
   /** Public store listing, when the product is published. */
   storeUrl?: string;
-  /** Product's own domain. */
+  /** Product's own domain. The visit button appears only while `status` is `live`; other sites are access-gated. */
   url?: string;
   /** Locale-relative path of an in-site product page (e.g. `fisly`). */
   path?: string;
   status: ProjectStatus;
+  /** Released and free of charge; adds a zero-price offer to the structured data. */
+  isFree?: boolean;
+  /** Overrides the platform derived from the category. */
+  operatingSystem?: string;
   tech: string[];
   color: string;
 }
@@ -47,6 +51,7 @@ export const PROJECTS: ProjectDefinition[] = [
     category: 'web',
     url: 'https://textmanipulator.com',
     status: 'live',
+    isFree: true,
     tech: [
       'Next.js',
       'TypeScript',
@@ -54,7 +59,7 @@ export const PROJECTS: ProjectDefinition[] = [
       'Go',
       'RabbitMQ',
       'Redis',
-      'PostgreSQL',
+      'MongoDB',
       'Grafana',
       'Uptime Kuma',
     ],
@@ -221,7 +226,9 @@ export const PROJECTS: ProjectDefinition[] = [
     path: 'carparking',
     storeUrl: 'https://apps.apple.com/app/id6838862696',
     status: 'live',
-    tech: ['Unity', 'C#', 'URP', 'iOS', 'Android', 'Vehicle Physics'],
+    isFree: true,
+    operatingSystem: 'iOS',
+    tech: ['Unity', 'C#', 'URP', 'iOS', 'Vehicle Physics'],
     color: '#0D9488',
   },
   {
@@ -263,7 +270,7 @@ export const PROJECTS: ProjectDefinition[] = [
     category: 'platform',
     url: 'https://wowsyler.github.io/general-design-systems/',
     status: 'live',
-    tech: ['React', 'React Native', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Storybook', 'Design Tokens', 'GitHub Packages'],
+    tech: ['React', 'React Native', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Storybook', 'Design Tokens', 'npm'],
     color: '#0B5CFF',
   },
 ];

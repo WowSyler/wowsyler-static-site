@@ -24,7 +24,7 @@ export function getCarParkingHref(locale: Locale, page: CarParkingPageKey = 'app
   return `/${locale}/${CARPARKING_PATHS[page]}/`;
 }
 
-const CARPARKING_METADATA: Record<CarParkingPageKey, Record<Locale, { title: string; description: string; keywords: string[] }>> = {
+export const CARPARKING_METADATA: Record<CarParkingPageKey, Record<Locale, { title: string; description: string; keywords: string[] }>> = {
   app: {
     en: {
       title: 'Car Parking Trainer: Learn Real Parking Techniques',

@@ -40,6 +40,7 @@ export default async function Page({ params }: Props) {
       kind: 'game',
       externalUrl: project?.storeUrl,
       operatingSystem: 'iOS',
+      isFree: project?.isFree,
     }),
   ];
 

@@ -365,7 +365,7 @@ export default function ServicesView() {
                     ))}
                   </div>
 
-                  {project.url && (
+                  {project.url && project.status === 'live' && (
                     <a
                       href={project.url}
                       target="_blank"

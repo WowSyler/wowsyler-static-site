@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import ContactCta from '@/components/ContactCta';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
+import { PRODUCT_CONTENT, PRODUCT_SCREENSHOTS, type ProductPoint } from '@/content/products';
 import { BRAND_DISPLAY } from '@/lib/brand';
 import {
   PROJECTS,
@@ -13,16 +15,40 @@ import {
   type ProjectStatus,
 } from '@/lib/projects';
 import { BASE_URL, getLocaleHomeHref, getMainPageHref, getProjectHref, getServiceHref } from '@/lib/routes';
-import { buildBreadcrumbJsonLd, buildSoftwareJsonLd } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildSoftwareJsonLd } from '@/lib/seo';
 import { getServicesForProject } from '@/lib/services';
 import type { Locale } from '@/lib/site-config';
 import { getProjectCopy, getTranslations } from '@/lib/translations';
 
 type Props = { locale: Locale; project: ProjectDefinition };
 
+function PointGrid({ title, items }: { title: string; items: ProductPoint[] }) {
+  return (
+    <>
+      <h2 className="text-2xl font-bold mb-4" style={{ color: '#0A2342' }}>
+        {title}
+      </h2>
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+        {items.map((item) => (
+          <li key={item.title} className="rounded-2xl p-5" style={{ background: '#ffffff', border: '1px solid #E2E8F0' }}>
+            <h3 className="font-bold text-base mb-2" style={{ color: '#0A2342' }}>
+              {item.title}
+            </h3>
+            <p className="text-sm leading-relaxed" style={{ color: '#475569' }}>
+              {item.text}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export default function ProjectDetailView({ locale, project }: Props) {
   const t = getTranslations(locale);
   const copy = getProjectCopy(t, project.key);
+  const content = PRODUCT_CONTENT[project.key][locale];
+  const screenshots = PRODUCT_SCREENSHOTS[project.key] ?? [];
   const pageUrl = `${BASE_URL}${getProjectHref(locale, project.slug)}`;
   const projectsHref = getMainPageHref(locale, 'projects');
   const statusLabels: Record<ProjectStatus, string> = {
@@ -38,7 +64,8 @@ export default function ProjectDetailView({ locale, project }: Props) {
     platform: t.projects.categoryPlatform,
   };
   const platform =
-    project.category === 'mobile' || project.category === 'game' ? t.projects.platformMobile : t.projects.platformWeb;
+    project.operatingSystem ??
+    (project.category === 'mobile' || project.category === 'game' ? t.projects.platformMobile : t.projects.platformWeb);
   const facts = [
     { label: t.projects.categoryLabel, value: categoryLabels[project.category] },
     { label: t.projects.statusLabel, value: statusLabels[project.status] },
@@ -68,7 +95,12 @@ export default function ProjectDetailView({ locale, project }: Props) {
       pageUrl,
       kind: project.category,
       externalUrl,
+      operatingSystem: project.operatingSystem,
+      isFree: project.isFree,
+      features: content.features.map((item) => item.title),
+      screenshots: screenshots.map((shot) => shot.src[locale]),
     }),
+    buildFaqJsonLd(content.faq),
   ];
 
   return (
@@ -107,6 +139,41 @@ export default function ProjectDetailView({ locale, project }: Props) {
           <p className="text-base leading-relaxed mb-10" style={{ color: '#475569' }}>
             {copy.desc}
           </p>
+
+          <PointGrid title={t.projects.featuresTitle} items={content.features} />
+
+          {screenshots.length > 0 && (
+            <>
+              <h2 className="text-2xl font-bold mb-4" style={{ color: '#0A2342' }}>
+                {t.projects.screenshotsTitle}
+              </h2>
+              <ul className={`grid gap-4 mb-10 ${screenshots[0].height > screenshots[0].width ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1'}`}>
+                {screenshots.map((shot) => (
+                  <li key={shot.src[locale]}>
+                    <Image
+                      src={shot.src[locale]}
+                      width={shot.width}
+                      height={shot.height}
+                      alt={shot.alt[locale]}
+                      className="w-full h-auto rounded-2xl"
+                      style={{ border: '1px solid #E2E8F0' }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          <PointGrid title={t.projects.useCasesTitle} items={content.useCases} />
+
+          {content.note && (
+            <p
+              className="rounded-2xl p-5 text-sm leading-relaxed mb-10"
+              style={{ background: '#FEF3C7', color: '#78350F' }}
+            >
+              {content.note}
+            </p>
+          )}
 
           <h2 className="text-2xl font-bold mb-4" style={{ color: '#0A2342' }}>
             {t.projects.engineeringTitle}
@@ -151,7 +218,7 @@ export default function ProjectDetailView({ locale, project }: Props) {
                 {t.projects.storeCta}
               </a>
             )}
-            {project.url && (
+            {project.url && project.status === 'live' && (
               <a
                 href={project.url}
                 target="_blank"
@@ -179,6 +246,22 @@ export default function ProjectDetailView({ locale, project }: Props) {
               </div>
             ))}
           </dl>
+
+          <h2 className="text-2xl font-bold mb-4" style={{ color: '#0A2342' }}>
+            {t.projects.faqTitle}
+          </h2>
+          <div className="space-y-4 mb-10">
+            {content.faq.map((item) => (
+              <div key={item.q} className="rounded-2xl p-5" style={{ background: '#ffffff', border: '1px solid #E2E8F0' }}>
+                <h3 className="font-bold text-base mb-2" style={{ color: '#0A2342' }}>
+                  {item.q}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#475569' }}>
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
 
           {relatedServices.length > 0 && (
             <>

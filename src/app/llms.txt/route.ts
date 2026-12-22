@@ -113,6 +113,7 @@ export function GET() {
     '',
     '## Crawl References',
     '',
+    `- llms-full.txt (full English text of services, products and articles): ${BASE_URL}/llms-full.txt`,
     `- robots.txt: ${BASE_URL}/robots.txt`,
     `- sitemap.xml: ${BASE_URL}/sitemap.xml`,
     '',

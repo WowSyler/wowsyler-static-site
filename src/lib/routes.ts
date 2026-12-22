@@ -125,7 +125,7 @@ export interface SitemapEntry {
  * Bump it (or set `lastModified` on a single group) when page content changes;
  * a build-time timestamp would tell crawlers every page changed on every deploy.
  */
-const CONTENT_LAST_MODIFIED = '2026-12-20';
+const CONTENT_LAST_MODIFIED = '2026-12-22';
 
 type SitemapGroup = {
   lastModified?: string;

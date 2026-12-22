@@ -29,7 +29,7 @@ export function getFislyHref(locale: Locale, page: FislyPageKey = 'app') {
   return `/${locale}/${FISLY_PATHS[page]}/`;
 }
 
-const FISLY_METADATA: Record<FislyPageKey, Record<Locale, { title: string; description: string; keywords: string[] }>> = {
+export const FISLY_METADATA: Record<FislyPageKey, Record<Locale, { title: string; description: string; keywords: string[] }>> = {
   app: {
     en: {
       title: 'Fisly: Receipt Scanner — Expense Tracker & Tax Reports',

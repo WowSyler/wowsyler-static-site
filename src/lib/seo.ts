@@ -16,6 +16,15 @@ const CONTENT_LANGUAGE: Record<Locale, string> = {
 export const BRAND_LOGO_PATH = '/icon-512.png';
 export const SOCIAL_IMAGE_PATH = '/opengraph-image.png';
 
+/** Share image of a page, rendered by `src/app/social/[...path]/route.tsx` (e.g. `/en/about/` → `/social/en/about.png`). */
+export function getSocialImagePath(pagePath: string) {
+  return `/social${pagePath.replace(/\/$/, '')}.png`;
+}
+
+function getSocialImageUrl(pageUrl: string) {
+  return toAbsoluteUrl(getSocialImagePath(new URL(pageUrl).pathname));
+}
+
 type PageAlternates = Record<Locale, string>;
 
 type BuildPageMetadataInput = {
@@ -89,7 +98,7 @@ export function buildPageMetadata({
   const title = fitTitle(rawTitle, locale);
   const description = clampDescription(rawDescription);
   const canonical = toAbsoluteUrl(alternates[locale]);
-  const imageUrl = toAbsoluteUrl(SOCIAL_IMAGE_PATH);
+  const imageUrl = getSocialImageUrl(canonical);
 
   return {
     title,
@@ -245,12 +254,18 @@ type SoftwareJsonLdInput = {
   /** Public product site or store listing, when one exists. */
   externalUrl?: string;
   operatingSystem?: string;
+  /** Set only for released products that cost nothing. */
+  isFree?: boolean;
+  features?: string[];
+  /** Site-relative paths of real product captures. */
+  screenshots?: string[];
 };
 
-const SOFTWARE_TYPE: Record<SoftwareJsonLdInput['kind'], string> = {
+const SOFTWARE_TYPE: Record<SoftwareJsonLdInput['kind'], string | string[]> = {
   web: 'WebApplication',
   mobile: 'MobileApplication',
-  game: 'VideoGame',
+  // Google ignores a lone VideoGame type for software results; it has to be co-typed.
+  game: ['VideoGame', 'MobileApplication'],
   platform: 'SoftwareApplication',
 };
 
@@ -270,6 +285,9 @@ export function buildSoftwareJsonLd({
   kind,
   externalUrl,
   operatingSystem,
+  isFree,
+  features,
+  screenshots,
 }: SoftwareJsonLdInput) {
   const defaultOs = kind === 'web' || kind === 'platform' ? 'Web' : 'iOS, Android';
 
@@ -279,8 +297,11 @@ export function buildSoftwareJsonLd({
     name,
     description,
     url: pageUrl,
-    image: toAbsoluteUrl(SOCIAL_IMAGE_PATH),
+    image: getSocialImageUrl(pageUrl),
     ...(externalUrl ? { sameAs: externalUrl } : {}),
+    ...(isFree ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}),
+    ...(features?.length ? { featureList: features } : {}),
+    ...(screenshots?.length ? { screenshot: screenshots.map(toAbsoluteUrl) } : {}),
     applicationCategory: SOFTWARE_CATEGORY[kind],
     operatingSystem: operatingSystem ?? defaultOs,
     inLanguage: CONTENT_LANGUAGE[locale],
@@ -355,7 +376,7 @@ export function buildArticleJsonLd({ locale, headline, description, pageUrl, pub
     datePublished: published,
     dateModified: updated,
     inLanguage: CONTENT_LANGUAGE[locale],
-    image: toAbsoluteUrl(SOCIAL_IMAGE_PATH),
+    image: getSocialImageUrl(pageUrl),
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
   };

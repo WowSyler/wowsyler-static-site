@@ -23,7 +23,7 @@ export function getNovaDermIQHref(locale: Locale, page: NovaDermIQPageKey = 'app
   return `/${locale}/${NOVADERMIQ_PATHS[page]}/`;
 }
 
-const NOVADERMIQ_METADATA: Record<NovaDermIQPageKey, Record<Locale, { title: string; description: string; keywords: string[] }>> = {
+export const NOVADERMIQ_METADATA: Record<NovaDermIQPageKey, Record<Locale, { title: string; description: string; keywords: string[] }>> = {
   app: {
     en: {
       title: 'NovaDermIQ: AI Skin Analysis for Salons and Individuals',

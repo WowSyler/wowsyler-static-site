@@ -48,10 +48,11 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 
 ## İçerik ekleme
 
-- **Ürün:** `src/lib/projects.ts` içindeki `PROJECTS`'e (benzersiz `slug` ile) ekle; iki çeviri dosyasında `projects.<key>Title` / `<key>Tagline` / `<key>Desc` / `<key>Long` yaz (`Tagline` sayfa başlığında ve hero alt başlığında kullanılır). Detay sayfası, sitemap, `llms.txt` ve structured data buradan üretilir. Ürün slug'ı değişirse `RENAMED_PROJECT_SLUGS`'a eski→yeni ekle.
+- **Ürün:** `src/lib/projects.ts` içindeki `PROJECTS`'e (benzersiz `slug` ile) ekle; iki çeviri dosyasında `projects.<key>Title` / `<key>Tagline` / `<key>Desc` / `<key>Long` yaz (`Tagline` sayfa başlığında ve hero alt başlığında kullanılır). Özellikleri, kullanım alanlarını ve SSS'yi iki dilde `src/content/products.ts`'e yaz; gerçek ekran görüntüsü varsa WebP olarak `public/products/<slug>/` altına koyup `PRODUCT_SCREENSHOTS`'a ekle. `isFree` yalnızca yayında ve ücretsiz ürüne verilir; olmayan puan/yorum asla eklenmez. Detay sayfası, sitemap, paylaşım görseli, `llms.txt`, `llms-full.txt` ve structured data buradan üretilir. Ürün slug'ı değişirse `RENAMED_PROJECT_SLUGS`'a eski→yeni ekle.
 - **Hizmet:** `src/lib/services.ts` (anahtar + yerelleştirilmiş slug'lar) + `src/content/services.ts` (iki dilde metin). İletişim formunun `projectType` listesi `SERVICE_KEYS`'ten türer.
 - **Blog:** `src/lib/blog.ts` (slug'lar, tarihler) + `src/content/blog.ts` (iki dil).
 - **Sitemap:** içerik değişince `routes.ts` içindeki `CONTENT_LAST_MODIFIED` tarihini güncelle; yeni genel sayfa eklersen `tests/fixtures/sitemap-paths.txt` fixture'ını da güncelle (test bunu kullanır).
+- **Paylaşım görseli:** her sayfanın görseli derlemede `/social/<sayfa yolu>.png` olarak üretilir (`src/app/social/[...path]/route.tsx`). Yeni genel sayfaya `src/lib/social-cards.ts`'de kart ekle; eksikse derleme hata verir.
 - **Yasal metinler:** `src/content/fisly/legal.json` ve `novadermiq/legal.json` README'ye göre ilgili uygulama repolarındaki `docs/legal/*.md` dosyalarından **üretilir**; elle düzenleme, kaynakta düzenleyip yeniden üret. `carparking/legal.json` bu repoda doğrudan bakımı yapılan dosyadır.
 
 ## Analitik ve gizlilik (hassas alan)
