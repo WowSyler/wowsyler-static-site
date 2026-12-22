@@ -8,10 +8,10 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 
 ## Teknoloji yığını
 
-- Next.js `16.4.6` (App Router), React `19.2.3`, TypeScript (`strict`), Tailwind CSS v4 (`@tailwindcss/postcss`, ayrı config dosyası yok; `src/app/globals.css`).
-- `@sentry/nextjs` (yalnızca tarayıcı tarafı hata takibi), `resend` (yedek e-posta yolu).
-- ESLint 9 (`eslint.config.mjs`: `eslint-config-next` core-web-vitals + typescript). Yol takma adı: `@/*` → `src/*`.
-- Docker imajı `node:24-alpine`. Testler Node'un yerleşik runner'ını kullanır; TypeScript'i yerel soyduğu için README'ye göre Node ≥ 22.18 gerekir.
+- Next.js `16.5.3` (App Router), React `19.3.1`, TypeScript `6.0` (`strict`), Tailwind CSS `4.3` (`@tailwindcss/postcss`, ayrı config dosyası yok; `src/app/globals.css`).
+- `@sentry/nextjs` 10.x (yalnızca tarayıcı tarafı hata takibi; v11'e geçmeden önce GlitchTip uyumu ve `sendDefaultPii` → `dataCollection` değişikliği ele alınmalı), `resend` (yedek e-posta yolu).
+- ESLint 9 (`eslint.config.mjs`: `eslint-config-next` core-web-vitals + typescript; eklentileri ESLint 10'u henüz desteklemiyor). Yol takma adı: `@/*` → `src/*`.
+- Docker imajı `node:24.24.0-alpine3.25` (tam yama sürümü yazılır, kayan etiket kullanılmaz). Testler Node'un yerleşik runner'ını kullanır; TypeScript'i yerel soyduğu için README'ye göre Node ≥ 22.18 gerekir.
 - Harici font yok (sistem font yığını).
 
 ## Komutlar (`package.json`)
