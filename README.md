@@ -169,6 +169,9 @@ NEXT_PUBLIC_SENTRY_DSN=https://xxx@glitchtip.wowsyler.com/PROJECT_ID
 - Performans izleme (tracing) ve session replay bilinçli olarak kapalı
   tutulmuştur (`tracesSampleRate: 0`); yalnızca hata (exception) takibi
   hedeflenmiştir.
+- **Kişisel veri toplanmaz:** Sentry 11'de `sendDefaultPii` yoktur ve
+  `dataCollection` içinde yazılmayan her alan açık sayılır. Bu yüzden tüm
+  alanlar (IP/kullanıcı, çerez, gövde vb.) açıkça yazılıp kapatılmıştır.
 
 DSN'i almak için ServerCore reposundaki `entegrasyon.md` dosyasındaki
 adımları izleyerek GlitchTip'te bu proje için (platform: JavaScript) yeni
