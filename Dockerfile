@@ -1,4 +1,4 @@
-FROM node:24.24.0-alpine3.25 AS base
+FROM node:26.15.1-alpine3.25 AS base
 
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -22,7 +22,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-FROM node:24.24.0-alpine3.25 AS runner
+FROM node:26.15.1-alpine3.25 AS runner
 
 # Taban imajdaki Alpine paketlerini (openssl, zlib, musl, busybox vb.) en
 # güncel güvenlik yamalarına çıkar; çalışma zamanında kullanılmayan paket
