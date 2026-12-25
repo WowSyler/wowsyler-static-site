@@ -844,15 +844,15 @@
       },
       {
         "q": "How do I reset my progress?",
-        "a": "Because everything is stored only on your device, deleting the app removes all progress and settings. Reinstall it to start from the beginning."
+        "a": "Progress is stored on your device, so deleting the app removes all progress and settings. Reinstall it to start from the beginning. Achievements and league points already sent to Game Center stay with Apple."
       },
       {
         "q": "Is it free? Are there ads or purchases?",
-        "a": "Car Parking Trainer is free, with no ads, no in-app purchases and no sign-in."
+        "a": "Car Parking Trainer is free, with no ads and no in-app purchases. No sign-in is required; Game Center is optional."
       },
       {
         "q": "Does the app collect my data?",
-        "a": "No. The app has no analytics, no tracking, no ads and does not access the network. See the Privacy Policy."
+        "a": "No. The app has no analytics, no tracking and no ads. If you sign in to Game Center, your achievements and league points go to Apple, not to us. See the Privacy Policy."
       }
     ],
     "legalTitle": "Legal",

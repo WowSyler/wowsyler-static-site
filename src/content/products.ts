@@ -421,7 +421,7 @@ export const PRODUCT_CONTENT: Record<ProjectKey, Record<Locale, ProductContent>>
         { title: 'Curious truck drivers', text: 'Learn why a trailer turns the opposite way in reverse.' },
       ],
       faq: [
-        { q: 'Is Car Parking Trainer free?', a: 'Yes. There are no ads, no in-app purchases, no account and no data collection.' },
+        { q: 'Is Car Parking Trainer free?', a: 'Yes. There are no ads, no in-app purchases and no data collection by us. No account is needed; Game Center is optional.' },
         { q: 'Does a collision end the level?', a: 'No. It costs points, but you can correct the position and continue. Position, angle, collisions and time give 1–3 stars.' },
         { q: 'Where can I download it?', a: 'It is available on the App Store for iPhone and iPad with iOS 15 or later, in seven languages including English and Turkish.' },
       ],
@@ -441,7 +441,7 @@ export const PRODUCT_CONTENT: Record<ProjectKey, Record<Locale, ProductContent>>
         { title: 'TIR merak edenler', text: 'Dorsenin geri giderken neden ters yöne döndüğünü öğrenin.' },
       ],
       faq: [
-        { q: 'Car Parking Trainer ücretsiz mi?', a: 'Evet. Reklam, uygulama içi satın alma, hesap ve veri toplama yoktur.' },
+        { q: 'Car Parking Trainer ücretsiz mi?', a: 'Evet. Reklam ve uygulama içi satın alma yoktur, veri toplamayız. Hesap gerekmez; Game Center isteğe bağlıdır.' },
         { q: 'Çarpınca seviye biter mi?', a: 'Hayır. Puan kaybedersiniz ama konumu düzeltip devam edebilirsiniz. Pozisyon, açı, çarpma ve süre 1–3 yıldız verir.' },
         { q: 'Nereden indirebilirim?', a: 'App Store’da, iOS 15 ve üzeri iPhone ile iPad için; Türkçe ve İngilizce dâhil yedi dilde bulunur.' },
       ],

@@ -42,12 +42,12 @@ export const CARPARKING_METADATA: Record<CarParkingPageKey, Record<Locale, { tit
   privacy: {
     en: {
       title: 'Car Parking Trainer Privacy Policy',
-      description: 'Car Parking Trainer collects no data: no analytics, no tracking, no ads and no network access. Progress and settings stay on your device.',
+      description: 'We collect no data in Car Parking Trainer: no analytics, no tracking and no ads. Game Center is optional and handled by Apple.',
       keywords: ['Car Parking Trainer privacy policy', 'parking game privacy', 'no data collection game'],
     },
     tr: {
       title: 'Car Parking Trainer Gizlilik Politikası',
-      description: 'Car Parking Trainer hiçbir veri toplamaz: analitik, takip, reklam ve ağ erişimi yoktur. İlerleme ve ayarlar cihazınızda kalır.',
+      description: 'Car Parking Trainer üzerinden veri toplamayız: analitik, takip ve reklam yoktur. Game Center isteğe bağlıdır ve Apple tarafından yürütülür.',
       keywords: ['Car Parking Trainer gizlilik politikası', 'park oyunu gizlilik', 'veri toplamayan oyun'],
     },
   },

@@ -2,7 +2,7 @@
   "privacy": {
     "en": {
       "title": "Car Parking Trainer — Privacy Policy",
-      "updated": "24 November 2026",
+      "updated": "25 December 2026",
       "party": "**Developer:** WowSyler Yazılım ve Teknoloji, İstanbul, Türkiye — info@wowsyler.com",
       "blocks": [
         {
@@ -11,7 +11,7 @@
         },
         {
           "type": "p",
-          "text": "**Car Parking Trainer does not collect any personal data or any other data.** The app has no analytics, no tracking, no advertising and no account or sign-in, and it does not access the network."
+          "text": "**We do not collect any personal data or any other data through Car Parking Trainer.** The app has no analytics, no tracking, no advertising and no account of ours, and we run no server for it. The only online feature is Apple's Game Center, and it is optional."
         },
         {
           "type": "h2",
@@ -31,7 +31,7 @@
             "**No personal data** — we do not ask for your name, e-mail address, phone number or any other identifier.",
             "**No analytics or tracking** — the app does not measure how you use it and does not track you across apps or websites.",
             "**No advertising** — the app contains no ads and no advertising SDK.",
-            "**No network access** — the app does not connect to the internet, so nothing is sent to us or to anyone else.",
+            "**Nothing is sent to us** — we have no server. The whole game works offline; only the optional Game Center feature described in section 5 uses the internet.",
             "**No third-party SDKs that collect data** — no third-party code in the app collects or shares data.",
             "**No location, camera, microphone, contacts or photos** — the app does not access them."
           ]
@@ -42,7 +42,7 @@
         },
         {
           "type": "p",
-          "text": "To keep your progress, the app saves the following **only locally on your device**: level stars and progress, chosen vehicle, volume, language and control scheme. This information never leaves your device and we cannot access it."
+          "text": "To keep your progress, the app saves the following **only locally on your device**: level stars and progress, chosen vehicle, volume, language and control scheme, and your league points and achievements. We cannot access this information. It stays on your device unless you sign in to Game Center; section 5 explains what is then sent to Apple."
         },
         {
           "type": "p",
@@ -50,11 +50,11 @@
         },
         {
           "type": "h2",
-          "text": "5. Sharing"
+          "text": "5. Game Center and sharing"
         },
         {
           "type": "p",
-          "text": "Because we collect no data, we do not sell, share or transfer any data to anyone."
+          "text": "If you are signed in to Game Center, the app sends your achievement progress and your total league points to Apple. Your Game Center name, rank and points can then be seen by other players in the World League. The league screen shows other players' names and points as Game Center provides them; the app does not store them or send them anywhere. If you do not sign in, nothing is sent and the league stays closed. Apple handles Game Center data under its own privacy policy, and you can manage it in your device's Game Center settings. We collect no data, so we do not sell or share any."
         },
         {
           "type": "h2",
@@ -70,7 +70,7 @@
         },
         {
           "type": "p",
-          "text": "Car Parking Trainer is not specifically directed at children. Because it collects no data at all, it is suitable for all ages and does not knowingly collect data from children or anyone else."
+          "text": "Car Parking Trainer is not specifically directed at children. Because we collect no data, it is suitable for all ages and we do not knowingly collect data from children or anyone else."
         },
         {
           "type": "h2",
@@ -78,7 +78,7 @@
         },
         {
           "type": "p",
-          "text": "Since we hold no data about you, there is nothing for us to access, correct or delete. You remain in full control of the data stored on your device and can remove it at any time by deleting the app. For any question, including under KVKK or GDPR, write to us."
+          "text": "Since we hold no data about you, there is nothing for us to access, correct or delete. You remain in full control of the data stored on your device and can remove it at any time by deleting the app. Data held in Game Center is managed through Apple. For any question, including under KVKK or GDPR, write to us."
         },
         {
           "type": "h2",
@@ -100,7 +100,7 @@
     },
     "tr": {
       "title": "Car Parking Trainer — Gizlilik Politikası",
-      "updated": "24 Kasım 2026",
+      "updated": "25 Aralık 2026",
       "party": "**Geliştirici:** WowSyler Yazılım ve Teknoloji, İstanbul, Türkiye — info@wowsyler.com",
       "blocks": [
         {
@@ -109,7 +109,7 @@
         },
         {
           "type": "p",
-          "text": "**Car Parking Trainer hiçbir kişisel veri veya başka bir veri toplamaz.** Uygulamada analitik, takip, reklam, hesap veya giriş yoktur ve uygulama ağa erişmez."
+          "text": "**Car Parking Trainer üzerinden hiçbir kişisel veri veya başka bir veri toplamayız.** Uygulamada analitik, takip, reklam ve bize ait bir hesap yoktur; uygulama için sunucu çalıştırmayız. Tek çevrimiçi özellik Apple'ın Game Center'ıdır ve isteğe bağlıdır."
         },
         {
           "type": "h2",
@@ -129,7 +129,7 @@
             "**Kişisel veri yok** — adınızı, e-posta adresinizi, telefon numaranızı veya başka bir tanımlayıcıyı istemeyiz.",
             "**Analitik veya takip yok** — uygulama, onu nasıl kullandığınızı ölçmez ve sizi uygulamalar ya da web siteleri arasında takip etmez.",
             "**Reklam yok** — uygulamada reklam ve reklam SDK'sı yoktur.",
-            "**Ağ erişimi yok** — uygulama internete bağlanmaz; bu nedenle bize veya başka birine hiçbir şey gönderilmez.",
+            "**Bize hiçbir şey gönderilmez** — sunucumuz yoktur. Oyunun tamamı çevrimdışı çalışır; interneti yalnızca 5. bölümde anlatılan isteğe bağlı Game Center özelliği kullanır.",
             "**Veri toplayan üçüncü taraf SDK yok** — uygulamadaki hiçbir üçüncü taraf kod veri toplamaz veya paylaşmaz.",
             "**Konum, kamera, mikrofon, kişiler veya fotoğraflar yok** — uygulama bunlara erişmez."
           ]
@@ -140,7 +140,7 @@
         },
         {
           "type": "p",
-          "text": "İlerlemenizi korumak için uygulama şunları **yalnızca cihazınızda yerel olarak** saklar: seviye yıldızları ve ilerleme, seçili araç, ses düzeyi, dil ve kontrol şeması. Bu bilgiler cihazınızdan hiçbir zaman çıkmaz ve bizim bunlara erişimimiz yoktur."
+          "text": "İlerlemenizi korumak için uygulama şunları **yalnızca cihazınızda yerel olarak** saklar: seviye yıldızları ve ilerleme, seçili araç, ses düzeyi, dil ve kontrol şeması ile lig puanlarınız ve başarımlarınız. Bizim bu bilgilere erişimimiz yoktur. Game Center'a giriş yapmadığınız sürece cihazınızda kalırlar; giriş yaparsanız Apple'a ne gönderildiğini 5. bölüm açıklar."
         },
         {
           "type": "p",
@@ -148,11 +148,11 @@
         },
         {
           "type": "h2",
-          "text": "5. Paylaşım"
+          "text": "5. Game Center ve paylaşım"
         },
         {
           "type": "p",
-          "text": "Hiçbir veri toplamadığımız için hiç kimseye veri satmaz, paylaşmaz veya aktarmayız."
+          "text": "Game Center'a giriş yaptıysanız uygulama başarım ilerlemenizi ve toplam lig puanınızı Apple'a gönderir. Game Center adınız, sıranız ve puanınız Dünya Ligi'nde diğer oyunculara görünebilir. Lig ekranı diğer oyuncuların adlarını ve puanlarını Game Center'ın verdiği biçimde gösterir; uygulama bunları saklamaz ve başka yere göndermez. Giriş yapmazsanız hiçbir şey gönderilmez ve lig kapalı kalır. Game Center verilerini Apple kendi gizlilik politikasına göre işler; bunları cihazınızın Game Center ayarlarından yönetebilirsiniz. Biz veri toplamadığımız için veri satmaz veya paylaşmayız."
         },
         {
           "type": "h2",
@@ -168,7 +168,7 @@
         },
         {
           "type": "p",
-          "text": "Car Parking Trainer özellikle çocuklara yönelik değildir. Hiçbir veri toplamadığı için her yaşa uygundur ve çocuklardan ya da başka herhangi birinden bilerek veri toplamaz."
+          "text": "Car Parking Trainer özellikle çocuklara yönelik değildir. Veri toplamadığımız için her yaşa uygundur; çocuklardan ya da başka herhangi birinden bilerek veri toplamayız."
         },
         {
           "type": "h2",
@@ -176,7 +176,7 @@
         },
         {
           "type": "p",
-          "text": "Hakkınızda hiçbir veri tutmadığımız için erişilecek, düzeltilecek veya silinecek bir veri yoktur. Cihazınızda saklanan veriler tamamen sizin kontrolünüzdedir ve uygulamayı silerek dilediğiniz an kaldırabilirsiniz. KVKK veya GDPR kapsamındakiler dahil her türlü sorunuz için bize yazın."
+          "text": "Hakkınızda hiçbir veri tutmadığımız için erişilecek, düzeltilecek veya silinecek bir veri yoktur. Cihazınızda saklanan veriler tamamen sizin kontrolünüzdedir ve uygulamayı silerek dilediğiniz an kaldırabilirsiniz. Game Center'daki veriler Apple üzerinden yönetilir. KVKK veya GDPR kapsamındakiler dahil her türlü sorunuz için bize yazın."
         },
         {
           "type": "h2",

@@ -844,15 +844,15 @@
       },
       {
         "q": "İlerlememi nasıl sıfırlarım?",
-        "a": "Her şey yalnızca cihazınızda saklandığı için uygulamayı silmek tüm ilerlemeyi ve ayarları kaldırır. Baştan başlamak için yeniden yükleyin."
+        "a": "İlerleme cihazınızda saklandığı için uygulamayı silmek tüm ilerlemeyi ve ayarları kaldırır. Baştan başlamak için yeniden yükleyin. Game Center'a gönderilmiş başarımlar ve lig puanı Apple'da kalır."
       },
       {
         "q": "Ücretsiz mi? Reklam veya satın alma var mı?",
-        "a": "Car Parking Trainer ücretsizdir; reklam, uygulama içi satın alma ve giriş yoktur."
+        "a": "Car Parking Trainer ücretsizdir; reklam ve uygulama içi satın alma yoktur. Giriş gerekmez; Game Center isteğe bağlıdır."
       },
       {
         "q": "Uygulama verilerimi topluyor mu?",
-        "a": "Hayır. Uygulamada analitik, takip ve reklam yoktur; uygulama ağa erişmez. Gizlilik Politikası'na bakın."
+        "a": "Hayır. Uygulamada analitik, takip ve reklam yoktur. Game Center'a giriş yaparsanız başarımlarınız ve lig puanınız bize değil Apple'a gider. Gizlilik Politikası'na bakın."
       }
     ],
     "legalTitle": "Yasal",
