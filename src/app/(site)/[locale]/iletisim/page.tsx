@@ -11,8 +11,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = `İletişim | ${BRAND_DISPLAY.tr}`;
-  const description = `${BRAND_DISPLAY.tr} ile iletişime geçin. Güvenilir bir yazılım teslimat partneri arıyorsanız projenizi birlikte değerlendirebiliriz.`;
+  const title = `Yazılım Projeniz İçin İletişime Geçin | ${BRAND_DISPLAY.tr}`;
+  const description =
+    'Web, mobil, yapay zeka ya da oyun projeniz için WowSyler’a yazın. 24 saat içinde yanıt, ardından parçalara bölünmüş yazılı teklif alın.';
 
   return buildPageMetadata({
     locale: 'tr',

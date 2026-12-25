@@ -80,3 +80,5 @@
 /tr/blog/yazilim-bakim-ve-destek-neleri-kapsar/
 /en/blog/why-we-build-our-own-products/
 /tr/blog/neden-kendi-urunlerimizi-gelistiriyoruz/
+/en/blog/how-much-does-it-cost-to-build-a-mobile-app/
+/tr/blog/mobil-uygulama-yaptirma-maliyeti/

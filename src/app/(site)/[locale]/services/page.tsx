@@ -11,8 +11,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = `Services | ${BRAND_DISPLAY.en}`;
-  const description = `Corporate software development services by ${BRAND_DISPLAY.en}: web, mobile, backend, AI, and DevOps.`;
+  const title = `Software Development Services | ${BRAND_DISPLAY.en}`;
+  const description =
+    'Software development services from one team: turnkey projects, web and SaaS, mobile apps, AI agents, games, backend, DevOps and ongoing maintenance.';
 
   return buildPageMetadata({
     locale: 'en',

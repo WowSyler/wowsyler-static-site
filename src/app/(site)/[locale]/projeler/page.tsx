@@ -13,8 +13,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = `Projelerimiz | ${BRAND_DISPLAY.tr}`;
-  const description = `${BRAND_DISPLAY.tr} ekibinin mühendislik ve teslimat standardıyla geliştirdiği projeler — TextManipulator, AirdropBotPro, Streea ve daha fazlası.`;
+  const title = `Yazılım Ürünlerimiz ve Projelerimiz | ${BRAND_DISPLAY.tr}`;
+  const description =
+    'WowSyler’ın tasarlayıp geliştirdiği yazılım ürünleri: web platformları, mobil uygulamalar, oyunlar ve geliştirici araçları; özellik ve durumlarıyla.';
 
   return buildPageMetadata({
     locale: 'tr',

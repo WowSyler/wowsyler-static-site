@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { BLOG_POSTS } from '@/content/blog';
+import { BLOG_POSTS, type BlogTable } from '@/content/blog';
 import { PRODUCT_CONTENT } from '@/content/products';
 import { SERVICE_CONTENT, SERVICE_PROCESS } from '@/content/services';
 import { BLOG_POST_KEYS, BLOG_POST_META } from '@/lib/blog';
@@ -14,6 +14,9 @@ export const dynamic = 'force-static';
 const STATUS_LABEL = { live: 'live', dev: 'in development, not released', planned: 'planned, not released' } as const;
 
 const faqLines = (faq: Array<{ q: string; a: string }>) => faq.flatMap(({ q, a }) => [`**${q}**`, '', a, '']);
+
+const tableLines = ({ columns, rows }: BlogTable) =>
+  [columns, columns.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`);
 
 /** Full English text of the service, product and article pages; `/llms.txt` is the short index. */
 export function GET() {
@@ -38,6 +41,11 @@ export function GET() {
         service.lead,
         '',
         ...service.body.flatMap((paragraph) => [paragraph, '']),
+        ...service.sections.flatMap((section) => [
+          `### ${section.heading}`,
+          '',
+          ...section.paragraphs.flatMap((paragraph) => [paragraph, '']),
+        ]),
         '### Deliverables',
         '',
         ...service.deliverables.map((item) => `- ${item}`),
@@ -99,6 +107,7 @@ export function GET() {
           `### ${section.heading}`,
           '',
           ...section.paragraphs.flatMap((paragraph) => [paragraph, '']),
+          ...(section.table ? [...tableLines(section.table), ''] : []),
         ]),
       ];
     }),

@@ -29,13 +29,13 @@ export const CARPARKING_METADATA: Record<CarParkingPageKey, Record<Locale, { tit
     en: {
       title: 'Car Parking Trainer: Learn Real Parking Techniques',
       description:
-        'Car Parking Trainer is a parking simulation that teaches bay, perpendicular, angled and parallel parking across 50 levels with 4 vehicles. Free, no ads, no in-app purchases, no account. App details and support.',
+        'Free parking trainer game for iPhone and iPad: practise bay, angled and parallel parking across 50 levels with 4 vehicles. No ads, no account.',
       keywords: ['Car Parking Trainer', 'parking training game', 'parallel parking practice', 'parking simulator', 'Car Parking Trainer support'],
     },
     tr: {
       title: 'Car Parking Trainer: Gerçek Park Tekniklerini Öğrenin',
       description:
-        'Car Parking Trainer; cep, dikey, açılı ve paralel parkı 50 seviye ve 4 araçla öğreten bir park simülasyonudur. Ücretsiz, reklamsız, uygulama içi satın alma ve hesap yok. Uygulama bilgileri ve destek.',
+        'iPhone ve iPad için ücretsiz park etme oyunu: dikey, açılı ve paralel parkı 50 seviyede 4 araçla çalışın. Reklam ve hesap yok.',
       keywords: ['Car Parking Trainer', 'park etme eğitimi oyunu', 'paralel park çalışması', 'park simülasyonu', 'Car Parking Trainer destek'],
     },
   },

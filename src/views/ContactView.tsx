@@ -436,6 +436,44 @@ export default function ContactView() {
         </div>
       </section>
 
+      <section className="pb-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl font-bold mb-6" style={{ color: '#0A2342' }}>
+            {t.contact.stepsTitle}
+          </h2>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            {t.contact.steps.map((step, index) => (
+              <li key={step.title} className="rounded-2xl p-6" style={{ background: '#ffffff', border: '1px solid #E2E8F0' }}>
+                <span className="text-xs font-bold" style={{ color: '#1E6FD9' }}>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="text-lg font-bold mt-1 mb-2" style={{ color: '#0A2342' }}>
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#475569' }}>
+                  {step.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: '#0A2342' }}>
+            {t.contact.faqTitle}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {t.contact.faq.map((item) => (
+              <div key={item.q}>
+                <h3 className="text-base font-bold mb-2" style={{ color: '#0A2342' }}>
+                  {item.q}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#475569' }}>
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       </main>
 
       <Footer />

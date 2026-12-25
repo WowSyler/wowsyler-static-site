@@ -42,7 +42,7 @@ export default function BlogIndexView({ locale }: { locale: Locale }) {
       <JsonLd data={jsonLd} />
       <Header />
       <main>
-      <PageHero badge={t.blog.badge} title={t.blog.title} subtitle={t.blog.subtitle} />
+      <PageHero badge={t.blog.badge} title={t.blog.heading} subtitle={t.blog.subtitle} />
 
       <section className="py-16 px-4">
         <div className="max-w-3xl mx-auto space-y-6">

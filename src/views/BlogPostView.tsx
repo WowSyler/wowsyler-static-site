@@ -63,6 +63,14 @@ export default function BlogPostView({ locale, postKey }: Props) {
             {post.intro}
           </p>
 
+          {post.serviceCallout && (
+            <p className="text-base mb-10">
+              <Link href={getServiceHref(locale, service)} className="font-semibold underline" style={{ color: '#1E6FD9' }}>
+                {post.serviceCallout}
+              </Link>
+            </p>
+          )}
+
           {post.sections.map((section) => (
             <section key={section.heading} className="mb-10">
               <h2 className="text-2xl font-bold mb-4" style={{ color: '#0A2342' }}>
@@ -73,6 +81,41 @@ export default function BlogPostView({ locale, postKey }: Props) {
                   {paragraph}
                 </p>
               ))}
+              {section.table && (
+                <div
+                  className="overflow-x-auto rounded-2xl"
+                  style={{ background: '#ffffff', border: '1px solid #E2E8F0' }}
+                  role="region"
+                  aria-label={section.heading}
+                  tabIndex={0}
+                >
+                  <table className="w-full text-xs sm:text-sm text-left" style={{ color: '#475569' }}>
+                    <thead style={{ background: '#F1F5F9', color: '#0A2342' }}>
+                      <tr>
+                        {section.table.columns.map((column) => (
+                          <th key={column} scope="col" className="px-3 sm:px-4 py-3 font-bold">
+                            {column}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map(([label, ...cells]) => (
+                        <tr key={label} style={{ borderTop: '1px solid #E2E8F0' }}>
+                          <th scope="row" className="px-3 sm:px-4 py-3 font-semibold align-top" style={{ color: '#0A2342' }}>
+                            {label}
+                          </th>
+                          {cells.map((cell, index) => (
+                            <td key={index} className="px-3 sm:px-4 py-3 align-top">
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </section>
           ))}
 

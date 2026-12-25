@@ -2,17 +2,22 @@ import { BLOG_POST_KEYS, type BlogPostKey } from '@/lib/blog';
 import type { ServiceKey } from '@/lib/services';
 import type { Locale } from '@/lib/site-config';
 
-export type BlogSection = { heading: string; paragraphs: string[] };
+export type BlogTable = { columns: string[]; rows: string[][] };
+
+export type BlogSection = { heading: string; paragraphs: string[]; table?: BlogTable };
 
 export type BlogPostContent = {
   title: string;
   description: string;
   intro: string;
+  /** Link text shown under the intro; it points to the service in `BLOG_POST_SERVICE`. */
+  serviceCallout?: string;
   sections: BlogSection[];
 };
 
 /** Service page each article funnels readers to. */
 export const BLOG_POST_SERVICE: Record<BlogPostKey, ServiceKey> = {
+  mobileAppCost: 'mobile',
   turnkeyProcess: 'turnkey',
   maintenanceScope: 'maintenance',
   productStudio: 'turnkey',
@@ -37,6 +42,120 @@ export function getRelatedPosts(post: BlogPostKey, limit = 3): BlogPostKey[] {
 }
 
 export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = {
+  mobileAppCost: {
+    tr: {
+      title: 'Mobil Uygulama Yaptırma Maliyeti: Fiyatı Ne Belirler?',
+      description:
+        'Mobil uygulama yaptırma fiyatını belirleyen etkenler, mağaza ve işletme giderleri, React Native ile native farkı ve doğru geliştirme firmasını seçme.',
+      intro:
+        'Mobil uygulama yaptırmak isteyenlerin ilk sorusu fiyattır, ama internetteki aralıklar o kadar geniştir ki karar vermeye yetmez. Bunun nedeni, fiyatı “uygulama”nın değil kapsamının belirlemesidir. Bu yazıda bütçeyi hangi kararların değiştirdiğini, yayından sonra hangi giderlerin süreceğini ve teklif isterken neye bakacağınızı anlatıyoruz.',
+      serviceCallout: 'Mobil uygulama geliştirme hizmetimizin kapsamını ve sık sorulan soruları inceleyin',
+      sections: [
+        {
+          heading: 'Mobil uygulama fiyatını belirleyen etkenler',
+          paragraphs: [
+            'En büyük etken, ekran sayısı değil ekranların arkasındaki iştir. Yalnızca içerik gösteren bir uygulama ile üyelik, ödeme, anlık mesajlaşma ve yönetim paneli isteyen bir uygulama aynı sayıda ekrana sahip olabilir, ama emekleri çok farklıdır.',
+            'Aşağıdaki tablo, teklifleri en çok değiştiren kararları gösterir. İlk sürümde hangi sütunda kalabildiğinize bakın; bütçeyi en hızlı düşüren şey, sağ sütundaki maddeleri sonraki sürüme bırakmaktır.',
+          ],
+          table: {
+            columns: ['Karar', 'Bütçeyi düşük tutar', 'Bütçeyi artırır'],
+            rows: [
+              ['Platform', 'Tek kod tabanıyla iOS ve Android', 'İki ayrı native uygulama'],
+              ['Backend', 'Hazır servisler veya mevcut API', 'Sıfırdan API ve yönetim paneli'],
+              ['Tasarım', 'Hazır bileşenlerle sade arayüz', 'Markaya özel tasarım ve animasyon'],
+              ['Çevrimdışı kullanım', 'Yalnızca çevrimiçi', 'Yerel kayıt ve çakışma çözümlü eşitleme'],
+              ['Ödeme', 'Ödeme yok', 'Abonelik, uygulama içi satın alma, iade akışları'],
+              ['Cihaz özellikleri', 'Bildirim ve fotoğraf seçme', 'Bluetooth, arka planda konum, özel kamera'],
+            ],
+          },
+        },
+        {
+          heading: 'React Native mi, native mi?',
+          paragraphs: [
+            'React Native ya da Flutter gibi çapraz platform çözümlerinde iOS ve Android büyük ölçüde aynı kodu paylaşır. İş uygulamalarının çoğu için bu yaklaşım yeterlidir; geliştirme ve bakım iki ayrı ekip gerektirmez.',
+            'Swift ve Kotlin ile native geliştirme; yoğun grafik, düşük gecikmeli ses, Bluetooth cihazları ya da işletim sisteminin en yeni özellikleri işin merkezindeyse anlamlıdır. İkisi birlikte de kullanılabilir: uygulama React Native ile yazılır, yalnızca gereken bölüm için native modül eklenir.',
+          ],
+        },
+        {
+          heading: 'Mağaza ve yayın sonrası giderler',
+          paragraphs: [
+            'Apple Developer Program yıllık 99 ABD doları, Google Play geliştirici hesabı ise bir kez 25 ABD doları ücret alır; güncel tutarı başvururken kontrol edin. Dijital içerik ya da abonelik satıyorsanız mağazaların satış üzerinden aldığı komisyonu da hesaba katın.',
+            'Bunlara sunucu, veritabanı, bildirim, e-posta ve SMS giderleri eklenir. iOS ve Android her yıl yeni sürüm çıkarır; uygulamanın çalışmaya devam etmesi ve mağaza kurallarına uyması için düzenli güncelleme gerekir. Bakım bütçesi teklifin dışında bırakılmışsa toplam maliyet eksik görünür.',
+          ],
+        },
+        {
+          heading: 'Teklif verenlere sorulacak beş soru',
+          paragraphs: [
+            'Kaynak kod kime ait olacak? Uygulama kimin mağaza hesabından yayınlanacak? Ara sürümleri kendi telefonunuzda ne sıklıkla deneyebileceksiniz? Mağaza incelemesinden dönen sorunları kim çözecek? Yayından sonra hata düzeltme ne kadar sürecek? Bu beş sorunun yanıtı teklifte yazmalı.',
+            'Uygulamanın sizin geliştirici hesabınızdan yayınlanmasını isteyin; firma değiştirdiğinizde kullanıcılarınızı ve yorumlarınızı kaybetmezsiniz. Referans isterken ekran görüntüsüyle yetinmeyin, mağazada yayında olan bir uygulamayı indirip deneyin.',
+          ],
+        },
+        {
+          heading: 'Sağlıklı bir teklif nasıl alınır?',
+          paragraphs: [
+            'Kime hizmet ettiğinizi, kullanıcının uygulamada tamamlaması gereken bir ya da iki işi, varsa bağlanılacak sistemleri ve yayın tarihini tek sayfada yazın. Bütçe aralığını paylaşmak pazarlık gücünüzü azaltmaz; kapsamın o aralığa göre kurulmasını sağlar.',
+            'Biz teklifi teslim edilebilir parçalara böler, her parçanın süresini ve bedelini ayrı yazarız. Böylece ilk sürümü küçük tutabilir, sonraki parçaya gerçek kullanıcıları gördükten sonra karar verebilirsiniz.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'How Much Does It Cost to Build a Mobile App?',
+      description:
+        'What drives the cost of building a mobile app, the store and running costs after launch, React Native vs native, and how to choose a developer.',
+      intro:
+        'The first question about a mobile app is usually its price, yet the ranges you find online are too wide to decide anything. The reason is that the scope sets the price, not the word “app”. This article explains which decisions move the budget, which costs continue after launch and what to check when you ask for a proposal.',
+      serviceCallout: 'See the scope and common questions of our mobile app development service',
+      sections: [
+        {
+          heading: 'What drives the cost of a mobile app',
+          paragraphs: [
+            'The largest factor is not the number of screens but the work behind them. An app that only displays content and one that needs accounts, payments, messaging and an admin panel can have the same number of screens and require very different effort.',
+            'The table shows the decisions that change proposals the most. Check how far the first release can stay in the middle column; moving items from the right column to a later release is the fastest way to lower the budget.',
+          ],
+          table: {
+            columns: ['Decision', 'Keeps the budget low', 'Raises the budget'],
+            rows: [
+              ['Platform', 'One codebase for iOS and Android', 'Two separate native apps'],
+              ['Backend', 'Existing services or an existing API', 'A new API and admin panel'],
+              ['Design', 'Clean interface from ready-made components', 'Brand-specific design and animation'],
+              ['Offline use', 'Online only', 'Local storage and sync with conflict handling'],
+              ['Payments', 'None', 'Subscriptions, in-app purchases, refund flows'],
+              ['Device features', 'Notifications and photo picker', 'Bluetooth, background location, custom camera'],
+            ],
+          },
+        },
+        {
+          heading: 'React Native or native?',
+          paragraphs: [
+            'With cross-platform tools such as React Native or Flutter, iOS and Android share most of the code. For most business apps this is enough, and development and maintenance do not need two separate teams.',
+            'Native development with Swift and Kotlin makes sense when heavy graphics, low-latency audio, Bluetooth devices or the newest operating system features are central to the product. The two can be combined: the app is written in React Native and a native module covers only the part that needs it.',
+          ],
+        },
+        {
+          heading: 'Store fees and costs after launch',
+          paragraphs: [
+            'The Apple Developer Program costs 99 US dollars a year and a Google Play developer account has a one-time fee of 25 US dollars; check the current amount when you enrol. If you sell digital content or subscriptions, include the commission the stores take from each sale.',
+            'Servers, databases, notifications, email and SMS come on top. iOS and Android release new versions every year, and the app needs regular updates to keep working and to meet store rules. If maintenance is left out of a proposal, the total cost looks lower than it is.',
+          ],
+        },
+        {
+          heading: 'Five questions to ask before you sign',
+          paragraphs: [
+            'Who will own the source code? Whose store account will publish the app? How often can you try interim versions on your own phone? Who resolves issues raised in store review? How long are bug fixes covered after launch? The answers to these five questions belong in the proposal.',
+            'Ask for the app to be published from your own developer account, so that you keep your users and reviews if you change developers. When you ask for references, go beyond screenshots: download an app that is live in a store and try it.',
+          ],
+        },
+        {
+          heading: 'How to get a reliable proposal',
+          paragraphs: [
+            'Write one page that covers who you serve, the one or two tasks a user must complete in the app, the systems it has to connect to and the target date. Sharing a budget range does not weaken your position; it lets the scope be shaped to fit it.',
+            'We split a proposal into deliverable parts and write the duration and price of each one separately. You can keep the first release small and decide on the next part after seeing real users.',
+          ],
+        },
+      ],
+    },
+  },
   turnkeyProcess: {
     tr: {
       title: 'Anahtar Teslim Yazılım Projesi Nasıl Yürür?',
@@ -44,6 +163,7 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
         'Anahtar teslim yazılım projesinin keşiften yayına dört aşaması, her aşamada sizden beklenenler ve teslim sonunda elinizde olması gerekenler.',
       intro:
         'Anahtar teslim model, yazılım ekibi kurmadan çalışan bir ürüne ulaşmanın en kısa yoludur. Ancak iyi sonuç, sürecin baştan net tanımlanmasına bağlıdır. Bu yazıda bir projeyi nasıl yürüttüğümüzü ve her aşamada sizden ne beklediğimizi anlatıyoruz.',
+      serviceCallout: 'Kapsam, teslimatlar ve sorular için anahtar teslim yazılım geliştirme sayfamıza bakın',
       sections: [
         {
           heading: '1. Keşif: sorunu doğru tanımlamak',
@@ -81,6 +201,7 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
         'The four stages of a turnkey software project from discovery to launch, what is expected from you at each stage, and what you should hold at handover.',
       intro:
         'The turnkey model is the shortest path to a working product without building a software team. A good outcome, however, depends on defining the process clearly from the start. This article explains how we run a project and what we expect from you at each stage.',
+      serviceCallout: 'See the scope, deliverables and questions on our turnkey software development page',
       sections: [
         {
           heading: '1. Discovery: defining the problem correctly',
@@ -199,21 +320,21 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
     tr: {
       title: 'Neden Kendi Ürünlerimizi Geliştiriyoruz?',
       description:
-        'WowSyler olarak kendi web, mobil ve oyun ürünlerimizi geliştirmenin müşteri projelerine kattıkları: yayın deneyimi, ortak altyapı ve gerçek kullanıcı sorumluluğu.',
+        'Kendi web, mobil ve oyun ürünlerimizi geliştirmenin müşteri projelerine kattıkları: yayın deneyimi, ortak altyapı ve gerçek kullanıcı sorumluluğu.',
       intro:
         'WowSyler yalnızca müşteri projesi yapan bir ekip değil; kendi web platformlarını, mobil uygulamalarını ve oyunlarını geliştiren bir ürün stüdyosu. Bu tercih, sizin için yaptığımız işin kalitesini doğrudan etkiliyor.',
       sections: [
         {
           heading: 'Teslim etmek ile yayında tutmak aynı şey değil',
           paragraphs: [
-            'Bir projeyi teslim eden ekip, çoğu zaman yayından sonra olanları görmez. Kendi ürünlerimizde mağaza incelemelerini, abonelik iptallerini, gece gelen alarmları ve kullanıcı geri bildirimlerini bizzat karşılıyoruz.',
+            'Bir projeyi teslim eden ekip, çoğu zaman yayından sonra olanları görmez. Yayındaki ürünlerimizde, yani web’de TextManipulator’da ve App Store’da Car Parking Trainer’da, sürüm, mağaza incelemesi, izleme ve güncelleme işlerini kendimiz yürütüyoruz.',
             'Bu deneyim, müşteri projelerinde verdiğimiz kararları değiştiriyor: izlemeyi baştan kuruyor, gizlilik ve abonelik metinlerini erken hazırlıyor, hata durumlarını tasarımın parçası olarak ele alıyoruz.',
           ],
         },
         {
           heading: 'Farklı alanlarda gerçek ürünler',
           paragraphs: [
-            'Fisly fiş fotoğrafından tutar, tarih ve KDV okuyup gider takibi yapıyor. NovaDermIQ yapay zeka ile cilt analizi sunuyor. Car Parking Trainer gerçek park tekniklerini öğreten bir Unity oyunu. TextManipulator ise tekrarlanan metin işlemlerini iş akışlarına dönüştüren bir web aracı.',
+            'Tekrarlanan metin işlemlerini iş akışlarına dönüştüren web aracı TextManipulator ve gerçek park tekniklerini öğreten Unity oyunu Car Parking Trainer yayında. Fiş fotoğrafından tutar, tarih ve KDV okuyan Fisly ile yapay zeka destekli cilt analizi sunan NovaDermIQ ise geliştirme aşamasında.',
             'Her biri farklı bir teknik sorunu çözmemizi gerektirdi: görüntü işleme, araç fiziği, kuyruk tabanlı arka plan işleri, çok dilli yapı ve uygulama içi satın alma.',
           ],
         },
@@ -229,21 +350,21 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
     en: {
       title: 'Why We Build Our Own Products',
       description:
-        'What building our own web, mobile and game products adds to client projects at WowSyler: release experience, shared infrastructure and real user responsibility.',
+        'What building our own web, mobile and game products adds to client projects at WowSyler: release experience, shared infrastructure and ownership.',
       intro:
         'WowSyler is not only a team that delivers client projects; it is a product studio that builds its own web platforms, mobile apps and games. That choice directly affects the quality of the work we do for you.',
       sections: [
         {
           heading: 'Delivering is not the same as keeping something live',
           paragraphs: [
-            'A team that hands over a project often never sees what happens after launch. With our own products we face store reviews, subscription cancellations, night-time alerts and user feedback ourselves.',
+            'A team that hands over a project often never sees what happens after launch. With our own live products, TextManipulator on the web and Car Parking Trainer on the App Store, we handle releases, store review, monitoring and updates ourselves.',
             'That experience changes the decisions we make in client projects: we set up monitoring from the start, prepare privacy and subscription texts early, and treat failure cases as part of the design.',
           ],
         },
         {
           heading: 'Real products in different domains',
           paragraphs: [
-            'Fisly reads the total, date and VAT from a receipt photo and tracks expenses. NovaDermIQ offers AI-powered skin analysis. Car Parking Trainer is a Unity game that teaches real parking techniques. TextManipulator is a web tool that turns repetitive text operations into workflows.',
+            'TextManipulator, a web tool that turns repetitive text operations into workflows, and Car Parking Trainer, a Unity game that teaches real parking techniques, are live. In development are Fisly, which reads the total, date and VAT from a receipt photo, and NovaDermIQ, which offers AI-powered skin analysis.',
             'Each required us to solve a different technical problem: image processing, vehicle physics, queue-based background jobs, multilingual structure and in-app purchases.',
           ],
         },
@@ -264,6 +385,7 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
         'Özel yazılım maliyetini belirleyen etkenler, fiyatlandırma modelleri, tekliflerde gözden kaçan kalemler ve bütçeyi kontrol altında tutmanın yolları.',
       intro:
         'Özel yazılım için tek bir liste fiyatı yoktur; çünkü fiyatı ürünün kendisi değil, kapsamı belirler. Aynı fikir, ilk sürümde neyin yer aldığına göre birkaç haftalık ya da aylarca süren bir işe dönüşebilir. Bu yazıda maliyeti neyin oluşturduğunu ve bir teklifi nasıl okumanız gerektiğini anlatıyoruz.',
+      serviceCallout: 'Anahtar teslim yazılım geliştirme hizmetimizin neleri kapsadığını görün',
       sections: [
         {
           heading: 'Maliyeti belirleyen beş etken',
@@ -301,6 +423,7 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
         'What drives the cost of custom software, the common pricing models, the items proposals tend to leave out, and how to keep the budget under control.',
       intro:
         'Custom software has no list price, because the price is set by the scope rather than by the product idea. The same idea can be a few weeks of work or many months, depending on what goes into the first release. This article explains what makes up the cost and how to read a proposal.',
+      serviceCallout: 'See what our turnkey software development service includes',
       sections: [
         {
           heading: 'Five factors that drive the cost',
@@ -335,12 +458,44 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
   },
   dotnetVsNode: {
     tr: {
-      title: '.NET mi Node.js mi? Backend Geliştirme İçin Karşılaştırma',
+      title: '.NET mi Node.js mi? C# ve Express ile Karşılaştırma',
       description:
-        '.NET ve Node.js’in backend geliştirmede performans, tip güvenliği, ekosistem ve ekip açısından karşılaştırması; hangi projede hangisinin daha uygun olduğu.',
+        'Backend için .NET mi Node.js mi? Karşılaştırma tablosu, C# ve JavaScript farkı, ASP.NET Core ile Express, performans ve hangisinin ne zaman seçileceği.',
       intro:
-        'İki platform da olgun, hızlı ve geniş topluluklara sahip; kötü bir seçim yok. Fark, projenin türünde ve ekibin alışkanlıklarında ortaya çıkar. Kendi ürünlerimizde ikisini de kullanıyoruz, bu yüzden karşılaştırmayı kâğıt üzerindeki özelliklere değil, günlük geliştirme deneyimine dayandırıyoruz.',
+        'Kısa yanıt: karmaşık iş kuralları, yoğun hesaplama ve uzun ömürlü sistemler için .NET; ağırlıklı olarak veri alıp veren API’ler, TypeScript bilen ekipler ve React ya da Next.js arayüzüyle kod paylaşan backend’ler için Node.js. İki platform da olgun ve hızlıdır. Kendi ürünlerimizde ikisini de kullanıyoruz; karşılaştırma günlük geliştirme deneyimimize dayanıyor.',
       sections: [
+        {
+          heading: 'Bir bakışta .NET ve Node.js',
+          paragraphs: [
+            '.NET, ana dili C# olan bir geliştirme platformudur. Node.js ise JavaScript’i (ve JavaScript’e derlenen TypeScript’i) tarayıcı dışında çalıştıran bir çalışma ortamıdır. Tablo, backend için önemli farkları özetliyor.',
+          ],
+          table: {
+            columns: ['Konu', '.NET', 'Node.js'],
+            rows: [
+              ['Ana dil', 'C# (ayrıca F#)', 'JavaScript veya TypeScript'],
+              ['Eşzamanlılık', 'Çok iş parçacıklı, async/await', 'Tek olay döngüsü, ağır işler için worker thread'],
+              ['Tipler', 'Derlemede denetlenir, çalışırken de vardır', 'TypeScript tipleri derlemede silinir'],
+              ['Web çatısı', 'ASP.NET Core, platformun parçası', 'Express, Fastify veya NestJS; ekip seçer'],
+              ['Paket yöneticisi', 'NuGet', 'npm, pnpm veya Yarn'],
+              ['Veritabanı erişimi', 'Entity Framework Core, Dapper', 'Prisma, Drizzle, TypeORM'],
+              ['En uygun olduğu iş', 'İş kuralları, arka plan işleri, kurumsal entegrasyon', 'Yoğun G/Ç yapan API’ler, gerçek zamanlı özellikler, ön yüzle ortak kod'],
+            ],
+          },
+        },
+        {
+          heading: 'C# mı Node.js mi? Dil ile çalışma ortamını karşılaştırmak',
+          paragraphs: [
+            '“C# mı Node.js mi” sorusu aslında C# ile JavaScript ya da TypeScript’i karşılaştırır. C#, .NET üzerinde çalışan statik tipli bir dildir. Node.js bir dil değil, JavaScript’i sunucuda çalıştıran ortamdır.',
+            'Aynı durum “.NET ve npm” karşılaştırması için de geçerlidir: npm, Node.js dünyasının paket yöneticisidir; .NET’teki karşılığı NuGet’tir. Asıl soru, ekibinizin yıllarca hangi dilin ve ekosistemin bakımını yapacağıdır.',
+          ],
+        },
+        {
+          heading: 'ASP.NET Core ile Express arasındaki fark',
+          paragraphs: [
+            'Express, belirli bir düzen dayatmayan küçük bir kütüphanedir: rota ve ara katman sunar, gerisini size bırakır. Doğrulama, kimlik doğrulama, loglama ve proje düzeni seçtiğiniz paketlerle gelir. Küçük bir servise hızlı başlarsınız, mimari ise ekibe kalır.',
+            'ASP.NET Core; rota, bağımlılık enjeksiyonu, yapılandırma, kimlik doğrulama, model doğrulama ve OpenAPI desteğini birlikte getirir. İlk gün öğrenilecek kavram daha fazladır, ama büyük kod tabanları birbirine benzer. Node.js’te bu düzeni istiyorsanız ASP.NET Core’a Express’ten çok NestJS yakındır.',
+          ],
+        },
         {
           heading: 'Çalışma modeli ve performans',
           paragraphs: [
@@ -372,12 +527,44 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
       ],
     },
     en: {
-      title: '.NET vs Node.js for Backend Development',
+      title: '.NET vs Node.js: C#, ASP.NET Core and Express Compared',
       description:
-        'A comparison of .NET and Node.js for backend development across performance, type safety, ecosystem and team fit, and which one suits which kind of project.',
+        '.NET vs Node.js for backend work: a side-by-side table, C# vs JavaScript, ASP.NET Core vs Express, performance, and when to choose each.',
       intro:
-        'Both platforms are mature, fast and backed by large communities; there is no bad choice. The difference shows up in the kind of project and the habits of the team. We use both in our own products, so this comparison rests on day-to-day development experience rather than on feature lists.',
+        'Short answer: choose .NET for complex business rules, CPU-heavy work and long-lived systems; choose Node.js when the API is mostly input and output, the team already writes TypeScript, or the backend shares code with a React or Next.js frontend. Both are mature and fast. We use both in our own products, so this comparison rests on day-to-day development experience.',
       sections: [
+        {
+          heading: '.NET vs Node.js at a glance',
+          paragraphs: [
+            '.NET is a development platform whose main language is C#. Node.js is a runtime that executes JavaScript, and TypeScript compiled to JavaScript, outside the browser. The table sums up the differences that matter for a backend.',
+          ],
+          table: {
+            columns: ['Topic', '.NET', 'Node.js'],
+            rows: [
+              ['Main language', 'C# (also F#)', 'JavaScript or TypeScript'],
+              ['Concurrency', 'Multi-threaded, async/await', 'Single event loop, worker threads for heavy work'],
+              ['Types', 'Checked at compile time and present at runtime', 'TypeScript types are removed at compile time'],
+              ['Web framework', 'ASP.NET Core, part of the platform', 'Express, Fastify or NestJS, chosen by the team'],
+              ['Package manager', 'NuGet', 'npm, pnpm or Yarn'],
+              ['Database access', 'Entity Framework Core, Dapper', 'Prisma, Drizzle, TypeORM'],
+              ['Strongest fit', 'Business rules, background jobs, enterprise integration', 'I/O-heavy APIs, real-time features, shared frontend code'],
+            ],
+          },
+        },
+        {
+          heading: 'C# vs Node.js: comparing a language with a runtime',
+          paragraphs: [
+            'The question “C# vs Node.js” really compares C# with JavaScript or TypeScript. C# is a statically typed language that runs on .NET. Node.js is not a language; it is the environment that runs JavaScript on a server.',
+            'The same applies to “.NET vs npm”: npm is the package manager of the Node.js world, and its counterpart in .NET is NuGet. The practical question is which language and ecosystem your team will maintain for years.',
+          ],
+        },
+        {
+          heading: 'ASP.NET Core vs Express',
+          paragraphs: [
+            'Express is a small, unopinionated library: routing and middleware, and little else. Validation, authentication, logging and project structure come from packages you select. That makes a small service quick to start and leaves the architecture to the team.',
+            'ASP.NET Core includes routing, dependency injection, configuration, authentication, model validation and OpenAPI support. The first day has more concepts, but large codebases tend to look alike. If you want that structure on Node.js, NestJS is a closer match to ASP.NET Core than Express is.',
+          ],
+        },
         {
           heading: 'Execution model and performance',
           paragraphs: [
@@ -418,6 +605,12 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
         'Bir sayfanın arama motorunda görünmesi için önce taranması, sonra içeriğinin okunması gerekir. İçeriğin HTML’e sunucuda mı yoksa tarayıcıda mı yazıldığı bu iki adımı doğrudan etkiler. Next.js her sayfa için ayrı bir render yöntemi seçmenize izin verir; doğru seçim sayfanın amacına bağlıdır.',
       sections: [
         {
+          heading: 'SEO için SSR şart mı?',
+          paragraphs: [
+            'Şart değil. Önemli olan, tarayıcıya ulaşan HTML’in içeriği, bağlantıları ve meta verileri zaten taşımasıdır. Sunucu tarafı render bunu sağlar; statik üretim de sağlar ve genellikle daha ucuzdur. Sıralama alması gereken sayfalarda riskli olan, yalnızca istemcide render etmektir.',
+          ],
+        },
+        {
           heading: 'Render yöntemleri kısaca',
           paragraphs: [
             'İstemci tarafı render’da (CSR) sunucu neredeyse boş bir HTML gönderir, içerik JavaScript çalıştıktan sonra tarayıcıda oluşur. Sunucu tarafı render’da (SSR) HTML her istekte sunucuda üretilir. Statik üretimde (SSG) HTML derleme sırasında bir kez üretilir ve her ziyaretçiye aynı dosya sunulur; ISR ise bu dosyayı belirli aralıklarla yeniler.',
@@ -454,6 +647,12 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
       intro:
         'For a page to appear in search, it first has to be crawled and then its content has to be read. Whether that content is written into the HTML on the server or in the browser directly affects both steps. Next.js lets you choose a rendering method per page; the right choice depends on what the page is for.',
       sections: [
+        {
+          heading: 'Is SSR necessary for SEO?',
+          paragraphs: [
+            'Not strictly. What matters is that the HTML a crawler receives already contains the content, links and metadata. Server-side rendering achieves that, and so does static generation, usually at lower cost. Purely client-side rendering is the risky option for pages that need to rank.',
+          ],
+        },
         {
           heading: 'The rendering methods in brief',
           paragraphs: [
@@ -565,10 +764,17 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
     tr: {
       title: 'Self-Hosted mi Bulut mu? Altyapı Seçimi Rehberi',
       description:
-        'Kendi sunucunuzda barındırma ile yönetilen bulut hizmetleri arasındaki farklar: maliyet, operasyon yükü, veri kontrolü ve hangi durumda hangisinin doğru olduğu.',
+        'Self-hosted, hosted ve bulut ne demek? Maliyet, operasyon yükü ve veri kontrolü açısından farkları ve hangi durumda hangisinin doğru olduğu.',
       intro:
         'Altyapı kararı çoğu zaman teknik bir tercih gibi görünür, oysa asıl soru şudur: sunucuyu kim işletecek ve bunun bedelini parayla mı, zamanla mı ödeyeceksiniz? İki yaklaşım da doğru olabilir; yanlış olan, kararı alışkanlıkla vermektir.',
       sections: [
+        {
+          heading: 'Self-hosted, hosted ve bulut ne demek?',
+          paragraphs: [
+            'Self-hosted, yazılımı sahip olduğunuz ya da kiraladığınız bir sunucuda kendinizin çalıştırması demektir. Hosted modelde belirli bir uygulamayı sizin yerinize sağlayıcı çalıştırır, siz giriş yapıp kullanırsınız. Bulut ise genellikle işlem gücünü ve yönetilen hizmetleri ihtiyaç kadar kiralayıp kullandıkça ödemek anlamına gelir.',
+            'Terimler iç içe geçer: hosted bir ürün çoğu zaman bulutta çalışır, bir bulut sunucusunda self-hosted yazılım da barındırabilirsiniz. İşe yarayan ayrım sunucunun nerede durduğu değil, güncelleme, yedek ve arızadan kimin sorumlu olduğudur.',
+          ],
+        },
         {
           heading: 'İki yaklaşım arasındaki fark',
           paragraphs: [
@@ -600,12 +806,19 @@ export const BLOG_POSTS: Record<BlogPostKey, Record<Locale, BlogPostContent>> = 
       ],
     },
     en: {
-      title: 'Self-Hosted vs Cloud Infrastructure',
+      title: 'Self-Hosted vs Cloud Infrastructure: How to Choose',
       description:
-        'The differences between hosting on your own servers and using managed cloud services: cost, operational load, control over data, and when each is the right choice.',
+        'Self-hosted vs hosted vs cloud: what each term means, how cost, effort and data control differ, and which one fits your workload.',
       intro:
         'An infrastructure decision often looks like a technical preference, but the real question is this: who will run the server, and will you pay for that in money or in time? Either approach can be right; what is wrong is deciding out of habit.',
       sections: [
+        {
+          heading: 'Self-hosted, hosted and cloud: what the terms mean',
+          paragraphs: [
+            'Self-hosted means you run the software yourself, on a server you own or rent. Hosted means a provider runs a specific application for you and you sign in to use it. Cloud usually means renting computing resources or managed services on demand, billed by use.',
+            'The terms overlap: a hosted product often runs in the cloud, and you can self-host software on a cloud virtual machine. The useful distinction is not where the server stands but who is responsible for updates, backups and failures.',
+          ],
+        },
         {
           heading: 'The difference between the two approaches',
           paragraphs: [

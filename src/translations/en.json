@@ -22,7 +22,7 @@
   },
   "home": {
     "heroTitle": "WowSyler Software & Technology",
-    "heroTitleSub": "Product Studio & Software Partner",
+    "heroTitleSub": "Turnkey Software Development & Product Studio",
     "heroBadge": "WowSyler Software & Technology",
     "heroSubtitle": "We build and ship our own web, mobile and game products. The same team and the same discipline deliver your project turnkey and stand behind it with maintenance and support after launch.",
     "ctaPrimary": "View Our Projects",
@@ -55,8 +55,8 @@
     "allServices": "All Services"
   },
   "projects": {
-    "heroTitle": "Our Projects",
-    "heroSubtitle": "Products built with the delivery standards of WowSyler Software & Technology.",
+    "heroTitle": "Our Software Products and Projects",
+    "heroSubtitle": "Web platforms, mobile apps, games and developer tools we design, build and run ourselves. Each page shows the features, status and technology.",
     "heroBadge": "Portfolio",
     "statusLive": "Live",
     "statusDev": "In Development",
@@ -111,7 +111,7 @@
     "contentAutomationDesc": "A multi-tenant SaaS platform that generates social media content with AI from your project knowledge and publishes it on your schedule, with approval or fully automatically, to X, Instagram, Facebook, LinkedIn and Telegram.",
     "contentAutomationLong": "The platform consists of a Minimal API built on .NET 10 Clean Architecture and Hangfire workers that run scheduled jobs; local development is orchestrated with .NET Aspire. The interface is built with Next.js 16 and Tailwind CSS 4 on top of the WowSyler design system. PostgreSQL and Redis form the data layer and Cloudflare R2 handles media storage.",
     "designSystemTitle": "WowSyler Design System",
-    "designSystemDesc": "A multi-theme, multi-platform central design system that serves all of our products. It produces light and dark themes per product from a single semantic token schema, and its web and React Native components are published in a live Storybook catalogue.",
+    "designSystemDesc": "A multi-theme, multi-platform design system shared by our products. It produces light and dark themes per product from a single semantic token schema, and its web and React Native components are published in a live Storybook catalogue.",
     "designSystemLong": "The design system includes 284 shadcn-based web components, 76 React Native components and around 990 stories. Components are mobile-first, accessible (WCAG AA), right-to-left ready and theme-agnostic. The packages are published on npm as @wowsyler/ds-* and let us build the interface of every new product quickly on the same foundation.",
     "textManipulatorTagline": "Text Workflow Automation Tool",
     "airdropBotTagline": "Multi-Wallet Airdrop Bot for EVM Chains",
@@ -146,12 +146,12 @@
   },
   "about": {
     "heroTitle": "About WowSyler Software & Technology",
-    "heroSubtitle": "A software team combining modern product engineering with dependable corporate delivery.",
+    "heroSubtitle": "A software company that builds its own products and delivers turnkey web, mobile, backend and AI projects.",
     "heroBadge": "About Us",
     "storyTitle": "Our Story",
     "storyText1": "WowSyler Software & Technology was founded with a clear mission: to build software that creates measurable business value. What started as a focused engineering team has evolved into a software company delivering web, mobile, backend, and AI solutions with a disciplined delivery mindset.",
     "storyText2": "Our name reflects our ambition — we aim to create products that make people say \"wow.\" Every line of code we write, every interface we design, and every system we architect is crafted with excellence in mind.",
-    "storyText3": "Today, WowSyler Software & Technology serves clients across industries with robust, scalable, and maintainable applications. We take pride in building products that are not only modern, but also operationally reliable and ready for long-term growth.",
+    "storyText3": "Today we develop our own web, mobile and game products and take on turnkey projects with the same team. TextManipulator is live on the web and Car Parking Trainer is on the App Store; most of our other products are still in development. What we learn from running them shapes the work we deliver to clients.",
     "missionTitle": "Our Mission",
     "missionText": "To deliver world-class software solutions that empower businesses and delight users — by combining technical excellence with creative innovation.",
     "valuesTitle": "Our Values",
@@ -190,8 +190,8 @@
     }
   },
   "contact": {
-    "heroTitle": "Contact Us",
-    "heroSubtitle": "Have a project in mind? We'd love to hear about it. Reach out and let's make something great together.",
+    "heroTitle": "Contact Us About Your Software Project",
+    "heroSubtitle": "Tell us what you want to build, improve or hand over. We reply within 24 hours with questions or a time for a discovery call.",
     "heroBadge": "Contact",
     "formTitle": "Send Us a Message",
     "nameLabel": "Full Name",
@@ -220,11 +220,41 @@
     "location": "Location",
     "locationVal": "Turkey",
     "readyTitle": "💡 Ready to start?",
-    "readyText": "Every great product starts with a conversation. Send us a message and we'll get back to you quickly."
+    "readyText": "Every great product starts with a conversation. Send us a message and we'll get back to you quickly.",
+    "stepsTitle": "What happens after you write to us",
+    "steps": [
+      {
+        "title": "We read and reply",
+        "text": "A person from the team reads your message and replies within 24 hours, with questions if something is unclear."
+      },
+      {
+        "title": "Discovery call",
+        "text": "We talk about the goal, the users, existing systems and the constraints. You do not need a technical document."
+      },
+      {
+        "title": "Written proposal",
+        "text": "We split the work into parts and send the scope, duration and price of each one. You decide where to start."
+      }
+    ],
+    "faqTitle": "Before you write",
+    "faq": [
+      {
+        "q": "What should I include in my message?",
+        "a": "What the product should do, who will use it, any system it must connect to and your target date. A few sentences are enough to start."
+      },
+      {
+        "q": "Can I contact you about an existing project?",
+        "a": "Yes. We review existing code and infrastructure, report the risks and propose a plan for maintenance or new development."
+      },
+      {
+        "q": "Can you work with clients in other countries?",
+        "a": "Yes. We can run a project remotely in English or Turkish and share working versions online along the way."
+      }
+    ]
   },
   "services": {
-    "heroTitle": "Our Services",
-    "heroSubtitle": "We build scalable products with Next.js, .NET Core, Go, Python, PostgreSQL, Redis, RabbitMQ, Elasticsearch, and modern observability stacks from concept to production.",
+    "heroTitle": "Software Development Services",
+    "heroSubtitle": "Web, mobile, backend, AI and game development from one team, from first idea to production, with maintenance and support after launch.",
     "heroBadge": "Services",
     "capabilitiesTitle": "End-to-End Capability Areas",
     "capabilitiesSubtitle": "We deliver services that work as one product team across UX, APIs, data, infrastructure, and observability.",
@@ -830,7 +860,8 @@
     "providerLabel": "Provider",
     "lastUpdatedLabel": "Last updated",
     "backToApp": "Back to Car Parking Trainer",
-    "storeCta": "Download on the App Store"
+    "storeCta": "Download on the App Store",
+    "productCta": "How we built Car Parking Trainer"
   },
   "serviceNames": {
     "turnkey": "Turnkey Software Development",
@@ -857,12 +888,13 @@
   "blog": {
     "badge": "Blog",
     "title": "Blog",
-    "subtitle": "Our notes on product development, turnkey projects and software maintenance.",
+    "subtitle": "Practical guides on software and app costs, backend and SaaS architecture, SEO, turnkey projects and maintenance.",
     "readMore": "Read article",
     "publishedLabel": "Published",
     "backToBlog": "All Articles",
     "relatedServiceLabel": "Related service",
     "relatedPostsTitle": "Related Articles",
-    "metaDescription": "Guides from the WowSyler team on custom software cost, backend and SaaS architecture, SEO with Next.js, turnkey projects and software maintenance."
+    "metaDescription": "Guides from the WowSyler team on software and mobile app costs, .NET vs Node.js, SaaS architecture, Next.js SEO, turnkey projects and maintenance.",
+    "heading": "Software Development Blog"
   }
 }

@@ -13,9 +13,9 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     locale: 'tr',
-    title: `Hakkımızda | ${BRAND_DISPLAY.tr}`,
+    title: `Hakkımızda: Yazılım Şirketi ve Ürün Stüdyosu | ${BRAND_DISPLAY.tr}`,
     description:
-      `${BRAND_DISPLAY.tr} hakkında bilgi edinin; web, mobil, backend ve yapay zeka alanlarında kurumsal teslimat anlayışıyla çalışan mühendis ekibi.`,
+      'WowSyler, kendi web, mobil ve oyun ürünlerini geliştiren ve aynı ekiple anahtar teslim projeler yapan bir yazılım şirketi. Hikayemiz ve değerlerimiz.',
     alternates: {
       en: '/en/about/',
       tr: '/tr/hakkimizda/',

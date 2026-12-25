@@ -61,6 +61,18 @@ export default function ServiceDetailView({ locale, serviceKey }: Props) {
               {paragraph}
             </p>
           ))}
+          {content.sections.map((section) => (
+            <div key={section.heading} className="pt-6 space-y-4">
+              <h2 className="text-2xl font-bold" style={{ color: '#0A2342' }}>
+                {section.heading}
+              </h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-base leading-relaxed" style={{ color: '#475569' }}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
 

@@ -11,8 +11,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = `Contact Us | ${BRAND_DISPLAY.en}`;
-  const description = `Get in touch with ${BRAND_DISPLAY.en}. If you need a reliable software delivery partner, our team would be glad to discuss your project.`;
+  const title = `Contact Us About Your Software Project | ${BRAND_DISPLAY.en}`;
+  const description =
+    'Contact WowSyler about a web, mobile, AI or game project. Tell us your goal and get a reply within 24 hours, then a written proposal split into parts.';
 
   return buildPageMetadata({
     locale: 'en',

@@ -22,7 +22,7 @@
   },
   "home": {
     "heroTitle": "WowSyler Yazılım ve Teknoloji",
-    "heroTitleSub": "Ürün Stüdyosu ve Yazılım Ortağınız",
+    "heroTitleSub": "Anahtar Teslim Yazılım ve Ürün Stüdyosu",
     "heroBadge": "WowSyler Yazılım ve Teknoloji",
     "heroSubtitle": "Kendi web, mobil ve oyun ürünlerimizi geliştiriyoruz. Aynı ekip ve aynı disiplinle projenizi anahtar teslim hayata geçiriyor, yayından sonra bakım ve destekle arkasında duruyoruz.",
     "ctaPrimary": "Projelerimizi İnceleyin",
@@ -30,16 +30,16 @@
     "servicesTitle": "Ne Yapıyoruz",
     "servicesSubtitle": "İhtiyaçlarınıza özel, uçtan uca yazılım geliştirme hizmetleri.",
     "techTitle": "Teknoloji Yığınımız",
-    "techSubtitle": "Sağlam ve ölçeklenebilir çözümler sunmak için endüstri lideri araçlar ve framework'ler kullanıyoruz.",
+    "techSubtitle": "Sağlam ve ölçeklenebilir çözümler için sektörde kendini kanıtlamış araçlar ve çatılar kullanıyoruz.",
     "projectsTitle": "Öne Çıkan Projeler",
-    "projectsSubtitle": "Ekibimizin geliştirdiği gerçek dünya ürünleri.",
+    "projectsSubtitle": "Ekibimizin geliştirdiği gerçek ürünler.",
     "viewAll": "Tüm Projeleri Gör",
     "ctaSectionTitle": "Projenize Başlamaya Hazır mısınız?",
     "ctaSectionSubtitle": "İş birliği yapalım ve fikrinizi gerçeğe dönüştürelim. Ekibimiz teslim etmeye hazır.",
     "ctaContact": "Bize Ulaşın",
     "services": {
       "webTitle": "Web Geliştirme",
-      "webDesc": "Next.js, Angular ve Blazor ile .NET Core backend'leri kullanarak modern, performanslı web uygulamaları.",
+      "webDesc": "Next.js, Angular ve Blazor arayüzleri ile .NET Core backend üzerinde modern ve hızlı web uygulamaları.",
       "mobileTitle": "Mobil Geliştirme",
       "mobileDesc": "iOS ve Android'de üstün kullanıcı deneyimi sunan platformlar arası mobil uygulamalar.",
       "gameTitle": "Oyun Geliştirme",
@@ -49,14 +49,14 @@
       "backendTitle": "Backend & API Geliştirme",
       "backendDesc": "Go, Node.js ve .NET Core ile PostgreSQL ve Redis kullanarak ölçeklenebilir API'ler ve mikroservisler.",
       "devopsTitle": "DevOps & Altyapı",
-      "devopsDesc": "CI/CD pipeline'ları, Docker containerization ve self-hosted veya bulut sunucu yönetimi."
+      "devopsDesc": "CI/CD süreçleri, Docker ile konteyner kurulumu ve kendi sunucunuzda ya da bulutta sunucu yönetimi."
     },
     "servicesLink": "Detayları gör",
     "allServices": "Tüm Hizmetler"
   },
   "projects": {
-    "heroTitle": "Projelerimiz",
-    "heroSubtitle": "WowSyler Yazılım ve Teknoloji ekibinin teslimat disipliniyle geliştirdiği ürünler.",
+    "heroTitle": "Yazılım Ürünlerimiz ve Projelerimiz",
+    "heroSubtitle": "Kendi tasarladığımız, geliştirdiğimiz ve işlettiğimiz web platformları, mobil uygulamalar, oyunlar ve geliştirici araçları. Her sayfada özellikler, durum ve teknoloji yer alır.",
     "heroBadge": "Portföy",
     "statusLive": "Yayında",
     "statusDev": "Geliştirme Aşamasında",
@@ -146,18 +146,18 @@
   },
   "about": {
     "heroTitle": "WowSyler Yazılım ve Teknoloji Hakkında",
-    "heroSubtitle": "Modern ürün mühendisliğini kurumsal teslimat anlayışıyla birleştiren yazılım ekibi.",
+    "heroSubtitle": "Kendi ürünlerini geliştiren; web, mobil, backend ve yapay zeka projelerini anahtar teslim yapan yazılım şirketi.",
     "heroBadge": "Hakkımızda",
     "storyTitle": "Hikayemiz",
     "storyText1": "WowSyler Yazılım ve Teknoloji Hizmetleri Ltd. Şti., ölçülebilir iş değeri üreten yazılımlar geliştirmek amacıyla kuruldu. Odaklı bir mühendislik ekibi olarak başlayan yapımız, bugün web, mobil, backend ve yapay zeka çözümleri sunan kurumsal bir yazılım şirketine dönüştü.",
     "storyText2": "İsmimiz hırsımızı yansıtıyor — insanların \"vay be!\" demesini sağlayan ürünler yaratmayı hedefliyoruz. Yazdığımız her kod satırı, tasarladığımız her arayüz ve oluşturduğumuz her sistem mükemmellik anlayışıyla şekillendirilmiştir.",
-    "storyText3": "Bugün WowSyler Yazılım ve Teknoloji, farklı sektörlerdeki müşterilere sağlam, ölçeklenebilir ve sürdürülebilir uygulamalar sunmaktadır. Yalnızca modern görünen değil, operasyonel olarak güvenilir ve uzun vadeli büyümeye hazır ürünler geliştirmeye odaklanıyoruz.",
+    "storyText3": "Bugün kendi web, mobil ve oyun ürünlerimizi geliştiriyor, aynı ekiple anahtar teslim projeler üstleniyoruz. TextManipulator web’de, Car Parking Trainer App Store’da yayında; diğer ürünlerimizin çoğu geliştirme aşamasında. Onları işletirken öğrendiklerimiz, müşterilerimize teslim ettiğimiz işi şekillendiriyor.",
     "missionTitle": "Misyonumuz",
     "missionText": "Teknik mükemmelliği yaratıcı yenilikle birleştirerek işletmeleri güçlendiren ve kullanıcıları memnun eden dünya standartlarında yazılım çözümleri sunmak.",
     "valuesTitle": "Değerlerimiz",
     "values": {
       "qualityTitle": "Önce Kalite",
-      "qualityDesc": "Hiçbir zaman köşeleri kesmeyiz. Her proje, mimariden UI'a kadar en yüksek standartlarda inşa edilir.",
+      "qualityDesc": "İşin kolayına kaçmayız. Her projeyi mimariden arayüze kadar yüksek standartlarla geliştiririz.",
       "innovationTitle": "Sürekli Yenilik",
       "innovationDesc": "Daha iyi çözümler sunmak için yeni teknolojileri ve yaklaşımları benimseyerek öncü olmaya devam ediyoruz.",
       "transparencyTitle": "Tam Şeffaflık",
@@ -170,28 +170,28 @@
       "deliveryDesc": "Son tarihlere saygı duyuyor ve projelerin söz verildiğinde teslim edilmesini sağlıyoruz."
     },
     "expertiseTitle": "Uzmanlık Alanlarımız",
-    "expertiseSubtitle": "Frontend, servis, veri, otomasyon ve observability katmanlarında aktif olarak kullandığımız üretim stack'leri.",
+    "expertiseSubtitle": "Arayüz, servis, veri, otomasyon ve izleme katmanlarında aktif olarak kullandığımız teknolojiler.",
     "statsProjects": "Proje",
     "statsTech": "Teknoloji",
     "statsLanguages": "Dil",
     "techGroups": {
-      "experience": "Frontend & Mobil Deneyim",
-      "platform": "API & Servis Katmanı",
-      "data": "Veri, Queue & Search",
-      "ops": "Observability & Delivery",
-      "automation": "AI & Otomasyon"
+      "experience": "Arayüz ve Mobil Deneyim",
+      "platform": "API ve Servis Katmanı",
+      "data": "Veri, Kuyruk ve Arama",
+      "ops": "İzleme ve Yayın Süreçleri",
+      "automation": "Yapay Zeka ve Otomasyon"
     },
     "techGroupDescriptions": {
-      "experience": "Kullanıcıyla temas eden yüzlerde hızlı iterasyon, performans ve modern UI sistemleri kuruyoruz.",
+      "experience": "Kullanıcının gördüğü arayüzleri hızlı, kullanışlı ve kolay geliştirilebilir biçimde kuruyoruz.",
       "platform": "İş mantığını .NET, Go, Node.js ve Python servisleriyle modüler ve ölçeklenebilir şekilde tasarlıyoruz.",
-      "data": "Kalıcı veri, cache, queue ve arama katmanlarını birlikte ele alarak büyümeye hazır mimariler kuruyoruz.",
-      "ops": "Dağıtım, izleme ve operasyon süreçlerini ölçülebilir hale getiren production araçları kullanıyoruz.",
-      "automation": "LLM entegrasyonları, workflow automation ve observability ile akıllı sistemleri üretime taşıyoruz."
+      "data": "Kalıcı veri, önbellek, kuyruk ve arama katmanlarını birlikte ele alarak büyümeye hazır mimariler kuruyoruz.",
+      "ops": "Dağıtım, izleme ve operasyon süreçlerini ölçülebilir hale getiren araçlar kullanıyoruz.",
+      "automation": "Dil modeli entegrasyonlarını, iş akışı otomasyonunu ve izlemeyi bir araya getirerek işe yarayan yapay zeka sistemleri kuruyoruz."
     }
   },
   "contact": {
-    "heroTitle": "İletişim",
-    "heroSubtitle": "Aklınızda bir proje mi var? Duymak isteriz. Bize ulaşın ve birlikte harika bir şey yaratalım.",
+    "heroTitle": "Yazılım Projeniz İçin İletişime Geçin",
+    "heroSubtitle": "Geliştirmek, iyileştirmek ya da devretmek istediğiniz projeyi anlatın. 24 saat içinde sorularımızla ya da bir keşif görüşmesi önerisiyle dönelim.",
     "heroBadge": "İletişim",
     "formTitle": "Bize Mesaj Gönderin",
     "nameLabel": "Ad Soyad",
@@ -220,11 +220,41 @@
     "location": "Konum",
     "locationVal": "Türkiye",
     "readyTitle": "💡 Başlamaya hazır mısınız?",
-    "readyText": "Her harika ürün bir konuşmayla başlar. Bize mesaj gönderin, en kısa sürede geri dönelim."
+    "readyText": "Her harika ürün bir konuşmayla başlar. Bize mesaj gönderin, en kısa sürede geri dönelim.",
+    "stepsTitle": "Bize yazdıktan sonra ne olur?",
+    "steps": [
+      {
+        "title": "Okur ve yanıtlarız",
+        "text": "Mesajınızı ekipten bir kişi okur ve 24 saat içinde yanıtlar; anlaşılmayan bir nokta varsa sorar."
+      },
+      {
+        "title": "Keşif görüşmesi",
+        "text": "Hedefi, kullanıcıları, mevcut sistemleri ve kısıtları konuşuruz. Teknik bir doküman hazırlamanız gerekmez."
+      },
+      {
+        "title": "Yazılı teklif",
+        "text": "İşi parçalara böler, her parçanın kapsamını, süresini ve bedelini göndeririz. Nereden başlanacağına siz karar verirsiniz."
+      }
+    ],
+    "faqTitle": "Yazmadan önce",
+    "faq": [
+      {
+        "q": "Mesajımda neler yazmalıyım?",
+        "a": "Ürünün ne yapacağını, kimin kullanacağını, bağlanması gereken sistemleri ve hedef tarihinizi. Başlamak için birkaç cümle yeterli."
+      },
+      {
+        "q": "Mevcut bir proje için de yazabilir miyim?",
+        "a": "Evet. Mevcut kodu ve altyapıyı inceler, riskleri raporlar, bakım ya da yeni geliştirme için bir plan öneririz."
+      },
+      {
+        "q": "Başka ülkelerdeki müşterilerle çalışabilir misiniz?",
+        "a": "Evet. Projeyi Türkçe ya da İngilizce olarak uzaktan yürütebilir, çalışan sürümleri çevrimiçi paylaşabiliriz."
+      }
+    ]
   },
   "services": {
-    "heroTitle": "Hizmetlerimiz",
-    "heroSubtitle": "Next.js, .NET Core, Go, Python, PostgreSQL, Redis, RabbitMQ, Elasticsearch ve modern observability stack'leri ile fikrinizi üretime taşıyan ölçeklenebilir ürünler geliştiriyoruz.",
+    "heroTitle": "Yazılım Geliştirme Hizmetleri",
+    "heroSubtitle": "Web, mobil, backend, yapay zeka ve oyun geliştirme tek ekipten: ilk fikirden canlı ortama, yayından sonra bakım ve destekle.",
     "heroBadge": "Hizmetler",
     "capabilitiesTitle": "Uçtan Uca Yetkinlik Alanlarımız",
     "capabilitiesSubtitle": "Arayüzden dağıtıma, veri katmanından gözlemlenebilirliğe kadar aynı ürün ekibi mantığıyla çalışan servisler sunuyoruz.",
@@ -241,7 +271,7 @@
       "Üyelik, ödeme ve içerik akışları"
     ],
     "mobileTitle": "Mobil Geliştirme",
-    "mobileDesc": "React Native ile tek codebase üzerinden hızlı ürün çıkarıyor, ihtiyaç olduğunda Swift ve Kotlin ile native katmanlar geliştiriyoruz. Ürününüzü iOS ve Android'de tutarlı deneyimle sunuyoruz.",
+    "mobileDesc": "React Native ile tek kod tabanından hızlı ürün çıkarıyor, ihtiyaç olduğunda Swift ve Kotlin ile native katmanlar geliştiriyoruz. Ürününüzü iOS ve Android’de tutarlı deneyimle sunuyoruz.",
     "mobileFeatures": [
       "React Native uygulamaları",
       "Swift & Kotlin native modüller",
@@ -259,7 +289,7 @@
       "Performans ve analitik odaklı mimari"
     ],
     "aiTitle": "Yapay Zeka Ajanları & Otomasyon",
-    "aiDesc": "Python tabanlı veri işleyiciler, LLM entegrasyonları ve otomasyon ajanları ile operasyonu hızlandıran sistemler kuruyoruz. Queue, search ve observability katmanlarıyla bu sistemleri üretime hazır hale getiriyoruz.",
+    "aiDesc": "Python tabanlı veri işleyiciler, LLM entegrasyonları ve otomasyon ajanları ile operasyonu hızlandıran sistemler kuruyoruz. Kuyruk, arama ve izleme katmanlarıyla bu sistemleri canlı kullanıma hazır hale getiriyoruz.",
     "aiFeatures": [
       "LLM entegrasyonları",
       "Python veri işleme servisleri",
@@ -268,7 +298,7 @@
       "Arama, bilgi getirme ve içerik zenginleştirme"
     ],
     "backendTitle": "Backend & API Geliştirme",
-    "backendDesc": "ASP.NET Core API, .NET Core, Go ve Node.js ile yüksek performanslı servisler geliştiriyoruz. PostgreSQL, Redis, RabbitMQ ve Elasticsearch ile veri, cache, kuyruk ve arama katmanlarını birlikte tasarlıyoruz.",
+    "backendDesc": "ASP.NET Core API, .NET Core, Go ve Node.js ile yüksek performanslı servisler geliştiriyoruz. PostgreSQL, Redis, RabbitMQ ve Elasticsearch ile veri, önbellek, kuyruk ve arama katmanlarını birlikte tasarlıyoruz.",
     "backendFeatures": [
       "ASP.NET Core API / .NET Core",
       "Go & Node.js servisleri",
@@ -277,7 +307,7 @@
       "Elasticsearch ve olay güdümlü mimari"
     ],
     "devopsTitle": "DevOps & Altyapı",
-    "devopsDesc": "Docker tabanlı dağıtımlar, CI/CD pipeline'ları, self-hosted altyapı ve modern izleme katmanları kuruyoruz. Grafana, Prometheus ve Uptime Kuma ile sistemlerin görünürlüğünü artırıyoruz.",
+    "devopsDesc": "Docker tabanlı dağıtımlar, CI/CD süreçleri, kendi sunucunuzda çalışan altyapılar ve modern izleme katmanları kuruyoruz. Grafana, Prometheus ve Uptime Kuma ile sistemlerin görünürlüğünü artırıyoruz.",
     "devopsFeatures": [
       "Docker ve container orkestrasyonu",
       "CI/CD ve sürüm otomasyonu",
@@ -285,7 +315,7 @@
       "Grafana, Prometheus, Uptime Kuma",
       "Yedekleme, güvenlik ve erişilebilirlik"
     ],
-    "stackSectionTitle": "Kullandığımız Çekirdek Stack",
+    "stackSectionTitle": "Kullandığımız Temel Teknolojiler",
     "stackSectionSubtitle": "Projelerimizde tekrar tekrar kullandığımız, ölçeklenebilir mimariler kurmamızı sağlayan teknoloji kümeleri.",
     "stackGroups": {
       "experienceTitle": "Arayüz ve Mobil Deneyim",
@@ -293,12 +323,12 @@
       "platformTitle": "API & Servis Katmanı",
       "platformDesc": "İş mantığını modüler servisler, arka plan işleyiciler ve entegrasyon katmanlarıyla kuruyoruz.",
       "dataTitle": "Veri, Kuyruk ve Arama",
-      "dataDesc": "Veri kalıcılığı, cache, mesajlaşma ve arama katmanlarını birlikte tasarlayarak yüksek trafik ve büyüme senaryolarını destekliyoruz.",
+      "dataDesc": "Veri kalıcılığı, önbellek, mesajlaşma ve arama katmanlarını birlikte tasarlayarak yüksek trafik ve büyüme senaryolarını destekliyoruz.",
       "opsTitle": "İzleme ve Yayın Süreçleri",
       "opsDesc": "Dağıtım, izleme ve operasyon süreçlerini ölçülebilir hale getirerek ürünün üretimde güvenle çalışmasını sağlıyoruz."
     },
-    "proofTitle": "Gerçek Ürünlerde Kullandığımız Stack'ler",
-    "proofSubtitle": "Hizmet başlıklarımız yalnızca teorik değil; kendi ürünlerimizde kullandığımız stack'ler ve mimari kararlarla destekleniyor.",
+    "proofTitle": "Gerçek Ürünlerde Kullandığımız Teknolojiler",
+    "proofSubtitle": "Hizmetlerimiz, kendi ürünlerimizde kullandığımız teknolojilere ve mimari kararlara dayanıyor.",
     "ctaTitle": "Harika Bir Şey İnşa Etmeye Hazır mısınız?",
     "ctaText": "Ekibimizle iletişime geçin ve hedeflerinize nasıl ulaşmanıza yardımcı olabileceğimizi konuşalım.",
     "ctaBtn": "İletişime Geçin",
@@ -830,7 +860,8 @@
     "providerLabel": "Hizmet sağlayıcı",
     "lastUpdatedLabel": "Son güncelleme",
     "backToApp": "Car Parking Trainer'a dön",
-    "storeCta": "App Store’dan İndir"
+    "storeCta": "App Store’dan İndir",
+    "productCta": "Car Parking Trainer’ı nasıl geliştirdik"
   },
   "serviceNames": {
     "turnkey": "Anahtar Teslim Yazılım Geliştirme",
@@ -857,12 +888,13 @@
   "blog": {
     "badge": "Blog",
     "title": "Blog",
-    "subtitle": "Ürün geliştirme, anahtar teslim projeler ve yazılım bakımı üzerine notlarımız.",
+    "subtitle": "Yazılım ve mobil uygulama maliyeti, backend ve SaaS mimarisi, SEO, anahtar teslim projeler ve bakım üzerine pratik rehberler.",
     "readMore": "Yazıyı oku",
     "publishedLabel": "Yayın tarihi",
     "backToBlog": "Tüm Yazılar",
     "relatedServiceLabel": "İlgili hizmet",
     "relatedPostsTitle": "İlgili Yazılar",
-    "metaDescription": "WowSyler ekibinden özel yazılım maliyeti, backend ve SaaS mimarisi, Next.js ile SEO, anahtar teslim projeler ve yazılım bakımı üzerine rehberler."
+    "metaDescription": "WowSyler ekibinden yazılım ve mobil uygulama maliyeti, .NET ve Node.js, SaaS mimarisi, Next.js ile SEO, anahtar teslim proje ve bakım rehberleri.",
+    "heading": "Yazılım Geliştirme Blogu"
   }
 }

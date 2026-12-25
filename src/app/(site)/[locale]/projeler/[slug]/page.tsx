@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProjectDetailView from '@/views/ProjectDetailView';
+import { PRODUCT_META_DESCRIPTIONS } from '@/content/products';
 import { BRAND_DISPLAY } from '@/lib/brand';
 import { PROJECTS, getProjectBySlug } from '@/lib/projects';
 import { getProjectHref } from '@/lib/routes';
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildPageMetadata({
     locale: LOCALE,
     title: `${copy.title} — ${copy.tagline} | ${BRAND_DISPLAY[LOCALE]}`,
-    description: copy.desc,
+    description: PRODUCT_META_DESCRIPTIONS[project.key][LOCALE],
     alternates: { en: getProjectHref('en', project.slug), tr: getProjectHref('tr', project.slug) },
   });
 }

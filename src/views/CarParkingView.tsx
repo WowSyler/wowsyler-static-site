@@ -1,9 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { ProductScreenshot } from '@/content/products';
 import { CARPARKING_APP_STORE_URL, CARPARKING_COLOR, CARPARKING_PROVIDER, CARPARKING_SUPPORT_EMAIL, getCarParkingHref } from '@/lib/carparking';
 
 const CARD_STYLE = {
@@ -12,7 +14,8 @@ const CARD_STYLE = {
   boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
 } as const;
 
-export default function CarParkingView() {
+/** Screenshots come from the server page so the product copy stays out of the client bundle. */
+export default function CarParkingView({ screenshots, productHref }: { screenshots: ProductScreenshot[]; productHref: string }) {
   const { t, locale } = useLanguage();
   const f = t.carparking;
 
@@ -83,6 +86,31 @@ export default function CarParkingView() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="pb-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold mb-8" style={{ color: '#0A2342' }}>
+            {t.projects.screenshotsTitle}
+          </h2>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+            {screenshots.map((shot) => (
+              <li key={shot.src[locale]}>
+                <Image
+                  src={shot.src[locale]}
+                  width={shot.width}
+                  height={shot.height}
+                  alt={shot.alt[locale]}
+                  className="w-full h-auto rounded-2xl"
+                  style={{ border: '1px solid #E2E8F0' }}
+                />
+              </li>
+            ))}
+          </ul>
+          <Link href={productHref} className="text-sm font-semibold" style={{ color: '#1E6FD9' }}>
+            {f.productCta} →
+          </Link>
         </div>
       </section>
 

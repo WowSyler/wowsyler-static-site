@@ -126,6 +126,8 @@ export interface SitemapEntry {
  * a build-time timestamp would tell crawlers every page changed on every deploy.
  */
 const CONTENT_LAST_MODIFIED = '2026-12-22';
+/** Main, service, product and Car Parking Trainer pages were rewritten later than the rest. */
+const CORE_PAGES_LAST_MODIFIED = '2026-12-25';
 
 type SitemapGroup = {
   lastModified?: string;
@@ -136,6 +138,7 @@ type SitemapGroup = {
 
 const SITEMAP_GROUPS: SitemapGroup[] = [
   {
+    lastModified: CORE_PAGES_LAST_MODIFIED,
     paths: {
       en: getLocaleHomeHref('en'),
       tr: getLocaleHomeHref('tr'),
@@ -144,6 +147,7 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     priority: 1.0,
   },
   {
+    lastModified: CORE_PAGES_LAST_MODIFIED,
     paths: {
       en: getMainPageHref('en', 'about'),
       tr: getMainPageHref('tr', 'about'),
@@ -152,6 +156,7 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     priority: 0.8,
   },
   {
+    lastModified: CORE_PAGES_LAST_MODIFIED,
     paths: {
       en: getMainPageHref('en', 'services'),
       tr: getMainPageHref('tr', 'services'),
@@ -160,6 +165,7 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     priority: 0.8,
   },
   {
+    lastModified: CORE_PAGES_LAST_MODIFIED,
     paths: {
       en: getMainPageHref('en', 'projects'),
       tr: getMainPageHref('tr', 'projects'),
@@ -168,6 +174,7 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     priority: 0.9,
   },
   {
+    lastModified: CORE_PAGES_LAST_MODIFIED,
     paths: {
       en: getMainPageHref('en', 'contact'),
       tr: getMainPageHref('tr', 'contact'),
@@ -218,21 +225,25 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     priority: page === 'app' ? 0.8 : 0.4,
   })),
   ...CARPARKING_PAGE_KEYS.map((page) => ({
+    lastModified: page === 'app' ? CORE_PAGES_LAST_MODIFIED : undefined,
     paths: { en: getCarParkingHref('en', page), tr: getCarParkingHref('tr', page) },
     changefreq: 'monthly' as const,
     priority: page === 'app' ? 0.8 : 0.4,
   })),
   ...SERVICE_KEYS.map((service) => ({
+    lastModified: CORE_PAGES_LAST_MODIFIED,
     paths: { en: getServiceHref('en', service), tr: getServiceHref('tr', service) },
     changefreq: 'monthly' as const,
     priority: 0.9,
   })),
   ...PROJECTS.map((project) => ({
+    lastModified: CORE_PAGES_LAST_MODIFIED,
     paths: { en: getProjectHref('en', project.slug), tr: getProjectHref('tr', project.slug) },
     changefreq: 'monthly' as const,
     priority: 0.7,
   })),
   {
+    lastModified: CORE_PAGES_LAST_MODIFIED,
     paths: { en: getBlogIndexHref('en'), tr: getBlogIndexHref('tr') },
     changefreq: 'weekly',
     priority: 0.7,

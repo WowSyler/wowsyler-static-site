@@ -46,7 +46,7 @@ function buildLocaleCards(locale: Locale): Array<[string, SocialCard]> {
     [getMainPageHref(locale, 'services'), card(t.nav.services, t.services.heroTitle, t.services.heroSubtitle)],
     [getMainPageHref(locale, 'projects'), card(t.nav.projects, t.projects.heroTitle, t.projects.heroSubtitle)],
     [getMainPageHref(locale, 'contact'), card(t.nav.contact, t.contact.heroTitle, t.contact.heroSubtitle)],
-    [getBlogIndexHref(locale), card(BRAND_DISPLAY[locale], t.blog.title, t.blog.subtitle)],
+    [getBlogIndexHref(locale), card(BRAND_DISPLAY[locale], t.blog.heading, t.blog.subtitle)],
     ...(Object.keys(LEGAL_PAGE_CONFIG) as LegalPageKey[]).map((key): [string, SocialCard] => {
       const { title, description } = LEGAL_PAGE_CONFIG[key].metadata[locale];
       return [getLegalPageHref(locale, key), card(BRAND_DISPLAY[locale], title, description)];

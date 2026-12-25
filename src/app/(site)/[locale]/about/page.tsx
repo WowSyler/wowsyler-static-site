@@ -13,9 +13,9 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     locale: 'en',
-    title: `About Us | ${BRAND_DISPLAY.en}`,
+    title: `About WowSyler: Software Company and Product Studio | ${BRAND_DISPLAY.en}`,
     description:
-      `Learn about ${BRAND_DISPLAY.en} — a delivery-focused software company building dependable products across web, mobile, backend, and AI.`,
+      'WowSyler is a software company that builds its own web, mobile and game products and delivers turnkey projects with the same team. Our story and values.',
     alternates: {
       en: '/en/about/',
       tr: '/tr/hakkimizda/',

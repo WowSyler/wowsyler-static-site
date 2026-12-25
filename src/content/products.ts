@@ -625,6 +625,66 @@ const localized = (folder: string, file: string): Record<Locale, string> => ({
   tr: `/products/${folder}/tr-${file}.webp`,
 });
 
+/** Search snippets, 110–160 characters so they are never cut; the longer page copy stays in the translations. */
+export const PRODUCT_META_DESCRIPTIONS: Record<ProjectKey, Record<Locale, string>> = {
+  textManipulator: {
+    en: 'Free online text tools that run in your browser: 70 tools plus a flow builder, regex builder and JSON compare. Your text stays on your device.',
+    tr: 'Tarayıcıda çalışan ücretsiz metin araçları: 70 araç, akış oluşturucu, regex oluşturucu ve JSON karşılaştırma. Metniniz cihazınızda kalır.',
+  },
+  airdropBot: {
+    en: 'Airdrop automation for EVM networks: schedule swap, bridge, claim and contract calls for multiple wallets and follow every result in one dashboard.',
+    tr: 'EVM ağları için airdrop otomasyonu: birden fazla cüzdanda swap, bridge, claim ve kontrat çağrılarını zamanlayın, sonuçları tek panelden izleyin.',
+  },
+  streea: {
+    en: 'Streea is a content discovery platform for movies, series, games, books and music, with reviews, ratings and links between related titles.',
+    tr: 'Streea; film, dizi, oyun, kitap ve müzik için içerik keşif platformu. İncelemeler, puanlar ve birbiriyle ilişkili içerikler tek yerde.',
+  },
+  randevu: {
+    en: 'Greetside is online appointment and booking software for salons, barbers, clinics and workshops, with automated reminders and a digital menu.',
+    tr: 'Greetside; salon, berber, klinik ve atölyeler için online randevu ve rezervasyon yazılımı. Otomatik hatırlatma ve dijital menü içerir.',
+  },
+  inspectRelease: {
+    en: 'InspectRelease catches visual regressions after every deploy, links each change to the code behind it and scores the risk before you approve.',
+    tr: 'InspectRelease, her deploy sonrası görsel regresyonları yakalar, değişikliği kaynak kodla ilişkilendirir ve onaydan önce risk skoru üretir.',
+  },
+  dolap: {
+    en: 'Closetkin is a smart wardrobe app for families: organise every item on web, iOS and Android and get AI-powered outfit suggestions.',
+    tr: 'Closetkin, aileler için akıllı gardırop uygulaması: kıyafetleri web, iOS ve Android’de düzenleyin, yapay zekâ destekli kombin önerileri alın.',
+  },
+  giderGelir: {
+    en: 'Fisly is a receipt scanner and expense tracker that reads the amount, date, merchant and VAT from a photo and exports summaries as CSV or PDF.',
+    tr: 'Fisly, fiş fotoğrafından tutar, tarih, satıcı ve KDV’yi okuyan gider takip uygulaması. Özetleri CSV veya PDF olarak dışa aktarır.',
+  },
+  glowScan: {
+    en: 'NovaDermIQ is an AI face and skin analysis app that turns a photo into a cosmetic skin score and tracks progress. It is not a medical device.',
+    tr: 'NovaDermIQ, yüz fotoğrafından kozmetik cilt skoru üreten ve gelişimi izleyen yapay zekâ destekli cilt analizi uygulaması. Tıbbi cihaz değildir.',
+  },
+  chassis: {
+    en: 'Chassis is a one-handed 2.5D vehicle and robot auto-battler for mobile: collect, combine and upgrade parts, then test your build in async PvP.',
+    tr: 'Chassis, tek elle oynanan 2.5D araç ve robot auto-battler mobil oyunu: parçaları topla, birleştir, yükselt ve asenkron PvP’de dene.',
+  },
+  carParking: {
+    en: 'Car Parking Trainer is a free parking game for iPhone and iPad that teaches real techniques across 50 levels and 4 vehicles. No ads, no account.',
+    tr: 'Car Parking Trainer, gerçek park tekniklerini 50 seviye ve 4 araçla öğreten ücretsiz iPhone ve iPad oyunu. Reklam ve hesap yok.',
+  },
+  mailPreview: {
+    en: 'Mail Preview is a planned email testing platform that shows how a template renders in Gmail, Outlook and Apple Mail on real clients and devices.',
+    tr: 'Mail Preview, e-posta şablonunun Gmail, Outlook ve Apple Mail’de nasıl göründüğünü gerçek istemcilerde göstermesi planlanan test platformu.',
+  },
+  gozcu: {
+    en: 'Gözcü is a self-hosted observability platform for metrics, logs and traces: one agent, one protocol, and your data stays on your own disks.',
+    tr: 'Gözcü; metrik, log ve trace verisini kendi diskinizde tutan self-hosted izleme (observability) platformu. Tek agent, tek protokol.',
+  },
+  contentAutomation: {
+    en: 'Postaven generates social media posts with AI from your project knowledge and schedules them for X, Instagram, Facebook, LinkedIn and Telegram.',
+    tr: 'Postaven, proje bilginizden yapay zekâ ile sosyal medya içeriği üretir; X, Instagram, Facebook, LinkedIn ve Telegram için zamanlar.',
+  },
+  designSystem: {
+    en: 'WowSyler Design System: web and React Native components with light and dark themes from one token schema, published on npm and in Storybook.',
+    tr: 'WowSyler Tasarım Sistemi: tek token şemasından açık ve koyu temalar üreten web ve React Native bileşenleri. npm ve Storybook’ta yayında.',
+  },
+};
+
 /** Real product captures only. Products without a publishable capture have no entry. */
 export const PRODUCT_SCREENSHOTS: Partial<Record<ProjectKey, ProductScreenshot[]>> = {
   textManipulator: [

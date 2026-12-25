@@ -13,8 +13,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = `Projects | ${BRAND_DISPLAY.en}`;
-  const description = `Explore products built with the engineering and delivery standards of ${BRAND_DISPLAY.en} — TextManipulator, AirdropBotPro, Streea, and more.`;
+  const title = `Our Software Products and Projects | ${BRAND_DISPLAY.en}`;
+  const description =
+    'Software products designed and built by WowSyler: web platforms, mobile apps, games and developer tools, each with its features, status and technology.';
 
   return buildPageMetadata({
     locale: 'en',

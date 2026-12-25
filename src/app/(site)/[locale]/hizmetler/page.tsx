@@ -11,8 +11,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = `Hizmetlerimiz | ${BRAND_DISPLAY.tr}`;
-  const description = `${BRAND_DISPLAY.tr}; web, mobil, backend, yapay zeka ve DevOps alanlarında kurumsal yazılım hizmetleri sunar.`;
+  const title = `Yazılım Geliştirme Hizmetleri | ${BRAND_DISPLAY.tr}`;
+  const description =
+    'Yazılım geliştirme hizmetleri tek ekipten: anahtar teslim proje, web ve SaaS, mobil uygulama, yapay zeka, oyun, backend, DevOps ve bakım.';
 
   return buildPageMetadata({
     locale: 'tr',
