@@ -127,7 +127,7 @@ export interface SitemapEntry {
  */
 const CONTENT_LAST_MODIFIED = '2026-12-22';
 /** Main, service, product and Car Parking Trainer pages were rewritten later than the rest. */
-const CORE_PAGES_LAST_MODIFIED = '2026-12-25';
+const CORE_PAGES_LAST_MODIFIED = '2026-12-26';
 
 type SitemapGroup = {
   lastModified?: string;

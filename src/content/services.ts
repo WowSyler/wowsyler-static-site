@@ -558,7 +558,7 @@ export const SERVICE_CONTENT: Record<ServiceKey, Record<Locale, ServiceContent>>
       lead: 'Canlıdaki yazılımınızı güncel, güvenli ve erişilebilir tutuyoruz. Bizim geliştirdiğimiz projelerin yanında mevcut sistemleri de devralıyoruz.',
       body: [
         'Bakım yalnızca hata düzeltmek değildir. Bağımlılık ve güvenlik güncellemeleri, sunucu ve veritabanı bakımı, izleme, alarm ve yedekleme süreçleri ile küçük geliştirmeler aynı sözleşme kapsamında yürütülür.',
-        'Kendi ürünlerimizi Grafana, Prometheus ve Uptime Kuma gibi araçlarla izliyor, taşıyıcı imajlarını düzenli olarak tarayıp güncelliyoruz. Aynı operasyon disiplinini bakımını üstlendiğimiz projelere uyguluyoruz.',
+        'Kendi ürünlerimizi Uptime Kuma gibi araçlarla izliyor, taşıyıcı imajlarını düzenli olarak tarayıp güncelliyoruz. Aynı operasyon disiplinini bakımını üstlendiğimiz projelere uyguluyoruz.',
       ],
       sections: [
         {
@@ -605,7 +605,7 @@ export const SERVICE_CONTENT: Record<ServiceKey, Record<Locale, ServiceContent>>
       lead: 'We keep your live software up to date, secure and available. Besides the projects we build, we also take over existing systems.',
       body: [
         'Maintenance is more than fixing bugs. Dependency and security updates, server and database upkeep, monitoring, alerting and backup processes, and small improvements all run under the same agreement.',
-        'We monitor our own products with tools such as Grafana, Prometheus and Uptime Kuma, and scan and update container images regularly. We apply the same operational discipline to the projects we maintain.',
+        'We monitor our own products with tools such as Uptime Kuma, and scan and update container images regularly. We apply the same operational discipline to the projects we maintain.',
       ],
       sections: [
         {

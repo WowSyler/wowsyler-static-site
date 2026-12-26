@@ -9,7 +9,7 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 ## Teknoloji yığını
 
 - Next.js `16.5.3` (App Router), React `19.3.1`, TypeScript `6.0` (`strict`), Tailwind CSS `4.3` (`@tailwindcss/postcss`, ayrı config dosyası yok; `src/app/globals.css`).
-- `@sentry/nextjs` 11.x (yalnızca tarayıcı tarafı hata takibi; `dataCollection`'da yazılmayan alan varsayılan olarak AÇIKTIR, bu yüzden `src/instrumentation-client.ts` tüm alanları açıkça kapatır), `resend` (yedek e-posta yolu).
+- `resend` (yedek e-posta yolu). Uygulamada izleme/hata takibi aracı yoktur ve eklenmez (sahibinin 2026-12-25 kararı).
 - ESLint 9 (`eslint.config.mjs`: `eslint-config-next` core-web-vitals + typescript; eklentileri ESLint 10'u henüz desteklemiyor). Yol takma adı: `@/*` → `src/*`.
 - Docker imajı `node:26.15.1-alpine3.25` (tam yama sürümü yazılır, kayan etiket kullanılmaz). Testler Node'un yerleşik runner'ını kullanır; TypeScript'i yerel soyduğu için README'ye göre Node ≥ 22.18 gerekir.
 - Harici font yok (sistem font yığını).
@@ -30,12 +30,11 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 - `src/lib/` — rota/slug yardımcıları (`routes.ts`, `services.ts`, `blog.ts`, `legal.ts`, `fisly.ts`, `novadermiq.ts`, `carparking.ts`), ürün listesi (`projects.ts`), SEO üreticileri (`seo.ts`), marka sabitleri (`brand.ts`), analitik gizliliği (`analytics-privacy.ts`).
 - `src/content/` — hizmet/blog metinleri (`services.ts`, `blog.ts`) ve ürün yasal metinleri (`*/legal.json`). `src/translations/{en,tr}.json` — arayüz metinleri.
 - `tests/` — `analytics-privacy.test.mjs` ve `fixtures/sitemap-paths.txt`. `public/` — statik varlıklar.
-- `next.config.ts`: `output: 'standalone'`, `trailingSlash: true`, `images.unoptimized`, güvenlik başlıkları, yanlış dildeki slug yönlendirmeleri ve eski proje slug yönlendirmeleri. `withSentryConfig` ile **sarılmamıştır** (bilerek).
+- `next.config.ts`: `output: 'standalone'`, `trailingSlash: true`, `images.unoptimized`, güvenlik başlıkları, yanlış dildeki slug yönlendirmeleri ve eski proje slug yönlendirmeleri.
 
 ## Deploy
 
 - Dockerfile çok aşamalı (deps → builder → runner), `node server.js` ile `:3000` portunda standalone çıktıyı servis eder; HEALTHCHECK `/en/` adresine bakar. README'ye göre deploy Coolify üzerinden Dockerfile ile yapılır.
-- `NEXT_PUBLIC_SENTRY_DSN` **build-time** değişkenidir (Dockerfile `ARG`); Coolify'da "Build Variable" olmalı. Boşsa Sentry hiç başlamaz.
 - İletişim formu değişkenleri **runtime**'dır: `MAIL_GATEWAY_URL`, `MAIL_GATEWAY_TOKEN`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_CONTACT_EMAIL` (isteğe bağlı), yedek yol için `RESEND_API_KEY`. Değerleri bu dosyaya, koda veya commit'e yazma; `.env*` dosyaları git'te yoktur (`.gitignore`).
 - Cloudflare Web Analytics sitede edge'de enjekte edilir (repoda değil, README'ye göre); `/fisly/i/*` orada hariç tutulmalıdır.
 
