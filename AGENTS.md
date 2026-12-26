@@ -11,7 +11,7 @@ These instructions apply to the entire repository.
 - Translation content lives in `src/translations/en.json` and `src/translations/tr.json`.
 - When adding or renaming translation keys, update both locale files in the same change.
 - Preserve locale-aware routing and any `LanguageContext` behavior.
-- The contact API route uses Resend via `src/app/api/contact/route.ts`.
+- The contact API route (`src/app/api/contact/route.ts`) sends through the mail gateway; Resend is only the fallback when `MAIL_GATEWAY_URL` is empty.
 - Never hardcode secrets or email credentials.
 - Use environment variables for contact and email configuration.
 - Use the existing stack: TypeScript, React 19, Next.js App Router, and Tailwind CSS v4.

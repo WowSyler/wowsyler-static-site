@@ -69,7 +69,7 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 ## Kod stili
 
 - TypeScript strict; `any` kullanma. Mevcut desenleri (küçük bileşenler, `lib/` yardımcıları, çeviri anahtarları) yeniden kullan; cerrahi değişiklik yap, ilgisiz refactor yapma.
-- Mevcut dosyalar tek tırnak ve noktalı virgül kullanır (`instrumentation-client.ts` istisna); çevredeki stile uy. Bileşen dosyaları PascalCase (`HomeView.tsx`), `lib/` dosyaları kebab/lowercase.
+- Mevcut dosyalar tek tırnak ve noktalı virgül kullanır; çevredeki stile uy. Bileşen dosyaları PascalCase (`HomeView.tsx`), `lib/` dosyaları kebab/lowercase.
 - Bölüm renkleri çoğunlukla inline `style` ile verilir (ör. `#0A2342`); yeni sayfada mevcut bileşenlerin (`PageHero`, `ContactCta`) desenine bak.
 - `.next/`, `out/`, `node_modules/`, `tsconfig.tsbuildinfo`, `next-env.d.ts` üretilmiş çıktıdır; düzenleme.
 
@@ -79,9 +79,7 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 
 ## Ajan kuralları
 
-- **Commit/push yalnızca kullanıcı açıkça isterse** yapılır. Kullanıcı istemeden bağımlılık kurma, deploy tetikleme.
+- Git kuralı `../CLAUDE.md`'dedir (2026-12-24): iş `main`'de yapılır, doğrulanınca sorulmadan commit edilip push edilir; force push ve hook atlama yok, başkasının commit edilmemiş işine dokunulmaz. `main`'e push siteyi yayınlar: önce `npm run lint`, `npm test` ve `npm run build` geçmelidir. Kullanıcı istemeden bağımlılık kurma.
 - Sır, parola, token, DSN değeri veya `.env*` içeriği yazma/okuma/commit etme; yalnızca ortam değişkeni **adlarını** an.
 - Proje global: ülke/bölge hedeflemesi ekleme; yeni içerikte varsayılan dil İngilizce, TR karşılığı her zaman birlikte.
-- `AGENTS.md` ile birlikte oku. Not: `AGENTS.md` iletişim rotasının "Resend" kullandığını söyler; güncel kod önce mail gateway'i kullanır (yukarıya bak).
 - README'deki "static site" ifadesine rağmen çıktı `standalone` Node sunucusudur (statik export değil); `/api/contact` runtime'da çalışır.
-- Değişiklikten sonra `npm run lint`, ardından gerekirse `npm test` / `npm run build` ile doğrula (yalnızca kullanıcı bu çalıştırmaları engellemediyse).
