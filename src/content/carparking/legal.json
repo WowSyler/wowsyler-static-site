@@ -2,7 +2,7 @@
   "privacy": {
     "en": {
       "title": "Car Parking Trainer — Privacy Policy",
-      "updated": "25 December 2026",
+      "updated": "26 December 2026",
       "party": "**Developer:** WowSyler Yazılım ve Teknoloji, İstanbul, Türkiye — info@wowsyler.com",
       "blocks": [
         {
@@ -11,7 +11,7 @@
         },
         {
           "type": "p",
-          "text": "**We do not collect any personal data or any other data through Car Parking Trainer.** The app has no analytics, no tracking, no advertising and no account of ours, and we run no server for it. The only online feature is Apple's Game Center, and it is optional."
+          "text": "**We do not collect any personal data or any other data through Car Parking Trainer.** The app has no analytics, no tracking, no advertising and no account of ours, and we run no server for it. The only online features are Apple's Game Center and, from version 1.2, the optional in-app purchase made through the App Store."
         },
         {
           "type": "h2",
@@ -19,7 +19,7 @@
         },
         {
           "type": "p",
-          "text": "Car Parking Trainer is a parking simulation and training game that teaches bay, perpendicular, angled and parallel parking. It is free, with no ads and no in-app purchases."
+          "text": "Car Parking Trainer is a parking simulation and training game that teaches bay, perpendicular, angled and parallel parking. It is free and has no ads. From version 1.2, one optional, one-time in-app purchase (the Master Pack) adds extra content; the 50 levels, the garage and the World League stay free without it."
         },
         {
           "type": "h2",
@@ -31,7 +31,7 @@
             "**No personal data** — we do not ask for your name, e-mail address, phone number or any other identifier.",
             "**No analytics or tracking** — the app does not measure how you use it and does not track you across apps or websites.",
             "**No advertising** — the app contains no ads and no advertising SDK.",
-            "**Nothing is sent to us** — we have no server. The whole game works offline; only the optional Game Center feature described in section 5 uses the internet.",
+            "**Nothing is sent to us** — we have no server. The whole game works offline; only Game Center (section 5) and the App Store purchase (section 6) use the internet, and both are optional.",
             "**No third-party SDKs that collect data** — no third-party code in the app collects or shares data.",
             "**No location, camera, microphone, contacts or photos** — the app does not access them."
           ]
@@ -62,7 +62,7 @@
         },
         {
           "type": "p",
-          "text": "You download the app from Apple's App Store. Any information Apple processes in connection with the App Store is handled by Apple under its own privacy policy, not by us."
+          "text": "You download the app from Apple's App Store. If you buy the Master Pack, Apple takes the payment; we never see your name or card details. The app only learns from Apple that the pack was bought or refunded and saves that on your device, so the pack also opens offline. Any information Apple processes in connection with the App Store is handled by Apple under its own privacy policy, not by us."
         },
         {
           "type": "h2",
@@ -100,7 +100,7 @@
     },
     "tr": {
       "title": "Car Parking Trainer — Gizlilik Politikası",
-      "updated": "25 Aralık 2026",
+      "updated": "26 Aralık 2026",
       "party": "**Geliştirici:** WowSyler Yazılım ve Teknoloji, İstanbul, Türkiye — info@wowsyler.com",
       "blocks": [
         {
@@ -109,7 +109,7 @@
         },
         {
           "type": "p",
-          "text": "**Car Parking Trainer üzerinden hiçbir kişisel veri veya başka bir veri toplamayız.** Uygulamada analitik, takip, reklam ve bize ait bir hesap yoktur; uygulama için sunucu çalıştırmayız. Tek çevrimiçi özellik Apple'ın Game Center'ıdır ve isteğe bağlıdır."
+          "text": "**Car Parking Trainer üzerinden hiçbir kişisel veri veya başka bir veri toplamayız.** Uygulamada analitik, takip, reklam ve bize ait bir hesap yoktur; uygulama için sunucu çalıştırmayız. Çevrimiçi özellikler yalnızca Apple'ın Game Center'ı ve 1.2 sürümünden itibaren App Store üzerinden yapılan uygulama içi satın almadır; ikisi de isteğe bağlıdır."
         },
         {
           "type": "h2",
@@ -117,7 +117,7 @@
         },
         {
           "type": "p",
-          "text": "Car Parking Trainer; cep, dikey, açılı ve paralel parkı öğreten bir park simülasyonu ve eğitim oyunudur. Ücretsizdir; reklam ve uygulama içi satın alma içermez."
+          "text": "Car Parking Trainer; cep, dikey, açılı ve paralel parkı öğreten bir park simülasyonu ve eğitim oyunudur. Ücretsizdir ve reklam içermez. 1.2 sürümünden itibaren isteğe bağlı, tek seferlik bir uygulama içi satın alma (Usta Paketi) ek içerik sunar; 50 seviye, garaj ve Dünya Ligi paket olmadan da ücretsizdir."
         },
         {
           "type": "h2",
@@ -129,7 +129,7 @@
             "**Kişisel veri yok** — adınızı, e-posta adresinizi, telefon numaranızı veya başka bir tanımlayıcıyı istemeyiz.",
             "**Analitik veya takip yok** — uygulama, onu nasıl kullandığınızı ölçmez ve sizi uygulamalar ya da web siteleri arasında takip etmez.",
             "**Reklam yok** — uygulamada reklam ve reklam SDK'sı yoktur.",
-            "**Bize hiçbir şey gönderilmez** — sunucumuz yoktur. Oyunun tamamı çevrimdışı çalışır; interneti yalnızca 5. bölümde anlatılan isteğe bağlı Game Center özelliği kullanır.",
+            "**Bize hiçbir şey gönderilmez** — sunucumuz yoktur. Oyunun tamamı çevrimdışı çalışır; interneti yalnızca Game Center (5. bölüm) ve App Store'dan satın alma (6. bölüm) kullanır; ikisi de isteğe bağlıdır.",
             "**Veri toplayan üçüncü taraf SDK yok** — uygulamadaki hiçbir üçüncü taraf kod veri toplamaz veya paylaşmaz.",
             "**Konum, kamera, mikrofon, kişiler veya fotoğraflar yok** — uygulama bunlara erişmez."
           ]
@@ -160,7 +160,7 @@
         },
         {
           "type": "p",
-          "text": "Uygulamayı Apple'ın App Store'undan indirirsiniz. Apple'ın App Store ile bağlantılı olarak işlediği bilgiler bizim tarafımızdan değil, Apple tarafından kendi gizlilik politikasına göre işlenir."
+          "text": "Uygulamayı Apple'ın App Store'undan indirirsiniz. Usta Paketi'ni satın alırsanız ödemeyi Apple alır; adınızı ve kart bilgilerinizi görmeyiz. Uygulama yalnızca paketin alındığını ya da iade edildiğini Apple'dan öğrenir ve çevrimdışıyken de açılsın diye bunu cihazınızda saklar. Apple'ın App Store ile bağlantılı olarak işlediği bilgiler bizim tarafımızdan değil, Apple tarafından kendi gizlilik politikasına göre işlenir."
         },
         {
           "type": "h2",

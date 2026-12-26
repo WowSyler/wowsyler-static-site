@@ -9,7 +9,7 @@ export const CARPARKING_PROVIDER = 'WowSyler Yazılım ve Teknoloji, İstanbul, 
 export const CARPARKING_COLOR = '#0D9488';
 export const CARPARKING_APP_STORE_URL = 'https://apps.apple.com/app/id6838862696';
 
-/** No purchases or subscriptions, so there is no terms page: only the product page and the privacy policy. */
+/** One optional one-time purchase under Apple's standard EULA and no subscription, so there is no terms page: only the product page and the privacy policy. */
 export type CarParkingPageKey = 'app' | 'privacy';
 export type CarParkingLegalKey = Exclude<CarParkingPageKey, 'app'>;
 
