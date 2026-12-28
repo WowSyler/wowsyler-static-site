@@ -34,7 +34,7 @@ beforeEach(() => {
   logs = [];
   gateway = () => Response.json({ ok: true, id: 'm1' }, { status: 202 });
   process.env = { ...original.env, NODE_ENV: 'production', MAIL_GATEWAY_TOKEN: 'test-token', CONTACT_TO_EMAIL: 'inbox@example.com' };
-  for (const name of ['MAIL_GATEWAY_URL', 'CONTACT_FROM_EMAIL']) delete process.env[name];
+  for (const name of ['MAIL_GATEWAY_URL', 'CONTACT_FROM_EMAIL', 'TURNSTILE_SECRET_KEY']) delete process.env[name];
   globalThis.fetch = async (url, init) => {
     calls.push({ url: String(url), init });
     return gateway();
@@ -84,13 +84,14 @@ test('production without a token: the failure is visible to the visitor, the log
   assert.doesNotMatch(await response.text(), /MAIL_GATEWAY/);
   assert.equal(calls.length, 0);
   assert.match(logs[0], /NOT delivered.*MAIL_GATEWAY_TOKEN/);
-  assert.deepEqual(await health().json(), { status: 'ok', email: 'disabled' });
+  assert.deepEqual(await health().json(), { status: 'ok', email: 'disabled', turnstile: 'disabled' });
   register();
   assert.match(logs[1], /email is DISABLED.*MAIL_GATEWAY_TOKEN/);
 });
 
-test('with every setting present the health check says email is enabled and startup is silent', async () => {
-  assert.deepEqual(await health().json(), { status: 'ok', email: 'enabled' });
+test('with every setting present the health check says so and startup is silent', async () => {
+  process.env.TURNSTILE_SECRET_KEY = 'real-looking-secret';
+  assert.deepEqual(await health().json(), { status: 'ok', email: 'enabled', turnstile: 'enabled' });
   register();
   assert.deepEqual(logs, []);
 });

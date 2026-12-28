@@ -204,6 +204,12 @@
     "successMessage": "Your message has been sent! We'll get back to you as soon as possible.",
     "errorMessage": "Your message could not be sent right now. Please try again shortly.",
     "errorDetailPrefix": "Details:",
+    "turnstilePending": "The security check is not finished yet. Complete it above the button, then send again.",
+    "turnstileFailed": "The security check was not accepted. It has been renewed; please send again.",
+    "turnstileUnavailable": "The security check is not available right now. Please try again shortly.",
+    "turnstileLoadError": "The security check could not be loaded. Check your connection or content blocker.",
+    "turnstileRetry": "Try again",
+    "rateLimited": "Too many attempts. Please try again in a few minutes.",
     "infoTitle": "Get in Touch",
     "infoText": "We're always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
     "emailLabel2": "Email",
@@ -335,7 +341,7 @@
     "websiteLabel": "Website",
     "emailLabel": "Contact channel",
     "lastUpdatedLabel": "Last updated",
-    "updatedAt": "December 5, 2026",
+    "updatedAt": "December 28, 2026",
     "contactTitle": "Requests & Contact",
     "contactText": "For privacy, personal data, or legal requests, please use the contact form or the published contact channel. Requests are reviewed in line with applicable Turkish legislation and operational obligations.",
     "contactCta": "Contact our team",
@@ -452,6 +458,7 @@
             "title": "Third-party services and updates",
             "paragraphs": [
               "The website relies on third-party hosting, CDN (Cloudflare), email infrastructure, and analytics (Google Analytics with your consent, Cloudflare Web Analytics) providers to remain available, functional, and measurable. If our privacy practices materially change, this page will be updated accordingly.",
+              "The contact form is protected against automated abuse by Cloudflare Turnstile. When you start filling in the form, your browser loads the check from Cloudflare, which processes technical data such as your IP address and browser and device characteristics to tell people from bots; what you type into the form is not sent to this check. Because it is required for security, it does not depend on your cookie choice.",
               "We do not currently operate user accounts or behavior-based advertising profiles through this website."
             ]
           }
@@ -476,6 +483,7 @@
             ],
             "bullets": [
               "Infrastructure-level security, rate-limiting, caching, or abuse-prevention mechanisms.",
+              "Cloudflare Turnstile on the contact form: a security check that loads from Cloudflare when you start filling in the form and tells people from bots. It may read technical information about your browser and device. It is not used for analytics or advertising.",
               "Your cookie choice: stored in your browser's local storage under the key \"wowsyler-cookie-consent\" (the choice and the time it was made). It is not a cookie, is not sent to us, and stays until you clear your browser data or change your choice."
             ]
           },

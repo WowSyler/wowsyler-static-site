@@ -204,6 +204,12 @@
     "successMessage": "Mesajınız iletildi! En kısa sürede size geri döneceğiz.",
     "errorMessage": "Mesajınız şu anda gönderilemedi. Lütfen kısa süre sonra tekrar deneyin.",
     "errorDetailPrefix": "Detay:",
+    "turnstilePending": "Güvenlik denetimi henüz bitmedi. Düğmenin üstündeki denetimi tamamlayıp yeniden gönderin.",
+    "turnstileFailed": "Güvenlik denetimi kabul edilmedi. Denetim yenilendi, lütfen yeniden gönderin.",
+    "turnstileUnavailable": "Güvenlik denetimi şu anda kullanılamıyor. Lütfen kısa süre sonra tekrar deneyin.",
+    "turnstileLoadError": "Güvenlik denetimi yüklenemedi. Bağlantınızı ya da içerik engelleyicinizi kontrol edin.",
+    "turnstileRetry": "Yeniden dene",
+    "rateLimited": "Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.",
     "infoTitle": "İletişime Geçin",
     "infoText": "Yeni projeler, yaratıcı fikirler veya vizyonunuzun bir parçası olma fırsatları hakkında konuşmaya her zaman açığız.",
     "emailLabel2": "E-posta",
@@ -335,7 +341,7 @@
     "websiteLabel": "Web sitesi",
     "emailLabel": "İletişim kanalı",
     "lastUpdatedLabel": "Son güncelleme",
-    "updatedAt": "5 Aralık 2026",
+    "updatedAt": "28 Aralık 2026",
     "contactTitle": "Başvuru & İletişim",
     "contactText": "Gizlilik, kişisel veri veya yasal talepleriniz için iletişim formunu ya da yayınlanan iletişim kanalını kullanabilirsiniz. Başvurular yürürlükteki Türk mevzuatı ve operasyonel yükümlülükler doğrultusunda değerlendirilir.",
     "contactCta": "Ekibimizle iletişime geçin",
@@ -452,6 +458,7 @@
             "title": "Üçüncü taraf servisler ve güncellemeler",
             "paragraphs": [
               "Web sitesi; erişilebilir, işlevsel ve ölçülebilir kalabilmek için üçüncü taraf hosting, CDN (Cloudflare), e-posta altyapısı ve analitik (onayınızla Google Analytics, Cloudflare Web Analytics) servis sağlayıcılarından yararlanır. Gizlilik uygulamalarımızda önemli bir değişiklik olduğunda bu sayfa güncellenir.",
+              "İletişim formu, otomatik kötüye kullanıma karşı Cloudflare Turnstile ile korunur. Formu doldurmaya başladığınızda tarayıcınız denetimi Cloudflare'den yükler; Cloudflare, insanları botlardan ayırt etmek için IP adresiniz ile tarayıcı ve cihaz özellikleriniz gibi teknik verileri işler. Forma yazdıklarınız bu denetime gönderilmez. Güvenlik için zorunlu olduğundan çerez tercihinize bağlı değildir.",
               "Bu web sitesi kapsamında şu anda kullanıcı hesabı veya davranış temelli reklam profili işletilmemektedir."
             ]
           }
@@ -476,6 +483,7 @@
             ],
             "bullets": [
               "Altyapı seviyesinde güvenlik, hız sınırlama, önbellekleme veya kötüye kullanımı önleme mekanizmaları.",
+              "İletişim formundaki Cloudflare Turnstile: formu doldurmaya başladığınızda Cloudflare'den yüklenen ve insanları botlardan ayırt eden güvenlik denetimi. Tarayıcınız ve cihazınız hakkında teknik bilgi okuyabilir. Analitik ya da reklam amacıyla kullanılmaz.",
               "Çerez tercihiniz: tarayıcınızın yerel depolamasında \"wowsyler-cookie-consent\" anahtarı altında (tercih ve tercih zamanı) saklanır. Bir çerez değildir, bize gönderilmez ve tarayıcı verilerinizi silene veya tercihinizi değiştirene kadar kalır."
             ]
           },

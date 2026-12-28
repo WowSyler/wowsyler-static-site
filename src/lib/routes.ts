@@ -128,6 +128,8 @@ export interface SitemapEntry {
 const CONTENT_LAST_MODIFIED = '2026-12-22';
 /** Main, service, product and Car Parking Trainer pages were rewritten later than the rest. */
 const CORE_PAGES_LAST_MODIFIED = '2026-12-26';
+/** Privacy and cookie policies of the company site. */
+const PRIVACY_LAST_MODIFIED = '2026-12-28';
 
 type SitemapGroup = {
   lastModified?: string;
@@ -191,6 +193,7 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     priority: 0.4,
   },
   {
+    lastModified: PRIVACY_LAST_MODIFIED,
     paths: {
       en: `/en/${LEGAL_PAGE_CONFIG.privacyPolicy.slugs.en}/`,
       tr: `/tr/${LEGAL_PAGE_CONFIG.privacyPolicy.slugs.tr}/`,
@@ -199,6 +202,7 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     priority: 0.4,
   },
   {
+    lastModified: PRIVACY_LAST_MODIFIED,
     paths: {
       en: `/en/${LEGAL_PAGE_CONFIG.cookiePolicy.slugs.en}/`,
       tr: `/tr/${LEGAL_PAGE_CONFIG.cookiePolicy.slugs.tr}/`,

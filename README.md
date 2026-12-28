@@ -107,6 +107,7 @@ Set these as **runtime** environment variables in Coolify (or your local `.env.l
 |---|---|---|
 | `MAIL_GATEWAY_TOKEN` | yes, secret | — (per-app gateway token, never logged) |
 | `CONTACT_TO_EMAIL` | yes | — (private inbox that receives the messages) |
+| `TURNSTILE_SECRET_KEY` | for bot protection, secret | — (check is off while it is missing) |
 | `MAIL_GATEWAY_URL` | no | `https://mail-gateway.wowsyler.workers.dev` |
 | `CONTACT_FROM_EMAIL` | no | `noreply@wowsyler.com` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | no | empty: no public address is shown |
@@ -130,3 +131,15 @@ Notes:
 - A successful submission returns `{ ok: true, id }`; `GET {MAIL_GATEWAY_URL}/status/<id>` with the same Bearer token
   shows `queued | retrying | sent | failed` (202 only means queued, not delivered).
 - `NEXT_PUBLIC_CONTACT_EMAIL` is optional. If you set it, the address is shown publicly in the footer, contact page, and JSON-LD metadata. If you leave it empty, the site keeps the contact form but does not expose a public email address.
+
+### Bot protection (Cloudflare Turnstile)
+
+- The widget (`src/components/Turnstile.tsx`, action `contact`) is downloaded from Cloudflare only when the visitor starts
+  filling in the form. Its site key is public and lives in `src/lib/turnstile.ts`.
+- The server checks the token (`src/lib/turnstile-verify.ts`: `success`, `action` and `hostname`) before the email is sent.
+  Missing or invalid token → HTTP 403; Cloudflare unreachable → HTTP 503. The typed text stays in the form and the widget renews.
+- While `TURNSTILE_SECRET_KEY` is missing the check is off: the form works, the startup log warns and `/api/health/` returns
+  `"turnstile": "disabled"`. A Cloudflare test key in production is refused (`"misconfigured"`).
+- Local development uses Cloudflare's always-passing site key; to try the server check, start with
+  `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` (`2x…` always fails, `3x…` already spent).
+- The site sends no Content-Security-Policy. If one is added, allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`.

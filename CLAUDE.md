@@ -25,11 +25,11 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 
 - `src/app/(site)/[locale]/…` — gerçek sayfalar. `layout.tsx` `<html lang>` basar, `generateStaticParams` ile yalnızca `en`/`tr` üretir (`dynamicParams = false`), `LanguageProvider`, `GoogleTag`, `CookieConsent` ve Organization/WebSite JSON-LD'yi sarar.
 - `src/app/(redirects)/…` — dilsiz yollar (`/about`, `/services`, `/fisly` …) `permanentRedirect` ile varsayılan dile gider. Ayrı root layout'u vardır ve **GA/çerez bileşeni içermez**. `fisly/i/[token]` Fisly davet bağlantısının tarayıcı yedek sayfasıdır.
-- `src/app/api/contact/route.ts` — tek gerçek sunucu mantığı (iletişim formu); `api/health` e-postanın açık olup olmadığını söyler, `src/instrumentation.ts` eksik ayarı açılış günlüğüne yazar. `robots.ts`, `sitemap.ts`, `llms.txt/route.ts`, `.well-known/apple-app-site-association/route.ts` (Fisly universal link) de burada.
+- `src/app/api/contact/route.ts` — tek gerçek sunucu mantığı (iletişim formu); `api/health` e-postanın ve Turnstile'ın açık olup olmadığını söyler, `src/instrumentation.ts` eksik ayarı açılış günlüğüne yazar. `robots.ts`, `sitemap.ts`, `llms.txt/route.ts`, `.well-known/apple-app-site-association/route.ts` (Fisly universal link) de burada.
 - `src/views/*View.tsx` — sayfa gövdeleri; `src/components/` — ortak bileşenler (Header, Footer, CookieConsent, GoogleTag, JsonLd …).
 - `src/lib/` — rota/slug yardımcıları (`routes.ts`, `services.ts`, `blog.ts`, `legal.ts`, `fisly.ts`, `novadermiq.ts`, `carparking.ts`), ürün listesi (`projects.ts`), SEO üreticileri (`seo.ts`), marka sabitleri (`brand.ts`), analitik gizliliği (`analytics-privacy.ts`).
 - `src/content/` — hizmet/blog metinleri (`services.ts`, `blog.ts`) ve ürün yasal metinleri (`*/legal.json`). `src/translations/{en,tr}.json` — arayüz metinleri.
-- `tests/` — `analytics-privacy.test.mjs`, `contact-route.test.mjs` (`helpers/register-alias.mjs` `@/` yolunu Node'da çözer) ve `fixtures/sitemap-paths.txt`. `public/` — statik varlıklar.
+- `tests/` — `analytics-privacy.test.mjs`, `contact-route.test.mjs`, `turnstile.test.mjs` (üç testi Cloudflare'e bağlanır; `helpers/register-alias.mjs` `@/` yolunu Node'da çözer) ve `fixtures/sitemap-paths.txt`. `public/` — statik varlıklar.
 - `next.config.ts`: `output: 'standalone'`, `trailingSlash: true`, `images.unoptimized`, güvenlik başlıkları, yanlış dildeki slug yönlendirmeleri ve eski proje slug yönlendirmeleri.
 
 ## Deploy
@@ -67,6 +67,8 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 - Gateway yanıtları: 200/202 başarı; 400/401/413 kalıcı hata → 502; 403/408/429/5xx/ağ/zaman aşımı (15 sn) → 503. Token ve gateway gövdesi asla loglanmaz/dönmez.
 - Zorunlu değer eksikse üretimde site açılır, form 503 döner, `/api/health/` `email: disabled` der. Geliştirmede ileti gönderilmez, maskeli konu ve alıcı günlüğe yazılır.
 - Hız sınırı: ziyaretçi adresi başına 10 dakikada 10 deneme, toplamda saatte 100 gönderim (`src/lib/rate-limit.ts`, süreç içinde; tek konteyner olduğu için Redis yok).
+- Turnstile: jeton sunucuda, e-postadan önce denetlenir (`src/lib/turnstile-verify.ts`; `TURNSTILE_SECRET_KEY` yalnız panelde, yokken denetim kapalı ve açılış günlüğü uyarır). Site anahtarı `src/lib/turnstile.ts`'dedir. Yeni herkese açık form kendi `action` adıyla aynı bileşeni kullanır. İstemci kodu `turnstile-verify`'ı içe aktarmaz.
+- `next dev` `AGENTS.md`'ye kendi bloğunu ekler; commit etme, `git checkout AGENTS.md` ile geri al.
 
 ## Kod stili
 

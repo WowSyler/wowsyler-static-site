@@ -3,6 +3,8 @@ import { BRAND_DISPLAY, BRAND_SHORT } from '@/lib/brand';
 import { EMAIL_REGEX, maskForLog, readMailConfig, sendViaGateway } from '@/lib/mail-gateway';
 import { clientKey, createRateLimiter } from '@/lib/rate-limit';
 import { SERVICE_KEYS } from '@/lib/services';
+import { TURNSTILE_CONTACT_ACTION } from '@/lib/turnstile';
+import { verifyTurnstile } from '@/lib/turnstile-verify';
 
 const SEND_FAILURE_MESSAGE = 'The message could not be sent right now. Please try again later.';
 const MAX_NAME_LENGTH = 120;
@@ -31,7 +33,7 @@ const hitTotalLimit = createRateLimiter(100, 60 * 60 * 1000);
 
 function tooManyRequests(retryAfter: number) {
   return NextResponse.json(
-    { error: 'Too many messages. Please try again later.' },
+    { error: 'Too many messages. Please try again later.', code: 'rate_limited' },
     { status: 429, headers: { 'Retry-After': String(retryAfter) } },
   );
 }
@@ -172,6 +174,21 @@ export async function POST(request: Request) {
 
   if (validationError) {
     return NextResponse.json({ error: validationError }, { status: 400 });
+  }
+
+  // After validation, so a typing mistake does not use up the visitor's single-use token.
+  const turnstile = await verifyTurnstile(
+    normalizeText((rawBody as Record<string, unknown>)?.turnstileToken),
+    TURNSTILE_CONTACT_ACTION,
+  );
+  if (turnstile === 'rejected') {
+    return NextResponse.json({ error: 'The security check failed. Please try again.', code: 'turnstile_failed' }, { status: 403 });
+  }
+  if (turnstile === 'unavailable') {
+    return NextResponse.json(
+      { error: 'The security check is not available right now. Please try again.', code: 'turnstile_unavailable' },
+      { status: 503 },
+    );
   }
 
   const config = readMailConfig();

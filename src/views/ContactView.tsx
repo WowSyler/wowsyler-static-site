@@ -2,9 +2,11 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Turnstile, { TURNSTILE_PENDING, type TurnstileState } from '@/components/Turnstile';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact';
 import { SERVICE_KEYS } from '@/lib/services';
+import { TURNSTILE_CONTACT_ACTION } from '@/lib/turnstile';
 
 type ContactFormState = {
   name: string;
@@ -31,6 +33,9 @@ export default function ContactView() {
   const [formData, setFormData] = useState<ContactFormState>(initialFormState);
   const [status, setStatus] = useState<SubmissionStatus>('idle');
   const [errorDetail, setErrorDetail] = useState('');
+  const [turnstileActive, setTurnstileActive] = useState(false);
+  const [turnstileAttempt, setTurnstileAttempt] = useState(0);
+  const [turnstile, setTurnstile] = useState<TurnstileState>(TURNSTILE_PENDING);
 
   const isSubmitting = status === 'submitting';
 
@@ -51,8 +56,33 @@ export default function ContactView() {
       }
     };
 
+  const renewTurnstile = () => {
+    setTurnstile(TURNSTILE_PENDING);
+    setTurnstileAttempt((attempt) => attempt + 1);
+  };
+
+  const describeError = (body: { error?: string; code?: string } | null) => {
+    switch (body?.code) {
+      case 'turnstile_failed':
+        return t.contact.turnstileFailed;
+      case 'turnstile_unavailable':
+        return t.contact.turnstileUnavailable;
+      case 'rate_limited':
+        return t.contact.rateLimited;
+      default:
+        return body?.error ?? '';
+    }
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // A widget that could not load does not block the form: the server decides whether a token is required.
+    if (!turnstile.token && !turnstile.failed) {
+      setErrorDetail(t.contact.turnstilePending);
+      setStatus('error');
+      return;
+    }
 
     setStatus('submitting');
     setErrorDetail('');
@@ -63,12 +93,12 @@ export default function ContactView() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, turnstileToken: turnstile.token }),
       });
 
       if (!response.ok) {
-        const body = (await response.json().catch(() => null)) as { error?: string } | null;
-        setErrorDetail(body?.error ?? '');
+        const body = (await response.json().catch(() => null)) as { error?: string; code?: string } | null;
+        setErrorDetail(describeError(body));
         setStatus('error');
         return;
       }
@@ -83,6 +113,9 @@ export default function ContactView() {
     } catch {
       setErrorDetail('');
       setStatus('error');
+    } finally {
+      // The token was used, whatever the answer; the typed text stays.
+      renewTurnstile();
     }
   };
 
@@ -126,38 +159,7 @@ export default function ContactView() {
                 {t.contact.formTitle}
               </h2>
 
-              <form className="space-y-5" onSubmit={handleSubmit}>
-                {status === 'success' && (
-                  <div
-                    aria-live="polite"
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold"
-                    style={{ background: 'rgba(0,180,216,0.12)', color: '#0A2342', border: '1px solid rgba(0,180,216,0.4)' }}
-                  >
-                    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    {t.contact.successMessage}
-                  </div>
-                )}
-                {status === 'error' && (
-                  <div
-                    aria-live="polite"
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold"
-                    style={{ background: 'rgba(239,68,68,0.12)', color: '#991B1B', border: '1px solid rgba(239,68,68,0.35)' }}
-                  >
-                    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <div className="flex flex-col">
-                      <span>{t.contact.errorMessage}</span>
-                      {errorDetail && (
-                        <span className="text-xs font-medium mt-1" style={{ color: '#B91C1C' }}>
-                          {t.contact.errorDetailPrefix} {errorDetail}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )}
+              <form className="space-y-5" onSubmit={handleSubmit} onFocus={() => setTurnstileActive(true)}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
@@ -318,6 +320,46 @@ export default function ContactView() {
                     onBlur={(e) => (e.currentTarget.style.borderColor = '#D1D5DB')}
                   />
                 </div>
+
+                <Turnstile
+                  key={turnstileAttempt}
+                  action={TURNSTILE_CONTACT_ACTION}
+                  active={turnstileActive}
+                  onChange={setTurnstile}
+                  onRetry={renewTurnstile}
+                />
+
+                {status === 'success' && (
+                  <div
+                    aria-live="polite"
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold"
+                    style={{ background: 'rgba(0,180,216,0.12)', color: '#0A2342', border: '1px solid rgba(0,180,216,0.4)' }}
+                  >
+                    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    {t.contact.successMessage}
+                  </div>
+                )}
+                {status === 'error' && (
+                  <div
+                    aria-live="polite"
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold"
+                    style={{ background: 'rgba(239,68,68,0.12)', color: '#991B1B', border: '1px solid rgba(239,68,68,0.35)' }}
+                  >
+                    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div className="flex flex-col">
+                      <span>{t.contact.errorMessage}</span>
+                      {errorDetail && (
+                        <span className="text-xs font-medium mt-1" style={{ color: '#B91C1C' }}>
+                          {t.contact.errorDetailPrefix} {errorDetail}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <button
                   type="submit"
