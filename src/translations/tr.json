@@ -11,17 +11,10 @@
     "tagline": "Kurumsal yazılım projeleri için güvenilir mühendislik ve ürün geliştirme hizmetleri sunuyoruz.",
     "quickLinks": "Hızlı Bağlantılar",
     "services": "Hizmetler",
-    "contact": "İletişim",
     "rights": "Tüm hakları saklıdır.",
-    "webDev": "Web Geliştirme",
-    "mobileDev": "Mobil Geliştirme",
-    "gameDev": "Oyun Geliştirme",
-    "aiAgents": "Yapay Zeka Ajanları",
-    "devops": "DevOps & Altyapı",
     "blog": "Blog"
   },
   "home": {
-    "heroTitle": "WowSyler Yazılım ve Teknoloji",
     "heroTitleSub": "Anahtar Teslim Yazılım ve Ürün Stüdyosu",
     "heroBadge": "WowSyler Yazılım ve Teknoloji",
     "heroSubtitle": "Kendi web, mobil ve oyun ürünlerimizi geliştiriyoruz. Aynı ekip ve aynı disiplinle projenizi anahtar teslim hayata geçiriyor, yayından sonra bakım ve destekle arkasında duruyoruz.",
@@ -51,8 +44,7 @@
       "devopsTitle": "DevOps & Altyapı",
       "devopsDesc": "CI/CD süreçleri, Docker ile konteyner kurulumu ve kendi sunucunuzda ya da bulutta sunucu yönetimi."
     },
-    "servicesLink": "Detayları gör",
-    "allServices": "Tüm Hizmetler"
+    "servicesLink": "Detayları gör"
   },
   "projects": {
     "heroTitle": "Yazılım Ürünlerimiz ve Projelerimiz",
@@ -791,7 +783,6 @@
     "title": "Car Parking Trainer",
     "tagline": "Park etmek doğal gelene kadar çalışın.",
     "intro": "Car Parking Trainer, gerçek park tekniklerini öğreten bir park simülasyonudur: cep, dikey, açılı ve paralel park. Dört araçla 50 seviyede çalışın; ne kadar iyi park ettiğinize göre puan alın ve neyi geliştirmeniz gerektiğini görün.",
-    "storeSoon": "Yakında App Store'da",
     "badges": [
       "Ücretsiz",
       "Reklamsız",

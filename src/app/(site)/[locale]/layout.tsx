@@ -68,7 +68,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale}>
       <body>
         <GoogleTag />
-        <LanguageProvider initialLocale={locale as Locale}>
+        <LanguageProvider locale={locale as Locale}>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

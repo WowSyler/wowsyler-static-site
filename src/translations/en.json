@@ -11,17 +11,10 @@
     "tagline": "Reliable engineering and product delivery for corporate software initiatives.",
     "quickLinks": "Quick Links",
     "services": "Services",
-    "contact": "Contact",
     "rights": "All rights reserved.",
-    "webDev": "Web Development",
-    "mobileDev": "Mobile Development",
-    "gameDev": "Game Development",
-    "aiAgents": "AI Agents",
-    "devops": "DevOps & Infrastructure",
     "blog": "Blog"
   },
   "home": {
-    "heroTitle": "WowSyler Software & Technology",
     "heroTitleSub": "Turnkey Software Development & Product Studio",
     "heroBadge": "WowSyler Software & Technology",
     "heroSubtitle": "We build and ship our own web, mobile and game products. The same team and the same discipline deliver your project turnkey and stand behind it with maintenance and support after launch.",
@@ -51,8 +44,7 @@
       "devopsTitle": "DevOps & Infrastructure",
       "devopsDesc": "CI/CD pipelines, Docker containerization, and self-hosted or cloud server management."
     },
-    "servicesLink": "View details",
-    "allServices": "All Services"
+    "servicesLink": "View details"
   },
   "projects": {
     "heroTitle": "Our Software Products and Projects",
@@ -791,7 +783,6 @@
     "title": "Car Parking Trainer",
     "tagline": "Practise parking until it feels natural.",
     "intro": "Car Parking Trainer is a parking simulation that teaches real parking techniques: bay, perpendicular, angled and parallel parking. Practise across 50 levels with four vehicles, get scored on how well you parked and see what to improve.",
-    "storeSoon": "Coming soon to the App Store",
     "badges": [
       "Free",
       "No ads",

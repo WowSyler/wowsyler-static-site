@@ -1,5 +1,5 @@
 'use client';
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext } from 'react';
 import en from '@/translations/en.json';
 import tr from '@/translations/tr.json';
 
@@ -9,7 +9,6 @@ type Translations = typeof en;
 interface LanguageContextType {
   locale: Locale;
   t: Translations;
-  setLocale: (locale: Locale) => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
@@ -17,20 +16,14 @@ const LanguageContext = createContext<LanguageContextType | null>(null);
 interface LanguageProviderProps {
   children: React.ReactNode;
   /** Locale derived from the URL segment — provided by the [locale] layout. */
-  initialLocale?: Locale;
+  locale: Locale;
 }
 
-export function LanguageProvider({ children, initialLocale = 'tr' }: LanguageProviderProps) {
-  const [locale, setLocaleState] = useState<Locale>(initialLocale);
-
-  const setLocale = (l: Locale) => {
-    setLocaleState(l);
-  };
-
+export function LanguageProvider({ children, locale }: LanguageProviderProps) {
   const t = locale === 'en' ? en : tr;
 
   return (
-    <LanguageContext.Provider value={{ locale, t, setLocale }}>
+    <LanguageContext.Provider value={{ locale, t }}>
       {children}
     </LanguageContext.Provider>
   );
