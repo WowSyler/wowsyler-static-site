@@ -1,3 +1,5 @@
+import { isIP } from 'node:net';
+
 /**
  * Fixed-window limiter kept in this process. The site runs as a single container and nothing else shares the counters,
  * so a shared store (Redis) would add a dependency without changing the result.
@@ -26,11 +28,15 @@ export function createRateLimiter(limit: number, windowMs: number) {
   };
 }
 
-/** The visitor's address as Cloudflare reports it; an IPv6 visitor owns a whole /64, so only that prefix counts. */
+/**
+ * The visitor's address as Cloudflare reports it; an IPv6 visitor owns a whole /64, so only that prefix counts.
+ * A request that bypasses Cloudflare can forge the header, so callers also need a limit that does not depend on it.
+ */
 export function clientKey(headers: Headers) {
   const ip = headers.get('cf-connecting-ip')?.trim().toLowerCase();
-  if (!ip) return 'unknown';
-  if (!ip.includes(':')) return ip;
+  const version = ip ? isIP(ip) : 0;
+  if (!ip || version === 0) return 'unknown';
+  if (version === 4) return ip;
 
   const [head, tail] = ip.split('::');
   const left = head ? head.split(':') : [];

@@ -118,7 +118,8 @@ Notes:
   the masked recipient and subject are logged and the form reports success.
 - `CONTACT_FROM_EMAIL` **must be an address on `wowsyler.com`**. A subdomain sender may be queued (HTTP 202) and then fail
   to deliver, so the form reports success while the mail is lost. The sender name shown to the recipient is `WowSyler`.
-- Abuse limits: 10 attempts per visitor address (IPv6: per /64) in 10 minutes → HTTP 429; bodies over 64 KB → 413. The counters
+- Abuse limits: 10 attempts per visitor address (IPv6: per /64) in 10 minutes and 100 sent messages per hour in
+  total → HTTP 429; bodies over 64 KB → 413. The counters
   live in the process (`src/lib/rate-limit.ts`): the site runs as one container. The address comes from `CF-Connecting-IP`.
 - Replies go to the visitor: the form's (validated) email address is sent as `replyTo`.
 - The form has two optional fields, **project type** (one of the service keys in `src/lib/services.ts`, or `other`) and

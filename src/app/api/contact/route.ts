@@ -26,6 +26,15 @@ export const runtime = 'nodejs';
 
 const MAX_BODY_BYTES = 64 * 1024;
 const hitRateLimit = createRateLimiter(10, 10 * 60 * 1000);
+/** All visitors together, counted only for messages about to be sent: holds even if the visitor address is forged. */
+const hitTotalLimit = createRateLimiter(100, 60 * 60 * 1000);
+
+function tooManyRequests(retryAfter: number) {
+  return NextResponse.json(
+    { error: 'Too many messages. Please try again later.' },
+    { status: 429, headers: { 'Retry-After': String(retryAfter) } },
+  );
+}
 
 /** Reads at most `MAX_BODY_BYTES`; null means the body is larger. */
 async function readLimitedBody(request: Request) {
@@ -130,12 +139,7 @@ function validatePayload(payload: ContactPayload) {
 
 export async function POST(request: Request) {
   const retryAfter = hitRateLimit(clientKey(request.headers));
-  if (retryAfter > 0) {
-    return NextResponse.json(
-      { error: 'Too many messages. Please try again later.' },
-      { status: 429, headers: { 'Retry-After': String(retryAfter) } },
-    );
-  }
+  if (retryAfter > 0) return tooManyRequests(retryAfter);
 
   // Browsers send a cross-site JSON request only after a CORS preflight, which this route never allows.
   if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
@@ -181,6 +185,12 @@ export async function POST(request: Request) {
 
     console.error(`[contact] message NOT delivered, email is disabled; missing or invalid: ${config.problems.join(', ')}`);
     return NextResponse.json({ error: SEND_FAILURE_MESSAGE }, { status: 503 });
+  }
+
+  const totalRetryAfter = hitTotalLimit('all');
+  if (totalRetryAfter > 0) {
+    console.error('[contact] message NOT delivered, the hourly total for all visitors is used up');
+    return tooManyRequests(totalRetryAfter);
   }
 
   const result = await sendViaGateway(config, {

@@ -8,7 +8,7 @@ const { POST } = await import('../src/app/api/contact/route.ts');
 const { GET: health } = await import('../src/app/api/health/route.ts');
 const { register } = await import('../src/instrumentation.ts');
 const { DEFAULT_CONTACT_FROM_EMAIL, DEFAULT_MAIL_GATEWAY_URL, maskForLog } = await import('../src/lib/mail-gateway.ts');
-const { createRateLimiter } = await import('../src/lib/rate-limit.ts');
+const { clientKey, createRateLimiter } = await import('../src/lib/rate-limit.ts');
 
 const MESSAGE = { name: 'Ada', email: 'ada@example.com', subject: 'Secret project', message: 'Hello <b>there</b>' };
 const original = { env: { ...process.env }, fetch: globalThis.fetch, console: { ...console } };
@@ -122,6 +122,13 @@ test('one visitor can make ten attempts per window, others are not affected', as
   assert.equal((await post(MESSAGE, { ip: '2001:db8:0:1::1' })).status, 200);
 });
 
+test('a malformed visitor address shares one limit instead of getting its own', () => {
+  for (const ip of ['', 'x', '1.2.3', 'a:b', '1.2.3.4, 5.6.7.8']) {
+    assert.equal(clientKey(new Headers({ 'CF-Connecting-IP': ip })), 'unknown', ip);
+  }
+  assert.equal(clientKey(new Headers({ 'CF-Connecting-IP': '192.0.2.7' })), '192.0.2.7');
+});
+
 test('rate limit windows expire', () => {
   const hit = createRateLimiter(1, 1000);
   assert.deepEqual([hit('a', 0), hit('a', 500), hit('b', 500), hit('a', 1000)], [0, 1, 0, 0]);
@@ -136,4 +143,16 @@ test('oversized bodies and cross-site form posts are refused', async () => {
 test('the gateway is the only mail path', () => {
   const { dependencies } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.deepEqual(Object.keys(dependencies).sort(), ['next', 'react', 'react-dom']);
+});
+
+// Last on purpose: it uses up the hourly total shared by the whole file.
+test('forged visitor addresses cannot get past the total limit', async () => {
+  let limited;
+  for (let i = 0; i < 101 && !limited; i += 1) {
+    const response = await post(MESSAGE, { ip: `198.51.100.${i}` });
+    if (response.status === 429) limited = response;
+  }
+  assert.ok(limited, 'the total limit must stop the sends');
+  assert.ok(calls.length <= 100);
+  assert.match(logs.at(-1), /hourly total/);
 });
