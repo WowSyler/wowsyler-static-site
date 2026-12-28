@@ -66,6 +66,7 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 - E-postanın tek yolu gateway'dir (`src/lib/mail-gateway.ts`); başka sağlayıcı ya da yedek yol eklenmez.
 - Gateway yanıtları: 200/202 başarı; 400/401/413 kalıcı hata → 502; 403/408/429/5xx/ağ/zaman aşımı (15 sn) → 503. Token ve gateway gövdesi asla loglanmaz/dönmez.
 - Zorunlu değer eksikse üretimde site açılır, form 503 döner, `/api/health/` `email: disabled` der. Geliştirmede ileti gönderilmez, maskeli konu ve alıcı günlüğe yazılır.
+- Hız sınırı: ziyaretçi adresi başına 10 dakikada 10 deneme (`src/lib/rate-limit.ts`, süreç içinde; tek konteyner olduğu için Redis yok).
 
 ## Kod stili
 

@@ -118,6 +118,8 @@ Notes:
   the masked recipient and subject are logged and the form reports success.
 - `CONTACT_FROM_EMAIL` **must be an address on `wowsyler.com`**. A subdomain sender may be queued (HTTP 202) and then fail
   to deliver, so the form reports success while the mail is lost. The sender name shown to the recipient is `WowSyler`.
+- Abuse limits: 10 attempts per visitor address (IPv6: per /64) in 10 minutes → HTTP 429; bodies over 64 KB → 413. The counters
+  live in the process (`src/lib/rate-limit.ts`): the site runs as one container. The address comes from `CF-Connecting-IP`.
 - Replies go to the visitor: the form's (validated) email address is sent as `replyTo`.
 - The form has two optional fields, **project type** (one of the service keys in `src/lib/services.ts`, or `other`) and
   **budget range** (free text, max 80 characters). Both are added to the email when filled in; the API rejects an
@@ -127,9 +129,3 @@ Notes:
 - A successful submission returns `{ ok: true, id }`; `GET {MAIL_GATEWAY_URL}/status/<id>` with the same Bearer token
   shows `queued | retrying | sent | failed` (202 only means queued, not delivered).
 - `NEXT_PUBLIC_CONTACT_EMAIL` is optional. If you set it, the address is shown publicly in the footer, contact page, and JSON-LD metadata. If you leave it empty, the site keeps the contact form but does not expose a public email address.
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

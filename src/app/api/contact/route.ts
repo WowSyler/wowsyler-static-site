@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { BRAND_DISPLAY, BRAND_SHORT } from '@/lib/brand';
 import { EMAIL_REGEX, maskForLog, readMailConfig, sendViaGateway } from '@/lib/mail-gateway';
+import { clientKey, createRateLimiter } from '@/lib/rate-limit';
 import { SERVICE_KEYS } from '@/lib/services';
 
 const SEND_FAILURE_MESSAGE = 'The message could not be sent right now. Please try again later.';
@@ -22,6 +23,21 @@ type ContactPayload = {
 };
 
 export const runtime = 'nodejs';
+
+const MAX_BODY_BYTES = 64 * 1024;
+const hitRateLimit = createRateLimiter(10, 10 * 60 * 1000);
+
+/** Reads at most `MAX_BODY_BYTES`; null means the body is larger. */
+async function readLimitedBody(request: Request) {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength;
+    if (size > MAX_BODY_BYTES) return null;
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
 
 function normalizeText(value: unknown) {
   return typeof value === 'string' ? value.trim() : '';
@@ -113,10 +129,28 @@ function validatePayload(payload: ContactPayload) {
 }
 
 export async function POST(request: Request) {
+  const retryAfter = hitRateLimit(clientKey(request.headers));
+  if (retryAfter > 0) {
+    return NextResponse.json(
+      { error: 'Too many messages. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(retryAfter) } },
+    );
+  }
+
+  // Browsers send a cross-site JSON request only after a CORS preflight, which this route never allows.
+  if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+    return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 });
+  }
+
+  const text = await readLimitedBody(request);
+  if (text === null) {
+    return NextResponse.json({ error: 'The message is too large.' }, { status: 413 });
+  }
+
   let rawBody: unknown;
 
   try {
-    rawBody = await request.json();
+    rawBody = JSON.parse(text);
   } catch {
     return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
   }

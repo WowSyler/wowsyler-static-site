@@ -8,6 +8,7 @@ const { POST } = await import('../src/app/api/contact/route.ts');
 const { GET: health } = await import('../src/app/api/health/route.ts');
 const { register } = await import('../src/instrumentation.ts');
 const { DEFAULT_CONTACT_FROM_EMAIL, DEFAULT_MAIL_GATEWAY_URL, maskForLog } = await import('../src/lib/mail-gateway.ts');
+const { createRateLimiter } = await import('../src/lib/rate-limit.ts');
 
 const MESSAGE = { name: 'Ada', email: 'ada@example.com', subject: 'Secret project', message: 'Hello <b>there</b>' };
 const original = { env: { ...process.env }, fetch: globalThis.fetch, console: { ...console } };
@@ -16,11 +17,14 @@ let calls;
 let logs;
 let gateway;
 
-const post = (body = MESSAGE) =>
+let visitor = 0;
+
+/** Every call is a different visitor unless `ip` is given, so tests do not share a rate limit. */
+const post = (body = MESSAGE, { ip = `192.0.2.${++visitor}`, type = 'application/json' } = {}) =>
   POST(
     new Request('https://wowsyler.com/api/contact/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': type, 'CF-Connecting-IP': ip },
       body: JSON.stringify(body),
     }),
   );
@@ -105,6 +109,27 @@ test('invalid submissions never reach the gateway', async () => {
   for (const body of [{}, null, { ...MESSAGE, email: 'nope' }, { ...MESSAGE, projectType: 'unknown' }, { ...MESSAGE, message: 'x'.repeat(5001) }]) {
     assert.equal((await post(body)).status, 400);
   }
+  assert.equal(calls.length, 0);
+});
+
+test('one visitor can make ten attempts per window, others are not affected', async () => {
+  for (let i = 0; i < 10; i += 1) assert.equal((await post(MESSAGE, { ip: '2001:db8::1' })).status, 200);
+  // Same /64, different address.
+  const limited = await post(MESSAGE, { ip: '2001:0db8:0:0:ffff::2' });
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get('Retry-After')) > 0);
+  assert.equal(calls.length, 10);
+  assert.equal((await post(MESSAGE, { ip: '2001:db8:0:1::1' })).status, 200);
+});
+
+test('rate limit windows expire', () => {
+  const hit = createRateLimiter(1, 1000);
+  assert.deepEqual([hit('a', 0), hit('a', 500), hit('b', 500), hit('a', 1000)], [0, 1, 0, 0]);
+});
+
+test('oversized bodies and cross-site form posts are refused', async () => {
+  assert.equal((await post({ ...MESSAGE, message: 'x'.repeat(70_000) })).status, 413);
+  assert.equal((await post(MESSAGE, { type: 'text/plain' })).status, 415);
   assert.equal(calls.length, 0);
 });
 
