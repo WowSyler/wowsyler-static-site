@@ -1,0 +1,114 @@
+// The contact endpoint against a fake mail gateway: no real email is sent.
+import { afterEach, beforeEach, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import './helpers/register-alias.mjs';
+
+const { POST } = await import('../src/app/api/contact/route.ts');
+const { GET: health } = await import('../src/app/api/health/route.ts');
+const { register } = await import('../src/instrumentation.ts');
+const { DEFAULT_CONTACT_FROM_EMAIL, DEFAULT_MAIL_GATEWAY_URL, maskForLog } = await import('../src/lib/mail-gateway.ts');
+
+const MESSAGE = { name: 'Ada', email: 'ada@example.com', subject: 'Secret project', message: 'Hello <b>there</b>' };
+const original = { env: { ...process.env }, fetch: globalThis.fetch, console: { ...console } };
+
+let calls;
+let logs;
+let gateway;
+
+const post = (body = MESSAGE) =>
+  POST(
+    new Request('https://wowsyler.com/api/contact/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  );
+
+beforeEach(() => {
+  calls = [];
+  logs = [];
+  gateway = () => Response.json({ ok: true, id: 'm1' }, { status: 202 });
+  process.env = { ...original.env, NODE_ENV: 'production', MAIL_GATEWAY_TOKEN: 'test-token', CONTACT_TO_EMAIL: 'inbox@example.com' };
+  for (const name of ['MAIL_GATEWAY_URL', 'CONTACT_FROM_EMAIL']) delete process.env[name];
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: String(url), init });
+    return gateway();
+  };
+  for (const level of ['info', 'warn', 'error']) console[level] = (line) => logs.push(String(line));
+});
+
+afterEach(() => {
+  process.env = original.env;
+  globalThis.fetch = original.fetch;
+  Object.assign(console, original.console);
+});
+
+test('sends through the gateway with the default URL and sender', async () => {
+  const response = await post();
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true, id: 'm1' });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, `${DEFAULT_MAIL_GATEWAY_URL}/send`);
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer test-token');
+  const sent = JSON.parse(calls[0].init.body);
+  assert.deepEqual(sent.from, { email: DEFAULT_CONTACT_FROM_EMAIL, name: 'WowSyler' });
+  assert.deepEqual(sent.to, ['inbox@example.com']);
+  assert.equal(sent.replyTo, 'ada@example.com');
+  assert.match(sent.html, /Hello &lt;b&gt;there/);
+});
+
+test('gateway failures: transient is 503, permanent is 502, and nothing sensitive leaks', async () => {
+  for (const [status, expected] of [[403, 503], [408, 503], [429, 503], [500, 503], [400, 502], [401, 502], [413, 502]]) {
+    gateway = () => new Response('gateway detail', { status });
+    const response = await post();
+    assert.equal(response.status, expected, String(status));
+    assert.doesNotMatch(await response.text(), /gateway detail|token/i);
+  }
+  gateway = () => {
+    throw new TypeError('network');
+  };
+  assert.equal((await post()).status, 503);
+  assert.equal(logs.length, 8);
+  assert.doesNotMatch(logs.join('\n'), /test-token|gateway detail|ada@example\.com/);
+});
+
+test('production without a token: the failure is visible to the visitor, the log, the health check and at startup', async () => {
+  delete process.env.MAIL_GATEWAY_TOKEN;
+  const response = await post();
+  assert.equal(response.status, 503);
+  assert.doesNotMatch(await response.text(), /MAIL_GATEWAY/);
+  assert.equal(calls.length, 0);
+  assert.match(logs[0], /NOT delivered.*MAIL_GATEWAY_TOKEN/);
+  assert.deepEqual(await health().json(), { status: 'ok', email: 'disabled' });
+  register();
+  assert.match(logs[1], /email is DISABLED.*MAIL_GATEWAY_TOKEN/);
+});
+
+test('with every setting present the health check says email is enabled and startup is silent', async () => {
+  assert.deepEqual(await health().json(), { status: 'ok', email: 'enabled' });
+  register();
+  assert.deepEqual(logs, []);
+});
+
+test('development without a token: nothing is sent and the log is masked', async () => {
+  process.env.NODE_ENV = 'development';
+  delete process.env.MAIL_GATEWAY_TOKEN;
+  assert.equal((await post()).status, 200);
+  assert.equal(calls.length, 0);
+  assert.match(logs[0], /i\*\*\*@example\.com.*Sec\*\*\*/);
+  assert.doesNotMatch(logs[0], /inbox@|Secret project|ada@/);
+  assert.equal(maskForLog(''), '(empty)');
+});
+
+test('invalid submissions never reach the gateway', async () => {
+  for (const body of [{}, null, { ...MESSAGE, email: 'nope' }, { ...MESSAGE, projectType: 'unknown' }, { ...MESSAGE, message: 'x'.repeat(5001) }]) {
+    assert.equal((await post(body)).status, 400);
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('the gateway is the only mail path', () => {
+  const { dependencies } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(dependencies).sort(), ['next', 'react', 'react-dom']);
+});

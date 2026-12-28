@@ -9,7 +9,7 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 ## Teknoloji yığını
 
 - Next.js `16.5.3` (App Router), React `19.3.1`, TypeScript `6.0` (`strict`), Tailwind CSS `4.3` (`@tailwindcss/postcss`, ayrı config dosyası yok; `src/app/globals.css`).
-- `resend` (yedek e-posta yolu). Uygulamada izleme/hata takibi aracı yoktur ve eklenmez (sahibinin 2026-12-25 kararı).
+- Çalışma zamanı bağımlılığı yalnız Next ve React'tir (`tests/contact-route.test.mjs` sınar). Uygulamada izleme/hata takibi aracı yoktur ve eklenmez (sahibinin 2026-12-25 kararı).
 - ESLint 9 (`eslint.config.mjs`: `eslint-config-next` core-web-vitals + typescript; eklentileri ESLint 10'u henüz desteklemiyor). Yol takma adı: `@/*` → `src/*`.
 - Docker imajı `node:26.15.1-alpine3.25` (tam yama sürümü yazılır, kayan etiket kullanılmaz). Testler Node'un yerleşik runner'ını kullanır; TypeScript'i yerel soyduğu için README'ye göre Node ≥ 22.18 gerekir.
 - Harici font yok (sistem font yığını).
@@ -25,17 +25,17 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 
 - `src/app/(site)/[locale]/…` — gerçek sayfalar. `layout.tsx` `<html lang>` basar, `generateStaticParams` ile yalnızca `en`/`tr` üretir (`dynamicParams = false`), `LanguageProvider`, `GoogleTag`, `CookieConsent` ve Organization/WebSite JSON-LD'yi sarar.
 - `src/app/(redirects)/…` — dilsiz yollar (`/about`, `/services`, `/fisly` …) `permanentRedirect` ile varsayılan dile gider. Ayrı root layout'u vardır ve **GA/çerez bileşeni içermez**. `fisly/i/[token]` Fisly davet bağlantısının tarayıcı yedek sayfasıdır.
-- `src/app/api/contact/route.ts` — tek gerçek sunucu mantığı (iletişim formu). `robots.ts`, `sitemap.ts`, `llms.txt/route.ts`, `.well-known/apple-app-site-association/route.ts` (Fisly universal link) de burada.
+- `src/app/api/contact/route.ts` — tek gerçek sunucu mantığı (iletişim formu); `api/health` e-postanın açık olup olmadığını söyler, `src/instrumentation.ts` eksik ayarı açılış günlüğüne yazar. `robots.ts`, `sitemap.ts`, `llms.txt/route.ts`, `.well-known/apple-app-site-association/route.ts` (Fisly universal link) de burada.
 - `src/views/*View.tsx` — sayfa gövdeleri; `src/components/` — ortak bileşenler (Header, Footer, CookieConsent, GoogleTag, JsonLd …).
 - `src/lib/` — rota/slug yardımcıları (`routes.ts`, `services.ts`, `blog.ts`, `legal.ts`, `fisly.ts`, `novadermiq.ts`, `carparking.ts`), ürün listesi (`projects.ts`), SEO üreticileri (`seo.ts`), marka sabitleri (`brand.ts`), analitik gizliliği (`analytics-privacy.ts`).
 - `src/content/` — hizmet/blog metinleri (`services.ts`, `blog.ts`) ve ürün yasal metinleri (`*/legal.json`). `src/translations/{en,tr}.json` — arayüz metinleri.
-- `tests/` — `analytics-privacy.test.mjs` ve `fixtures/sitemap-paths.txt`. `public/` — statik varlıklar.
+- `tests/` — `analytics-privacy.test.mjs`, `contact-route.test.mjs` (`helpers/register-alias.mjs` `@/` yolunu Node'da çözer) ve `fixtures/sitemap-paths.txt`. `public/` — statik varlıklar.
 - `next.config.ts`: `output: 'standalone'`, `trailingSlash: true`, `images.unoptimized`, güvenlik başlıkları, yanlış dildeki slug yönlendirmeleri ve eski proje slug yönlendirmeleri.
 
 ## Deploy
 
 - Dockerfile çok aşamalı (deps → builder → runner), `node server.js` ile `:3000` portunda standalone çıktıyı servis eder; HEALTHCHECK `/en/` adresine bakar. README'ye göre deploy Coolify üzerinden Dockerfile ile yapılır.
-- İletişim formu değişkenleri **runtime**'dır: `MAIL_GATEWAY_URL`, `MAIL_GATEWAY_TOKEN`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_CONTACT_EMAIL` (isteğe bağlı), yedek yol için `RESEND_API_KEY`. Değerleri bu dosyaya, koda veya commit'e yazma; `.env*` dosyaları git'te yoktur (`.gitignore`).
+- İletişim formu değişkenleri **runtime**'dır: `MAIL_GATEWAY_TOKEN` ve `CONTACT_TO_EMAIL` zorunlu; `MAIL_GATEWAY_URL`, `CONTACT_FROM_EMAIL` (varsayılanları kodda) ve `NEXT_PUBLIC_CONTACT_EMAIL` isteğe bağlı. Değerleri bu dosyaya, koda veya commit'e yazma; `.env*` dosyaları git'te yoktur (`.gitignore`).
 - Cloudflare Web Analytics sitede edge'de enjekte edilir (repoda değil, README'ye göre); `/fisly/i/*` orada hariç tutulmalıdır.
 
 ## i18n ve rota kuralları
@@ -63,8 +63,9 @@ WowSyler Yazılım ve Teknoloji'nin (`https://wowsyler.com`) iki dilli (EN/TR) k
 ## İletişim formu tuzakları
 
 - `CONTACT_FROM_EMAIL` `wowsyler.com` adresi olmalı (README: alt alan adresleri gateway'de 202 dönüp teslim edilmeyebilir).
-- Gateway yanıtları: 200/202 başarı; 400/401/413 kalıcı hata → 502; 429/5xx/ağ/zaman aşımı (15 sn) → 503 (kodda doğrulandı). Token ve gateway gövdesi asla loglanmaz/dönmez. Resend yalnızca `MAIL_GATEWAY_URL` boşken kullanılır.
-- `mapProviderError` içindeki Resend ipucu metni `send.wowsyler.com` alt alan adını önerir; README ile çelişir (gateway için alt alan adı kullanılmamalı). Doğrulanmadı: Resend yolunun hâlâ canlı kullanılıp kullanılmadığı.
+- E-postanın tek yolu gateway'dir (`src/lib/mail-gateway.ts`); başka sağlayıcı ya da yedek yol eklenmez.
+- Gateway yanıtları: 200/202 başarı; 400/401/413 kalıcı hata → 502; 403/408/429/5xx/ağ/zaman aşımı (15 sn) → 503. Token ve gateway gövdesi asla loglanmaz/dönmez.
+- Zorunlu değer eksikse üretimde site açılır, form 503 döner, `/api/health/` `email: disabled` der. Geliştirmede ileti gönderilmez, maskeli konu ve alıcı günlüğe yazılır.
 
 ## Kod stili
 

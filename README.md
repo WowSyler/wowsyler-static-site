@@ -98,38 +98,34 @@ For Coolify, deploy with the repository `Dockerfile` and expose port `3000`.
 
 ## Contact Form
 
-The contact form (`src/app/api/contact/route.ts`) sends email through the central **mail gateway**
-(`POST {MAIL_GATEWAY_URL}/send`, Bearer `MAIL_GATEWAY_TOKEN`). Resend is kept only as a rollback path and is
-used **only when `MAIL_GATEWAY_URL` is empty**.
+The contact form (`src/app/api/contact/route.ts`) sends email only through the central **mail gateway**
+(`src/lib/mail-gateway.ts`: `POST {MAIL_GATEWAY_URL}/send`, Bearer `MAIL_GATEWAY_TOKEN`). There is no other mail path.
 
 Set these as **runtime** environment variables in Coolify (or your local `.env.local`) — not build variables:
 
-```bash
-MAIL_GATEWAY_URL=https://mail-gateway.wowsyler.workers.dev
-MAIL_GATEWAY_TOKEN=            # secret, per-app gateway token (never logged)
-CONTACT_TO_EMAIL=info@wowsyler.com
-CONTACT_FROM_EMAIL=noreply@wowsyler.com
-NEXT_PUBLIC_CONTACT_EMAIL=
-# Rollback only (used when MAIL_GATEWAY_URL is empty):
-RESEND_API_KEY=
-```
+| Variable | Required | Default |
+|---|---|---|
+| `MAIL_GATEWAY_TOKEN` | yes, secret | — (per-app gateway token, never logged) |
+| `CONTACT_TO_EMAIL` | yes | — (private inbox that receives the messages) |
+| `MAIL_GATEWAY_URL` | no | `https://mail-gateway.wowsyler.workers.dev` |
+| `CONTACT_FROM_EMAIL` | no | `noreply@wowsyler.com` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | no | empty: no public address is shown |
 
 Notes:
 
-- `CONTACT_FROM_EMAIL` **must be an address on `wowsyler.com`** — set it to `noreply@wowsyler.com`. The old Resend
-  sender on a subdomain (e.g. `wowsyler@mail.wowsyler.com`, `noreply@send.wowsyler.com`) must not be used with the
-  gateway: it may be queued (HTTP 202) and then fail to deliver, so the form reports success while the mail is lost.
-  The sender name shown to the recipient is `WowSyler`.
+- **When a required value is missing** the site still starts. In production the server log says so at startup, `GET /api/health/`
+  returns `"email": "disabled"` and every submission fails with HTTP 503 and an error line. In development nothing is sent;
+  the masked recipient and subject are logged and the form reports success.
+- `CONTACT_FROM_EMAIL` **must be an address on `wowsyler.com`**. A subdomain sender may be queued (HTTP 202) and then fail
+  to deliver, so the form reports success while the mail is lost. The sender name shown to the recipient is `WowSyler`.
 - Replies go to the visitor: the form's (validated) email address is sent as `replyTo`.
 - The form has two optional fields, **project type** (one of the service keys in `src/lib/services.ts`, or `other`) and
   **budget range** (free text, max 80 characters). Both are added to the email when filled in; the API rejects an
   unknown project type.
-- Gateway answers: `202`/`200` → success; `400`/`401`/`413` → permanent (check token / from address), the visitor
-  sees a generic error (HTTP 502); `429`/`5xx`/timeout (15 s)/network → transient, the visitor sees a generic
-  "try again later" (HTTP 503). Only the status code is logged — never the token or the gateway's response body.
+- Gateway answers: `202`/`200` → success; `400`/`401`/`413` → permanent (check token / from address), HTTP 502;
+  `403`/`408`/`429`/`5xx`/timeout (15 s)/network → transient, HTTP 503. The visitor sees the same generic error. Only the status code is logged — never the token or the gateway's response body.
 - A successful submission returns `{ ok: true, id }`; `GET {MAIL_GATEWAY_URL}/status/<id>` with the same Bearer token
   shows `queued | retrying | sent | failed` (202 only means queued, not delivered).
-- `CONTACT_TO_EMAIL` is the private inbox that receives form submissions.
 - `NEXT_PUBLIC_CONTACT_EMAIL` is optional. If you set it, the address is shown publicly in the footer, contact page, and JSON-LD metadata. If you leave it empty, the site keeps the contact form but does not expose a public email address.
 
 ## Deploy on Vercel
