@@ -772,7 +772,7 @@
       },
       {
         "q": "How is my face photo protected?",
-        "a": "A face photo is sensitive data. It is analysed only with the explicit consent of the person analysed, stored encrypted and served only through short-lived signed links. If you do not consent to storage, it is processed and not kept. Photos are sent to an external AI skin-analysis provider, which may be outside Türkiye, with your separate consent. See the Privacy Policy."
+        "a": "A face photo is sensitive data. It is analysed only with the explicit consent of the person analysed, stored encrypted and served only through short-lived signed links. Without your consent there is no analysis and the photo is not kept. Photos are sent to an external AI skin-analysis provider, which may be outside Türkiye, with your separate consent. See the Privacy Policy."
       },
       {
         "q": "How do I delete my photos or account?",

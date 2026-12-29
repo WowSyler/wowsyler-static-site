@@ -772,7 +772,7 @@
       },
       {
         "q": "Yüz fotoğrafım nasıl korunuyor?",
-        "a": "Yüz fotoğrafı özel nitelikli veridir. Yalnızca analiz edilen kişinin açık rızasıyla analiz edilir, şifreli saklanır ve yalnızca kısa ömürlü imzalı bağlantılarla sunulur. Saklamaya rıza vermezseniz işlenir ve saklanmaz. Fotoğraflar, ayrı rızanızla, Türkiye dışında olabilen harici bir yapay zekâ cilt analizi sağlayıcısına gönderilir. Gizlilik Politikası'na bakın."
+        "a": "Yüz fotoğrafı özel nitelikli veridir. Yalnızca analiz edilen kişinin açık rızasıyla analiz edilir, şifreli saklanır ve yalnızca kısa ömürlü imzalı bağlantılarla sunulur. Rıza vermezseniz analiz yapılmaz ve fotoğraf saklanmaz. Fotoğraflar, ayrı rızanızla, Türkiye dışında olabilen harici bir yapay zekâ cilt analizi sağlayıcısına gönderilir. Gizlilik Politikası'na bakın."
       },
       {
         "q": "Fotoğraflarımı veya hesabımı nasıl silerim?",
