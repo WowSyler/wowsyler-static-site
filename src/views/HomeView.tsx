@@ -88,6 +88,7 @@ export default function HomeView() {
     dolap: { title: t.projects.dolapTitle, desc: t.projects.dolapDesc },
     giderGelir: { title: t.projects.giderGelirTitle, desc: t.projects.giderGelirDesc },
     glowScan: { title: t.projects.glowScanTitle, desc: t.projects.glowScanDesc },
+    mealoop: { title: t.projects.mealoopTitle, desc: t.projects.mealoopDesc },
     chassis: { title: t.projects.chassisTitle, desc: t.projects.chassisDesc },
     carParking: { title: t.projects.carParkingTitle, desc: t.projects.carParkingDesc },
     mailPreview: { title: t.projects.mailPreviewTitle, desc: t.projects.mailPreviewDesc },

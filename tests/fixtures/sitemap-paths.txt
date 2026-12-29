@@ -60,6 +60,8 @@
 /tr/projeler/fisly/
 /en/projects/novadermiq/
 /tr/projeler/novadermiq/
+/en/projects/mealoop/
+/tr/projeler/mealoop/
 /en/projects/chassis/
 /tr/projeler/chassis/
 /en/projects/car-parking-trainer/

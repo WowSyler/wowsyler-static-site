@@ -127,6 +127,7 @@ export default function ServicesView() {
     dolap: { title: t.projects.dolapTitle, desc: t.projects.dolapLong },
     giderGelir: { title: t.projects.giderGelirTitle, desc: t.projects.giderGelirLong },
     glowScan: { title: t.projects.glowScanTitle, desc: t.projects.glowScanLong },
+    mealoop: { title: t.projects.mealoopTitle, desc: t.projects.mealoopLong },
     chassis: { title: t.projects.chassisTitle, desc: t.projects.chassisLong },
     carParking: { title: t.projects.carParkingTitle, desc: t.projects.carParkingLong },
     mailPreview: { title: t.projects.mailPreviewTitle, desc: t.projects.mailPreviewLong },

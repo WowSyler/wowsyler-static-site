@@ -363,6 +363,54 @@ export const PRODUCT_CONTENT: Record<ProjectKey, Record<Locale, ProductContent>>
       note: 'NovaDermIQ yalnızca kozmetik ve bilgilendirme amaçlıdır. Tıbbi cihaz değildir ve tıbbi teşhis koymaz.',
     },
   },
+  mealoop: {
+    en: {
+      features: [
+        { title: 'Log a meal with a photo', text: 'Take a photo and get an estimate of the foods, portions, calories, protein and fibre. Adjust the portion and confirm.' },
+        { title: 'The day replans itself', text: 'After every meal the remaining meals are recalculated. Eating something else does not break the plan.' },
+        { title: 'Three options for the next meal', text: 'A recommended choice, a similar one and something completely different, with at least one to make at home and one to find outside.' },
+        { title: 'Your meal pattern', text: 'Choose how many meals and snacks you have and when. Someone who eats twice a day is never offered a third meal.' },
+        { title: 'Allergies and dislikes', text: 'Foods you never eat and the allergens you select are filtered out by fixed rules at ingredient level, not left to AI.' },
+        { title: 'No penalties', text: 'Extra calories are not taken from the next day. The app stays calm and helps with what comes next.' },
+      ],
+      useCases: [
+        { title: 'Eating out', text: 'Lunch was bigger than planned: see what fits for dinner without doing the maths.' },
+        { title: 'Irregular days', text: 'Skip a meal or move it to a later time and the rest of the day adjusts.' },
+        { title: 'Tired of calorie tables', text: 'Keep track with a photo and a tap instead of searching long food lists.' },
+      ],
+      faq: [
+        { q: 'Is Mealoop available now?', a: 'Not yet. It is in development for iOS and Android. This page will link to the stores when it is released.' },
+        { q: 'How accurate are the calories?', a: 'Values read from a photo are estimates and are labelled that way. You can correct the food and the portion before saving.' },
+        { q: 'Is it a medical app?', a: 'No. Mealoop is for general wellness, is intended for adults and does not diagnose or treat any condition. Talk to your doctor if you are pregnant, have a health condition or take regular medication.' },
+        { q: 'Will it be free?', a: 'The plan is a 7-day free trial followed by a monthly or annual subscription. Prices will be shown in the stores.' },
+        { q: 'Which languages will it support?', a: 'English, German, French, Spanish, Italian, Dutch, Japanese and Turkish are planned for the first release.' },
+      ],
+      note: 'Mealoop is in development, so features may change before release. It is not a medical device. Always check food labels if you have an allergy.',
+    },
+    tr: {
+      features: [
+        { title: 'Fotoğrafla öğün kaydı', text: 'Fotoğrafını çekin; yiyecek, porsiyon, kalori, protein ve lif tahminini görün. Porsiyonu düzeltip onaylayın.' },
+        { title: 'Gün kendini yeniden planlar', text: 'Her öğünden sonra kalan öğünler yeniden hesaplanır. Başka bir şey yemek planı bozmaz.' },
+        { title: 'Sıradaki öğün için üç seçenek', text: 'Önerilen, benzeri ve bambaşka bir seçenek. En az biri evde hazırlanabilir, en az biri dışarıda bulunabilir.' },
+        { title: 'Kendi öğün düzeniniz', text: 'Kaç ana ve ara öğün yediğinizi ve saatlerini siz seçersiniz. Günde iki öğün yiyene üçüncü öğün önerilmez.' },
+        { title: 'Alerjiler ve sevilmeyenler', text: 'Hiç yemediğiniz yiyecekler ve seçtiğiniz alerjenler, yapay zekâya bırakılmadan, malzeme düzeyinde kesin kurallarla elenir.' },
+        { title: 'Ceza yok', text: 'Fazla kalori ertesi günden düşülmez. Uygulama sakin bir dille sıradaki adıma yardım eder.' },
+      ],
+      useCases: [
+        { title: 'Dışarıda yemek', text: 'Öğle yemeği plandan büyük oldu: hesap yapmadan akşama ne uyduğunu görün.' },
+        { title: 'Düzensiz günler', text: 'Öğünü atlayın ya da saatini kaydırın, günün kalanı buna göre ayarlansın.' },
+        { title: 'Kalori tablosundan sıkılanlar', text: 'Uzun yiyecek listelerinde aramak yerine bir fotoğraf ve bir dokunuşla takip edin.' },
+      ],
+      faq: [
+        { q: 'Mealoop şu an kullanılabilir mi?', a: 'Henüz değil. iOS ve Android için geliştirme aşamasındadır. Yayınlandığında mağaza bağlantıları bu sayfaya eklenecek.' },
+        { q: 'Kalori değerleri ne kadar doğru?', a: 'Fotoğraftan okunan değerler tahmindir ve uygulamada böyle gösterilir. Kaydetmeden önce yiyeceği ve porsiyonu düzeltebilirsiniz.' },
+        { q: 'Tıbbi bir uygulama mı?', a: 'Hayır. Mealoop genel sağlıklı yaşam içindir, yetişkinlere yöneliktir; hastalık teşhis veya tedavi etmez. Hamileyseniz, bir sağlık sorununuz varsa veya düzenli ilaç kullanıyorsanız doktorunuza danışın.' },
+        { q: 'Ücretsiz mi olacak?', a: '7 günlük ücretsiz deneme, ardından aylık veya yıllık abonelik planlanıyor. Fiyatlar mağazalarda gösterilecek.' },
+        { q: 'Hangi dilleri destekleyecek?', a: 'İlk sürüm için İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Felemenkçe, Japonca ve Türkçe planlanıyor.' },
+      ],
+      note: 'Mealoop geliştirme aşamasındadır; özellikler yayına kadar değişebilir. Tıbbi cihaz değildir. Alerjiniz varsa ürün etiketini her zaman kontrol edin.',
+    },
+  },
   chassis: {
     en: {
       features: [
@@ -658,6 +706,10 @@ export const PRODUCT_META_DESCRIPTIONS: Record<ProjectKey, Record<Locale, string
   glowScan: {
     en: 'NovaDermIQ is an AI face and skin analysis app that turns a photo into a cosmetic skin score and tracks progress. It is not a medical device.',
     tr: 'NovaDermIQ, yüz fotoğrafından kozmetik cilt skoru üreten ve gelişimi izleyen yapay zekâ destekli cilt analizi uygulaması. Tıbbi cihaz değildir.',
+  },
+  mealoop: {
+    en: 'Mealoop is an AI meal coach in development for iOS and Android: snap what you eat, see the estimated calories and get the rest of your day replanned.',
+    tr: 'Mealoop, iOS ve Android için geliştirilen yapay zekâ destekli öğün koçu: yediğinizin fotoğrafını çekin, günün kalan öğünleri yeniden planlansın.',
   },
   chassis: {
     en: 'Chassis is a one-handed 2.5D vehicle and robot auto-battler for mobile: collect, combine and upgrade parts, then test your build in async PvP.',

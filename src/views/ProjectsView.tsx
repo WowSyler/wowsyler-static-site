@@ -105,6 +105,16 @@ export default function ProjectsView() {
         </svg>
       ),
     },
+    mealoop: {
+      title: t.projects.mealoopTitle,
+      desc: t.projects.mealoopDesc,
+      long: t.projects.mealoopLong,
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 3v5a2.5 2.5 0 005 0V3M9.5 3v18M17 3c-1.657 1.5-2.5 3.8-2.5 6.5 0 2 .9 3.5 2.5 3.5m0-10v18" />
+        </svg>
+      ),
+    },
     chassis: {
       title: t.projects.chassisTitle,
       desc: t.projects.chassisDesc,

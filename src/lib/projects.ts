@@ -7,6 +7,7 @@ export type ProjectKey =
   | 'dolap'
   | 'giderGelir'
   | 'glowScan'
+  | 'mealoop'
   | 'chassis'
   | 'carParking'
   | 'mailPreview'
@@ -197,6 +198,23 @@ export const PROJECTS: ProjectDefinition[] = [
       'IAP',
     ],
     color: '#E11D48',
+  },
+  {
+    key: 'mealoop',
+    slug: 'mealoop',
+    category: 'mobile',
+    status: 'dev',
+    tech: [
+      'React Native',
+      'Expo',
+      'TypeScript',
+      '.NET 10',
+      'PostgreSQL',
+      'Redis',
+      'Cloudflare R2',
+      'OpenRouter',
+    ],
+    color: '#15803D',
   },
   {
     key: 'chassis',
