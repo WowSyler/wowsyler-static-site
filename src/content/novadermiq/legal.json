@@ -72,7 +72,7 @@
           "items": [
             "**Individual accounts:** the consent is yours, given in the app before your first analysis.",
             "**Salon accounts:** the consent subject is the **client**. The salon must obtain the client's explicit consent before analysis; the app records consent per client. Without that consent the analysis is not run.",
-            "**Process-and-delete option:** if consent to storage is not given, the image is processed to produce the result and **is not stored**.",
+            "**No consent, no analysis:** if consent is not given, the analysis cannot be run; the image is neither processed nor stored.",
             "You can withdraw consent at any time; withdrawal does not affect processing already carried out."
           ]
         },
@@ -183,7 +183,7 @@
           "items": [
             "**Face images and analyses are kept without a fixed time limit, until you delete them** or delete your account. There is no automatic age-based deletion.",
             "**Deletion on request:** you can ask for any image, analysis, client record or your whole account to be deleted. For a salon client, the salon or the client may ask.",
-            "**No consent, no storage:** if you choose process-and-delete, the image is not stored at all.",
+            "**No consent, no storage:** without consent the analysis is not run and the image is not stored at all.",
             "Error reports and e-mail delivery logs may persist for a limited period at the relevant provider."
           ]
         },
@@ -316,7 +316,7 @@
           "items": [
             "**Bireysel hesaplar:** rıza sizindir; ilk analizden önce uygulamada verilir.",
             "**Salon hesapları:** rızanın öznesi **müşteridir**. Salon, analizden önce müşterinin açık rızasını almalıdır; uygulama rızayı müşteri bazında kaydeder. Bu rıza olmadan analiz çalıştırılmaz.",
-            "**İşle ve sil seçeneği:** saklamaya rıza verilmezse görsel sonucu üretmek için işlenir ve **saklanmaz**.",
+            "**Rıza yoksa analiz yok:** rıza verilmezse analiz yapılamaz; görsel işlenmez ve saklanmaz.",
             "Rızanızı istediğiniz zaman geri çekebilirsiniz; geri çekme, daha önce yapılmış işlemeyi etkilemez."
           ]
         },
@@ -427,7 +427,7 @@
           "items": [
             "**Yüz görselleri ve analizler sabit bir süre sınırı olmadan, siz silene kadar saklanır** veya hesabınızı silene kadar. Yaşa bağlı otomatik silme yoktur.",
             "**Talep üzerine silme:** herhangi bir görselin, analizin, müşteri kaydının veya tüm hesabınızın silinmesini isteyebilirsiniz. Salon müşterisi için salon veya müşterinin kendisi talepte bulunabilir.",
-            "**Rıza yoksa saklama yok:** işle ve sil seçeneğini seçerseniz görsel hiç saklanmaz.",
+            "**Rıza yoksa saklama yok:** rıza olmadan analiz çalıştırılmaz ve görsel hiç saklanmaz.",
             "Hata raporları ve e-posta gönderim kayıtları ilgili sağlayıcıda sınırlı bir süre kalabilir."
           ]
         },
