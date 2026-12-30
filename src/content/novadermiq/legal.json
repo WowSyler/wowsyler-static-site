@@ -66,7 +66,7 @@
         {
           "type": "ul",
           "items": [
-            "If you give the separate newsletter permission (see §11): when and where you gave it, the text you agreed to, its language, and when you withdrew it.",
+            "If you turn an e-mail type off or back on (see §11): the choice you made, when and where. If you gave an e-mail permission earlier: its date, place, text and language, and when it ended.",
             "The frequency you chose, your time zone, and a record of the newsletters and reminders sent to you (which one, when, and whether it was delivered to our gateway)."
           ]
         },
@@ -116,7 +116,7 @@
             ],
             [
               "Newsletters, product news and reminder e-mails",
-              "Separate explicit consent, optional (KVKK Art. 5(1) / GDPR Art. 6(1)(a))"
+              "On by default; you can turn them off at any time (see §11)"
             ],
             [
               "Enforcing plan quotas and subscriptions",
@@ -166,7 +166,7 @@
             [
               "**Cloudflare (our e-mail gateway)** and the e-mail delivery service behind it",
               "Your e-mail address and message content",
-              "Verification, password-reset and other service e-mails; newsletters and reminders only if you opted in."
+              "Verification, password-reset and other service e-mails; newsletters and reminders unless you turn them off."
             ],
             [
               "**RevenueCat, Inc.** (subscription infrastructure), **Apple** and **Google**",
@@ -177,11 +177,6 @@
               "**Hosting and database provider**",
               "Account and analysis data",
               "To run the service."
-            ],
-            [
-              "**Error monitoring** (GlitchTip, run on our own servers)",
-              "Technical error data",
-              "To fix crashes."
             ]
           ]
         },
@@ -199,8 +194,8 @@
             "**Face images and analyses are kept without a fixed time limit, until you delete them** or delete your account. There is no automatic age-based deletion.",
             "**Deletion on request:** you can ask for any image, analysis, client record or your whole account to be deleted. For a salon client, the salon or the client may ask.",
             "**No consent, no storage:** without consent the analysis is not run and the image is not stored at all.",
-            "Error reports and e-mail delivery logs may persist for a limited period at the relevant provider.",
-            "**Newsletter permission and sending records** are kept while your account exists, as proof of your permission, and are deleted together with your account."
+            "**Your e-mail preferences and sending records** are kept while your account exists, so that we can respect your choice, and are deleted together with your account.",
+            "E-mail delivery logs may persist for a limited period at the relevant provider."
           ]
         },
         {
@@ -249,11 +244,12 @@
         {
           "type": "ul",
           "items": [
-            "**Optional and separate.** We send newsletters, product news and reminder e-mails only if you tick the separate permission when you sign up, accept it in the app, or turn it on in **Settings → Notifications**. It is independent of your face image consent and does not affect your use of the app.",
+            "**On by default, optional.** Once you have verified your address we may send you newsletters, product news and reminder e-mails. You can turn off each type separately, and a type you turn off stays off until you turn it back on. This preference is independent of your face image consent and does not affect your use of the app.",
+            "**Your earlier answer stands.** If you declined these e-mails, turned them off or withdrew your permission before, they stay off.",
             "**No analysis data.** Recipients are selected only by app language, account type, plan and whether you have been using the app (for example, that you have not run an analysis yet). Your analysis results, skin condition and photos are used neither to select recipients nor to write the e-mails.",
-            "**Salon clients and staff are never e-mailed.** Only the account holder can opt in.",
+            "**These e-mails go only to the account holder;** they are never sent to salon clients or staff.",
             "**No open tracking.** The e-mails contain no tracking pixels.",
-            "**Stop at any time** from the link in every e-mail — without signing in — or in **Settings → Notifications**. Service e-mails such as password reset continue."
+            "**Turn them off at any time** from the link in every e-mail — without signing in — or in **Settings → Notifications**. Required e-mails such as verification and password reset continue."
           ]
         },
         {
@@ -340,7 +336,7 @@
         {
           "type": "ul",
           "items": [
-            "Ayrı bülten iznini verirseniz (bkz. §11): izni ne zaman ve nereden verdiğiniz, onayladığınız metin, metnin dili ve izni ne zaman geri aldığınız.",
+            "Bir e-posta türünü kapatır ya da yeniden açarsanız (bkz. §11): yaptığınız seçim, tarihi ve nerede yapıldığı. Daha önce e-posta izni verdiyseniz: iznin tarihi, yeri, metni ve dili ile ne zaman sona erdiği.",
             "Seçtiğiniz sıklık, saat diliminiz ve size gönderilen bülten ve hatırlatmaların kaydı (hangisi, ne zaman ve ağ geçidimize iletilip iletilmediği)."
           ]
         },
@@ -390,7 +386,7 @@
             ],
             [
               "Bülten, ürün yeniliği ve hatırlatma e-postaları",
-              "Ayrı ve isteğe bağlı açık rıza (KVKK m.5/1 / GDPR m.6/1-a)"
+              "Varsayılan olarak açıktır; istediğiniz an kapatabilirsiniz (bkz. §11)"
             ],
             [
               "Plan kotalarını ve abonelikleri uygulamak",
@@ -440,7 +436,7 @@
             [
               "**Cloudflare (e-posta ağ geçidimiz)** ve arkasındaki e-posta gönderim hizmeti",
               "E-posta adresiniz ve ileti içeriği",
-              "Doğrulama, parola sıfırlama ve diğer hizmet e-postaları; bülten ve hatırlatmalar yalnızca izin verdiyseniz."
+              "Doğrulama, parola sıfırlama ve diğer hizmet e-postaları; kapatmadığınız sürece bülten ve hatırlatmalar."
             ],
             [
               "**RevenueCat, Inc.** (abonelik altyapısı), **Apple** ve **Google**",
@@ -451,11 +447,6 @@
               "**Barındırma ve veritabanı sağlayıcısı**",
               "Hesap ve analiz verileri",
               "Hizmeti çalıştırmak için."
-            ],
-            [
-              "**Hata izleme** (kendi sunucularımızda çalışan GlitchTip)",
-              "Teknik hata verileri",
-              "Çökmeleri gidermek için."
             ]
           ]
         },
@@ -473,8 +464,8 @@
             "**Yüz görselleri ve analizler sabit bir süre sınırı olmadan, siz silene kadar saklanır** veya hesabınızı silene kadar. Yaşa bağlı otomatik silme yoktur.",
             "**Talep üzerine silme:** herhangi bir görselin, analizin, müşteri kaydının veya tüm hesabınızın silinmesini isteyebilirsiniz. Salon müşterisi için salon veya müşterinin kendisi talepte bulunabilir.",
             "**Rıza yoksa saklama yok:** rıza olmadan analiz çalıştırılmaz ve görsel hiç saklanmaz.",
-            "Hata raporları ve e-posta gönderim kayıtları ilgili sağlayıcıda sınırlı bir süre kalabilir.",
-            "**Bülten izni ve gönderim kayıtları**, izninizin kanıtı olarak hesabınız var olduğu sürece saklanır ve hesabınızla birlikte silinir."
+            "**E-posta tercihleriniz ve gönderim kayıtları**, seçiminize uyabilmemiz için hesabınız var olduğu sürece saklanır ve hesabınızla birlikte silinir.",
+            "E-posta gönderim kayıtları ilgili sağlayıcıda sınırlı bir süre kalabilir."
           ]
         },
         {
@@ -523,11 +514,12 @@
         {
           "type": "ul",
           "items": [
-            "**İsteğe bağlı ve ayrı.** Bülten, ürün yeniliği ve hatırlatma e-postalarını yalnızca kayıtta ayrı izin kutusunu işaretlerseniz, uygulamadaki soruyu kabul ederseniz veya **Ayarlar → Bildirimler** ekranından açarsanız göndeririz. Bu izin yüz görseli rızanızdan bağımsızdır ve uygulamayı kullanmanızı etkilemez.",
+            "**Varsayılan olarak açık, isteğe bağlı.** Adresinizi doğruladıktan sonra bülten, ürün yeniliği ve hatırlatma e-postaları gönderebiliriz. Her türü ayrı ayrı kapatabilirsiniz; kapattığınız tür, siz yeniden açana kadar kapalı kalır. Bu tercih yüz görseli rızanızdan bağımsızdır ve uygulamayı kullanmanızı etkilemez.",
+            "**Önceki yanıtınız geçerlidir.** Daha önce bu e-postaları reddettiyseniz, kapattıysanız ya da izninizi geri çektiyseniz kapalı kalırlar.",
             "**Analiz verisi kullanılmaz.** Alıcılar yalnızca uygulama dili, hesap türü, plan ve uygulamayı kullanıp kullanmadığınıza (örneğin henüz hiç analiz yapmamış olmanıza) göre seçilir. Analiz sonuçlarınız, cilt durumunuz ve fotoğraflarınız ne alıcı seçerken ne de e-postayı yazarken kullanılır.",
-            "**Salon müşterilerine ve personeline e-posta gönderilmez.** İzni yalnızca hesap sahibi verebilir.",
+            "**Bu e-postalar yalnızca hesap sahibine gider;** salon müşterilerine ve personeline gönderilmez.",
             "**Açılma izlenmez.** E-postalarda izleme pikseli yoktur.",
-            "**Dilediğiniz an durdurun:** her e-postadaki bağlantıdan (giriş yapmadan) veya **Ayarlar → Bildirimler** ekranından. Parola sıfırlama gibi hizmet e-postaları sürer."
+            "**Dilediğiniz an kapatın:** her e-postadaki bağlantıdan (giriş yapmadan) veya **Ayarlar → Bildirimler** ekranından. Doğrulama ve parola sıfırlama gibi zorunlu e-postalar sürer."
           ]
         },
         {
