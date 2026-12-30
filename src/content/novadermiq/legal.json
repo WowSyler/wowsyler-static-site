@@ -2,7 +2,7 @@
   "privacy": {
     "en": {
       "title": "NovaDermIQ — Privacy Policy",
-      "updated": "25 November 2026",
+      "updated": "30 December 2026",
       "party": "**Controller:** WowSyler Yazılım ve Teknoloji, İstanbul, Türkiye — info-novadermiq@wowsyler.com",
       "blocks": [
         {
@@ -60,6 +60,17 @@
           ]
         },
         {
+          "type": "h3",
+          "text": "2.4 E-mail preferences"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "If you give the separate newsletter permission (see §11): when and where you gave it, the text you agreed to, its language, and when you withdrew it.",
+            "The frequency you chose, your time zone, and a record of the newsletters and reminders sent to you (which one, when, and whether it was delivered to our gateway)."
+          ]
+        },
+        {
           "type": "h2",
           "text": "3. Explicit consent — per analysed person"
         },
@@ -102,6 +113,10 @@
             [
               "Account creation, verification, sign-in, service e-mails",
               "Performance of a contract"
+            ],
+            [
+              "Newsletters, product news and reminder e-mails",
+              "Separate explicit consent, optional (KVKK Art. 5(1) / GDPR Art. 6(1)(a))"
             ],
             [
               "Enforcing plan quotas and subscriptions",
@@ -151,7 +166,7 @@
             [
               "**Cloudflare (our e-mail gateway)** and the e-mail delivery service behind it",
               "Your e-mail address and message content",
-              "Verification, password-reset and other service e-mails."
+              "Verification, password-reset and other service e-mails; newsletters and reminders only if you opted in."
             ],
             [
               "**RevenueCat, Inc.** (subscription infrastructure), **Apple** and **Google**",
@@ -184,7 +199,8 @@
             "**Face images and analyses are kept without a fixed time limit, until you delete them** or delete your account. There is no automatic age-based deletion.",
             "**Deletion on request:** you can ask for any image, analysis, client record or your whole account to be deleted. For a salon client, the salon or the client may ask.",
             "**No consent, no storage:** without consent the analysis is not run and the image is not stored at all.",
-            "Error reports and e-mail delivery logs may persist for a limited period at the relevant provider."
+            "Error reports and e-mail delivery logs may persist for a limited period at the relevant provider.",
+            "**Newsletter permission and sending records** are kept while your account exists, as proof of your permission, and are deleted together with your account."
           ]
         },
         {
@@ -228,7 +244,21 @@
         },
         {
           "type": "h2",
-          "text": "11. Changes"
+          "text": "11. Newsletter and reminder e-mails"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Optional and separate.** We send newsletters, product news and reminder e-mails only if you tick the separate permission when you sign up, accept it in the app, or turn it on in **Settings → Notifications**. It is independent of your face image consent and does not affect your use of the app.",
+            "**No analysis data.** Recipients are selected only by app language, account type, plan and whether you have been using the app (for example, that you have not run an analysis yet). Your analysis results, skin condition and photos are used neither to select recipients nor to write the e-mails.",
+            "**Salon clients and staff are never e-mailed.** Only the account holder can opt in.",
+            "**No open tracking.** The e-mails contain no tracking pixels.",
+            "**Stop at any time** from the link in every e-mail — without signing in — or in **Settings → Notifications**. Service e-mails such as password reset continue."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "12. Changes"
         },
         {
           "type": "p",
@@ -236,7 +266,7 @@
         },
         {
           "type": "h2",
-          "text": "12. Contact"
+          "text": "13. Contact"
         },
         {
           "type": "p",
@@ -246,7 +276,7 @@
     },
     "tr": {
       "title": "NovaDermIQ — Gizlilik Politikası",
-      "updated": "25 Kasım 2026",
+      "updated": "30 Aralık 2026",
       "party": "**Veri sorumlusu:** WowSyler Yazılım ve Teknoloji, İstanbul, Türkiye — info-novadermiq@wowsyler.com",
       "blocks": [
         {
@@ -304,6 +334,17 @@
           ]
         },
         {
+          "type": "h3",
+          "text": "2.4 E-posta tercihleri"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ayrı bülten iznini verirseniz (bkz. §11): izni ne zaman ve nereden verdiğiniz, onayladığınız metin, metnin dili ve izni ne zaman geri aldığınız.",
+            "Seçtiğiniz sıklık, saat diliminiz ve size gönderilen bülten ve hatırlatmaların kaydı (hangisi, ne zaman ve ağ geçidimize iletilip iletilmediği)."
+          ]
+        },
+        {
           "type": "h2",
           "text": "3. Açık rıza — analiz edilen kişi başına"
         },
@@ -346,6 +387,10 @@
             [
               "Hesap oluşturma, doğrulama, giriş, hizmet e-postaları",
               "Sözleşmenin ifası"
+            ],
+            [
+              "Bülten, ürün yeniliği ve hatırlatma e-postaları",
+              "Ayrı ve isteğe bağlı açık rıza (KVKK m.5/1 / GDPR m.6/1-a)"
             ],
             [
               "Plan kotalarını ve abonelikleri uygulamak",
@@ -395,7 +440,7 @@
             [
               "**Cloudflare (e-posta ağ geçidimiz)** ve arkasındaki e-posta gönderim hizmeti",
               "E-posta adresiniz ve ileti içeriği",
-              "Doğrulama, parola sıfırlama ve diğer hizmet e-postaları."
+              "Doğrulama, parola sıfırlama ve diğer hizmet e-postaları; bülten ve hatırlatmalar yalnızca izin verdiyseniz."
             ],
             [
               "**RevenueCat, Inc.** (abonelik altyapısı), **Apple** ve **Google**",
@@ -428,7 +473,8 @@
             "**Yüz görselleri ve analizler sabit bir süre sınırı olmadan, siz silene kadar saklanır** veya hesabınızı silene kadar. Yaşa bağlı otomatik silme yoktur.",
             "**Talep üzerine silme:** herhangi bir görselin, analizin, müşteri kaydının veya tüm hesabınızın silinmesini isteyebilirsiniz. Salon müşterisi için salon veya müşterinin kendisi talepte bulunabilir.",
             "**Rıza yoksa saklama yok:** rıza olmadan analiz çalıştırılmaz ve görsel hiç saklanmaz.",
-            "Hata raporları ve e-posta gönderim kayıtları ilgili sağlayıcıda sınırlı bir süre kalabilir."
+            "Hata raporları ve e-posta gönderim kayıtları ilgili sağlayıcıda sınırlı bir süre kalabilir.",
+            "**Bülten izni ve gönderim kayıtları**, izninizin kanıtı olarak hesabınız var olduğu sürece saklanır ve hesabınızla birlikte silinir."
           ]
         },
         {
@@ -472,7 +518,21 @@
         },
         {
           "type": "h2",
-          "text": "11. Değişiklikler"
+          "text": "11. Bülten ve hatırlatma e-postaları"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**İsteğe bağlı ve ayrı.** Bülten, ürün yeniliği ve hatırlatma e-postalarını yalnızca kayıtta ayrı izin kutusunu işaretlerseniz, uygulamadaki soruyu kabul ederseniz veya **Ayarlar → Bildirimler** ekranından açarsanız göndeririz. Bu izin yüz görseli rızanızdan bağımsızdır ve uygulamayı kullanmanızı etkilemez.",
+            "**Analiz verisi kullanılmaz.** Alıcılar yalnızca uygulama dili, hesap türü, plan ve uygulamayı kullanıp kullanmadığınıza (örneğin henüz hiç analiz yapmamış olmanıza) göre seçilir. Analiz sonuçlarınız, cilt durumunuz ve fotoğraflarınız ne alıcı seçerken ne de e-postayı yazarken kullanılır.",
+            "**Salon müşterilerine ve personeline e-posta gönderilmez.** İzni yalnızca hesap sahibi verebilir.",
+            "**Açılma izlenmez.** E-postalarda izleme pikseli yoktur.",
+            "**Dilediğiniz an durdurun:** her e-postadaki bağlantıdan (giriş yapmadan) veya **Ayarlar → Bildirimler** ekranından. Parola sıfırlama gibi hizmet e-postaları sürer."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "12. Değişiklikler"
         },
         {
           "type": "p",
@@ -480,7 +540,7 @@
         },
         {
           "type": "h2",
-          "text": "12. İletişim"
+          "text": "13. İletişim"
         },
         {
           "type": "p",
